@@ -249,6 +249,39 @@ Tipos enumerados definidos a nivel de esquema en PostgreSQL para validar dominio
 
 ---
 
+### 13. Entidad: `mfa_credenciales` (Esquema: `public.mfa_credenciales`)
+*Secreto TOTP cifrado y estado anti-fuerza-bruta por usuario (migración `V5__add_mfa.sql`). La ausencia de fila indica "usuario no enrolado".*
+
+| Columna | Tipo de Dato | Valor por Defecto | Restricciones | Descripción |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | UUID | `gen_random_uuid()` | PK | Identificador único. |
+| `usuario_id` | UUID | — | NOT NULL, UNIQUE, FK → `usuarios(id)` ON DELETE CASCADE | Usuario titular. |
+| `secreto_cifrado` | TEXT | — | NOT NULL | Secreto TOTP cifrado con AES-256-GCM (`iv.tag.cifrado`). |
+| `habilitado` | BOOLEAN | `FALSE` | NOT NULL | `TRUE` tras verificar el primer código. |
+| `ultimo_paso_totp` | BIGINT | — | — | Último contador TOTP aceptado (anti-replay). |
+| `intentos_fallidos` | INTEGER | `0` | NOT NULL, CHECK `>= 0` | Fallos consecutivos de verificación. |
+| `bloqueado_hasta` | TIMESTAMPTZ | — | — | Bloqueo temporal por exceso de intentos. |
+| `fecha_activacion` | TIMESTAMPTZ | — | — | Momento de activación. |
+| `created_at` / `updated_at` | TIMESTAMPTZ | `NOW()` | NOT NULL | Auditoría de registro (trigger de actualización). |
+
+### 14. Entidad: `mfa_codigos_respaldo` (Esquema: `public.mfa_codigos_respaldo`)
+
+| Columna | Tipo de Dato | Valor por Defecto | Restricciones | Descripción |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | UUID | `gen_random_uuid()` | PK | Identificador único. |
+| `usuario_id` | UUID | — | NOT NULL, FK → `usuarios(id)` ON DELETE CASCADE | Usuario titular. |
+| `codigo_hash` | TEXT | — | NOT NULL | Hash bcrypt del código de recuperación. |
+| `usado_en` | TIMESTAMPTZ | — | — | Fecha de uso (un solo uso). |
+| `created_at` | TIMESTAMPTZ | `NOW()` | NOT NULL | Fecha de emisión. |
+
+### 15. Entidad: `mfa_pruebas_consumidas` (Esquema: `public.mfa_pruebas_consumidas`)
+
+| Columna | Tipo de Dato | Valor por Defecto | Restricciones | Descripción |
+| :--- | :--- | :--- | :--- | :--- |
+| `jti` | UUID | — | PK | Identificador de la prueba step-up ya utilizada (garantiza uso único). |
+| `usuario_id` | UUID | — | NOT NULL, FK → `usuarios(id)` ON DELETE CASCADE | Usuario que la consumió. |
+| `expira_en` | TIMESTAMPTZ | — | NOT NULL, índice | Vencimiento; se purga diariamente. |
+
 ## C. Reglas de Integridad Adicionales (Índices y Triggers)
 
 | Elemento en BD | Nombre | Tabla Asociada | Propósito Técnico |

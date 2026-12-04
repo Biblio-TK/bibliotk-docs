@@ -177,6 +177,11 @@ El Producto Mínimo Viable de este proyecto define el núcleo funcional esencial
 - **RF-19:** El sistema debe contar con un panel de sincronización que muestre al administrador el estado de la red y los movimientos encolados pendientes.
 - **RF-20:** El sistema debe sincronizar automáticamente (o permitir forzar la sincronización) de los movimientos locales hacia el servidor principal una vez que se restablezca la conexión a internet.
 
+### Seguridad: Autenticación Multifactor (MFA)
+- **RF-21:** El personal de biblioteca (ADMIN y BIBLIOTECARIO) debe autenticarse con un segundo factor TOTP (app autenticadora), con enrolamiento guiado y códigos de respaldo de un solo uso.
+- **RF-22:** Las acciones delicadas (condonar o cobrar multas, cambiar tarifas, dar de baja libros o usuarios, dictaminar solicitudes, regenerar credenciales QR y gestionar personal) deben exigir una verificación MFA adicional (*step-up*) de un solo uso, ligada a la acción y de corta vigencia. Las operaciones de préstamo, devolución y sincronización offline quedan excluidas para preservar la continuidad operativa (RNF-04).
+- **RF-23:** Los eventos de MFA (activación, verificación fallida, bloqueo, uso de código de respaldo, reinicio) deben registrarse en la bitácora de auditoría (RF-17).
+
 ---
 
 ## 8. Requerimientos No Funcionales
@@ -195,6 +200,7 @@ El Producto Mínimo Viable de este proyecto define el núcleo funcional esencial
 - **RNF-07 (Restricción de Recomendaciones):** El motor de recomendaciones no debe utilizar modelos de Inteligencia Artificial; debe limitarse a consultas relacionales básicas de la base de datos.
 - **RNF-08 (Validación de Identidad):** El sistema no debe conectarse a servicios gubernamentales (como RENAPO) para validar la autenticidad de los datos personales ingresados por los usuarios.
 - **RNF-09 (Seguridad Física):** El sistema no debe integrarse ni controlar mecanismos de seguridad física de la infraestructura, como alarmas de puertas o torniquetes.
+- **RNF-10 (Seguridad del segundo factor):** Los secretos TOTP deben almacenarse cifrados (AES-256-GCM) con una clave fuera de la base de datos y de los respaldos; la verificación debe impedir la reutilización de códigos y bloquear temporalmente tras intentos fallidos consecutivos.
 
 ---
 
