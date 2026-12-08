@@ -1,0 +1,45 @@
+# Evidencia: suite de seguridad E2E del backend (bibliotk-backend)
+# Comando: npm run test:e2e -- test/seguridad.e2e-spec.ts --json   (Jest + Supertest contra PostgreSQL local de bibliotk-infra; resultado formateado por prueba)
+# Base: origin/develop d6bac42 + rama feat/observabilidad-seguridad-e2e (commits 4a26847, f4bcbc5) (Biblio-TK/bibliotk-backend#87)
+# Fecha: 2026-12-08 · Node v26.8.2 local · NODE_ENV=test
+
+PASS test/seguridad.e2e-spec.ts
+  Seguridad OWASP y observabilidad (e2e)
+    A03 Inyección SQL en la búsqueda del catálogo
+      ✓ trata "' OR 1=1 --" como texto literal: 200 sin resultados (55 ms)
+      ✓ trata "' OR '1'='1" como texto literal: 200 sin resultados (10 ms)
+      ✓ trata "'; DROP TABLE libros; --" como texto literal: 200 sin resultados (9 ms)
+      ✓ trata "%' UNION SELECT password_hash FROM usuarios --" como texto literal: 200 sin resultados (11 ms)
+      ✓ la tabla libros sigue existiendo tras el intento de DROP (34 ms)
+      ✓ rechaza con 400 un filtro numérico con SQL inyectado (6 ms)
+    A03 XSS almacenado en campos libres
+      ✓ guarda <script> como texto y lo devuelve como JSON con nosniff, nunca como HTML (218 ms)
+    A01/A08 Mass assignment en el registro público
+      ✓ rechaza con 400 la propiedad rol y no crea la cuenta (26 ms)
+      ✓ rechaza con 400 la propiedad estado y no crea la cuenta (22 ms)
+    A07 JWT manipulado
+      ✓ acepta el token legítimo del LECTOR como control (31 ms)
+      ✓ rechaza con 401 un token firmado con otra clave (9 ms)
+      ✓ rechaza con 401 un token con alg: none (6 ms)
+      ✓ rechaza con 401 un token del LECTOR con rol cambiado a ADMIN (6 ms)
+    A05 CORS
+      ✓ no devuelve Access-Control-Allow-Origin a un origen no permitido (30 ms)
+      ✓ sí lo devuelve al origen configurado en CORS_ORIGIN (16 ms)
+    A07 Rate limit del login
+      ✓ responde 429 al sexto intento de login en un minuto desde la misma IP (101 ms)
+    A05 /docs en producción
+      ✓ monta /docs fuera de producción (control) (17 ms)
+      ✓ no monta /docs con NODE_ENV=production (12 ms)
+    Monitoreo: GET /health/metrics
+      ✓ responde 401 sin token (8 ms)
+      ✓ responde 403 a un LECTOR (10 ms)
+      ✓ responde 200 al ADMIN con uptime, peticiones, latencia y BD (9 ms)
+    Logging HTTP estructurado
+      ✓ responde un 500 sin stack ni detalle y con el requestId que queda en el log (8 ms)
+      ✓ registra una línea JSON por petición sin contraseñas ni JWT (134 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       23 passed, 23 total
+
+# Suite E2E completa en la misma rama: npm run test:e2e -- --runInBand → 6 suites, 71 pruebas en verde.
+# Unitarias: npm run test → 49 suites, 362 pruebas en verde (incluye src/common/observability: 17 pruebas).
