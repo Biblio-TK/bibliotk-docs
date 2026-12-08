@@ -138,5 +138,5 @@ Además de las capacidades operativas, el usuario `ADMIN` dispone de módulos de
 ## 8. Referencias
 
 - Documento anterior: [11 — Monitoreo y Logging](./11-monitoreo-logging.md)
-- Índice de Unidad 3: [Unidad 3 — README](./README.md)
+- Índice de Unidad 4: [Unidad 4 — README](./README.md)
 - Checklist de capturas pendientes: [GUIA_CAPTURAS.md](./evidencias/GUIA_CAPTURAS.md)

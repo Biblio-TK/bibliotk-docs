@@ -1,6 +1,6 @@
-# Guía de Capturas y Evidencias Pendientes — Unidad 3
+# Guía de Capturas y Evidencias Pendientes — Unidad 4
 
-Este checklist reúne **únicamente las evidencias que requieren ejecución futura o captura visual en navegador/GitHub** para completar el 100% del soporte visual en `bibliotk-docs/Unidad3/`. Todas las evidencias técnicas de consola ya recolectadas hoy (`backend-unit-coverage.txt`, `frontend-unit-tests.txt`, `github-ci-runs.txt`, `github-issues-bugs.txt`, `produccion-https-check.txt`) ya se encuentran en esta carpeta.
+Este checklist reúne **únicamente las evidencias que requieren ejecución futura o captura visual en navegador/GitHub** para completar el 100% del soporte visual en `bibliotk-docs/Unidad4/`. Todas las evidencias técnicas de consola ya recolectadas hoy (`backend-unit-coverage.txt`, `frontend-unit-tests.txt`, `github-ci-runs.txt`, `github-issues-bugs.txt`, `produccion-https-check.txt`) ya se encuentran en esta carpeta.
 
 ---
 
@@ -15,7 +15,7 @@ Este checklist reúne **únicamente las evidencias que requieren ejecución futu
 
 ---
 
-## 2. Capturas Visuales Recomendadas (Guardar en `Unidad3/evidencias/capturas/`)
+## 2. Capturas Visuales Recomendadas (Guardar en `Unidad4/evidencias/capturas/`)
 
 | # | Archivo Sugerido | Qué Capturar | Documento donde Insertar |
 | :-: | :--- | :--- | :--- |

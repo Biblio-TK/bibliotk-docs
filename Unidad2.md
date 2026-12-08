@@ -36,25 +36,29 @@ Para el control de versiones del proyecto **Biblio-TK**, se seleccionó **Git** 
 
 # Definición y diseño del flujo de trabajo (Workflow)
 
-El equipo implementó el modelo **GitHub Flow**, adaptado a las necesidades de entrega continua y desarrollo modular del sistema Biblio-TK:
+El equipo trabaja con un flujo basado en **GitHub Flow con rama de integración `develop`**: todo cambio entra por Pull Request a `develop`, que se despliega automáticamente al servidor, y `main` solo recibe versiones liberadas. El detalle actualizado y las métricas reales están en [Unidad 3 — 07 Git y políticas de PR](./Unidad3/07-git-y-politicas-pr.md).
 
 ## A. Estructura y Nomenclatura de Ramas
 
-* **\`main\` (Producción / Release):** Contiene exclusivamente código verificado, estable y funcional. Se encuentra estrictamente protegida contra modificaciones directas (*direct push*). Todo cambio debe integrarse a través de un Pull Request aprobado.  
-* **\`feature/\<nombre-modulo\>\`:** Ramas temporales creadas a partir de **\`main\`** para el desarrollo de nuevas funcionalidades (ejemplos: **\`feature/modulo-offline\`**, **\`feature/escaneo-isbn\`**, **\`feature/credencial-qr\`**).  
-* **\`fix/\<nombre-incidencia\>\`:** Ramas dedicadas a la resolución de fallos o inconsistencias detectadas durante pruebas operativas (ejemplo: **\`fix/calculo-multas\`**, **\`fix/sync-indexeddb\`**).  
-* **\`docs/\<seccion\>\`:** Ramas exclusivas para la redacción y actualización de documentación técnica en el repositorio (ejemplo: **\`docs/arquitectura-sistema\`**).
+* **`main` (Release):** Solo versiones liberadas y etiquetadas (SemVer). Protegida por ruleset: sin *push* directo, sin *force push* ni borrado.
+* **`develop` (Integración):** Rama por defecto. Recibe todos los Pull Requests; cada fusión pasa CI y se despliega al VPS. Misma protección que `main`.
+* **`feat/<descripcion>`** (o `feature/`): Nuevas funcionalidades, creadas desde `develop` (ej. `feat/sesion-expirada-guards`, `feature/escaneo-isbn`).
+* **`fix/<descripcion>`:** Corrección de defectos (ej. `fix/offline-mostrador`).
+* **`ci/`, `chore/`, `style/`, `docs/`:** Pipelines, mantenimiento, estilos y documentación.
 
 ## B. Ciclo Operativo de Desarrollo
 
-1. **Sincronización:** Cada desarrollador parte de la versión más reciente ejecutando **\`git checkout main && git pull origin main\`**.  
-2. **Aislamiento:** Se crea una rama descriptiva siguiendo la convención acordada: **\`git checkout \-b feature/nombre-tarea\`**.  
-3. **Commits Estructurados:** Los cambios se registran mediante commits atómicos y descriptivos siguiendo *Conventional Commits*:  
-   1. **\`feat: implementar persistencia offline de prestamos en indexeddb\`**  
-   2. **\`fix: resolver discrepancia en calculo automatico de multas por mora\`**  
-4. **Publicación y Pull Request:** Se sube la rama al repositorio remoto (**\`git push origin feature/...\`**) y se abre un Pull Request hacia **\`main\`**, vinculando la tarea correspondiente del Sprint y detallando los cambios implementados.  
-5. **Revisión por Pares (Peer Review):** Es requisito indispensable contar con la aprobación técnica de al menos un miembro del equipo antes de autorizar la fusión.  
-6. **Combinación y Limpieza:** El código se integra mediante la política de *Squash and Merge* o *Merge Commit*, procediendo a la eliminación inmediata de la rama de trabajo para conservar un árbol de control limpio y trazable.
+1. **Issue:** la tarea se registra como issue con contexto, alcance, criterios de aceptación y responsable.
+2. **Sincronización:** `git checkout develop && git pull origin develop`.
+3. **Aislamiento:** `git checkout -b feat/nombre-tarea`.
+4. **Commits estructurados:** *Conventional Commits* validados por Husky + Commitlint; `lint-staged` aplica ESLint y Prettier en cada commit. Ejemplos:
+   1. `feat(offline): persistir préstamos en IndexedDB`
+   2. `fix(multas): evitar doble cargo por retraso`
+5. **Pull Request hacia `develop`** con la plantilla del repositorio y `Closes #N`.
+6. **Integración continua obligatoria:** lint, build y pruebas (y migraciones Flyway en infra) deben pasar.
+7. **Revisión por pares:** al menos una aprobación de otro integrante antes de fusionar (regla del ruleset desde `bibliotk-docs#2`).
+8. **Fusión y limpieza:** *merge* a `develop`, borrado de la rama y despliegue automático.
+9. **Liberación:** PR `develop` → `main` con etiqueta de versión.
 
 # Configuración y parámetros del entorno de versiones
 
@@ -62,7 +66,7 @@ Para asegurar la integridad, trazabilidad y confidencialidad en el desarrollo co
 
 ## A. Parámetros Iniciales del Repositorio
 
-* **Rama Principal Predeterminada:** Configuración de main como rama de despliegue estable con políticas de protección activa (Branch Protection Rules), exigiendo obligatoriamente al menos una aprobación por Pull Request y bloqueando la eliminación accidental o reescrituras forzadas (force push).  
+* **Ramas protegidas:** `develop` (rama por defecto) y `main` están cubiertas por un ruleset que exige Pull Request y CI en verde, y bloquea la eliminación y las reescrituras forzadas (*force push*). La aprobación obligatoria de al menos un revisor se activa en `bibliotk-docs#2`.  
 * **Estandarización de Fin de Línea y Codificación:** Configuración global de codificación en UTF-8 y normalización de saltos de línea LF mediante .gitattributes para evitar discrepancias entre entornos Linux y Windows.
 
 ## B. Control de Accesos y Permisos
@@ -89,7 +93,7 @@ Se implementó un archivo .gitignore estricto y centralizado para prevenir la su
 El proyecto se encuentra centralizado en el repositorio remoto oficial de la organizacion Biblio-TK:
 
 * Historial de confirmaciones estructurado bajo la convencion de Conventional Commits (feat, fix, docs, refactor, chore), garantizando trazabilidad en cada incremento.  
-* Aplicacion rigurosa de GitHub Flow mediante ramas feature/ creadas a partir de main, combinadas exclusivamente a traves de Pull Requests aprobados tras revision de codigo por pares.  
+* Flujo con ramas `feat/` y `fix/` creadas desde `develop` e integradas exclusivamente mediante Pull Requests con CI obligatorio (127 PRs fusionados al 8 de diciembre de 2026).  
 * Evidencia de trabajo colaborativo y balanceado entre los cinco integrantes del equipo de desarrollo, cumpliendo con los objetivos y tareas asignadas durante los Sprints.
 
 # Diagramas del sistema (Arquitectura / Casos de uso / DER)

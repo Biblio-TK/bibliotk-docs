@@ -401,7 +401,7 @@ El diseño para el personal se centró en la densidad de información y la efici
 4. **Aprobaciones y Multas:** Un panel unificado de gestión de conflictos. La pestaña de `"Aprobaciones"` permite autorizar solicitudes de usuarios o prórrogas, mientras que la vista de `"Multas"` lista a los alumnos con adeudos activos por retraso o daño, permitiendo registrar el cobro o condonar la deuda.
 5. **Sincronización Local / Modo Offline:** Interfaz técnica para monitorear el sistema. Muestra el estado de la conexión y cuantifica las operaciones (préstamos, devoluciones) retenidas en el almacenamiento local del navegador. Permite visualizar la cola de operaciones pendientes y forzar la sincronización hacia el servidor principal cuando la red se restablece.
 
-> 🔗 **Prototipo en Figma:** *[Insertar enlace al prototipo de Figma aquí]*
+> 🔗 **Prototipo en Figma:** [Biblio-TK en Figma](https://www.figma.com/design/JPGkQqTHZraevU9aAg8lJ1/Sin-t%C3%ADtulo?node-id=0-1&p=f&t=akgN8GP6CiS3pPYb-0)
 
 ---
 

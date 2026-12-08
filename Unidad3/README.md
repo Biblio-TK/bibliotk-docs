@@ -1,33 +1,44 @@
-# Unidad 3 — Pruebas, Seguridad, CI/CD, Liberación, Operación y Manual de Usuario
+# Unidad 3 — Entrega del Proyecto: Implementación, Seguridad y Gestión
 
-Esta sección concentra los entregables técnicos y operativos correspondientes a la **Unidad 3** de **Biblio-TK** (`v1.0.0`), cubriendo de forma estructurada los **12 rubros de calidad, despliegue y documentación final** sobre los repositorios `bibliotk-backend`, `bibliotk-frontend` y `bibliotk-infra`.
+Esta unidad documenta la **implementación** de Biblio-TK frente a los criterios específicos de la rúbrica de la Unidad 3: alineación con el MVP, fidelidad UI/UX, frontend, backend, integración, base de datos, control de versiones, políticas de Pull Request, patrones de diseño, autenticación, multisesiones, recuperación de contraseñas, rutas seguras, principios de seguridad, documentación técnica y metodología con análisis de riesgos por sprint.
 
----
-
-## 📑 Índice de Entregables (12 Rubros)
-
-| # | Rubro | Documento | Estado de Evidencias |
-| :-: | :--- | :--- | :--- |
-| 1 | **Plan de Pruebas** | [01 — Plan de Pruebas](./01-plan-de-pruebas.md) | Completo (objetivos, alcance, tipos, criterios, herramientas y responsables) |
-| 2 | **Pruebas Unitarias** | [02 — Pruebas Unitarias](./02-pruebas-unitarias.md) | Backend `46 suites / 345 tests` (`63.85% Stmts`) + Frontend `58 files / 441 tests` reales; coverage `%` Vitest pendiente |
-| 3 | **Pruebas de Integración** | [03 — Pruebas de Integración](./03-pruebas-integracion.md) | Arquitectura Frontend–Nginx–Backend–PostgreSQL (`V1..V9`)–MinIO–SMTP documentada; corrida E2E local pendiente |
-| 4 | **Pruebas Funcionales / E2E** | [04 — Pruebas Funcionales / E2E](./04-pruebas-funcionales-e2e.md) | 5 suites implementadas (`app`, `flujos-criticos`, `mfa`, `password-reset`, `autorizacion`) + diseño `seguridad` |
-| 5 | **Pruebas de Seguridad** | [05 — Pruebas de Seguridad](./05-pruebas-seguridad.md) | Headers/TLS verificados en producción + matriz OWASP + diseño `seguridad.e2e-spec.ts` |
-| 6 | **Documentación de Casos de Prueba** | [06 — Casos de Prueba](./06-casos-de-prueba.md) | Matriz estructurada de 24+ casos (`ID`, descripción, precondiciones, pasos, esperado, obtenido, estado) |
-| 7 | **Registro y Gestión de Defectos** | [07 — Registro de Defectos](./07-registro-defectos.md) | Bugs reales cerrados (`47` issues `bug`/`security`) y abiertos (`#121–#123`, incidencia CD `#47992505642`) desde GitHub |
-| 8 | **CI/CD y Automatización** | [08 — CI/CD y Automatización](./08-ci-cd.md) | Pipelines de los 3 repos documentados + IDs/URLs reales de GitHub Actions |
-| 9 | **Proceso de Liberación (Release)** | [09 — Proceso de Liberación](./09-proceso-release.md) | Política SemVer `v1.0.0`, CHANGELOG consolidado, checklist, estrategia de despliegue y rollback en 3 niveles |
-| 10 | **Despliegue en Producción** | [10 — Despliegue en Producción](./10-despliegue-produccion.md) | Verificado en vivo en [`https://biblio-tk.duckdns.org`](https://biblio-tk.duckdns.org) (TLS Let's Encrypt, 301, `/api/health`, `/docs` 404) |
-| 11 | **Monitoreo y Logging** | [11 — Monitoreo y Logging](./11-monitoreo-logging.md) | `/health`, rotación Docker y `logs_sistema` activos + diseño `/health/metrics`, logs JSON y `monitor-health.sh` |
-| 12 | **Manual de Usuario** | [12 — Manual de Usuario](./12-manual-usuario.md) | Manual completo por rol, credenciales de prueba y flujos paso a paso |
+> Las pruebas, CI/CD, liberación, despliegue, monitoreo y manual de usuario están en la [Unidad 4](../Unidad4/README.md).
 
 ---
 
-## 📂 Carpeta de Evidencias (`./evidencias/`)
+## Índice por criterio de la rúbrica
 
-- [backend-unit-coverage.txt](./evidencias/backend-unit-coverage.txt) — Salida real de `npm run test:cov` en `bibliotk-backend` (`46/46` suites, `345/345` tests).
-- [frontend-unit-tests.txt](./evidencias/frontend-unit-tests.txt) — Salida real de `npx ng test --watch=false` en `bibliotk-frontend` (`58/58` archivos, `441/441` tests).
-- [produccion-https-check.txt](./evidencias/produccion-https-check.txt) — Verificación real HTTPS/TLS, cabeceras de seguridad, `/api/health` (`200`) y `/docs` (`404`) en `https://biblio-tk.duckdns.org`.
-- [github-ci-runs.txt](./evidencias/github-ci-runs.txt) — Historial real de ejecuciones de GitHub Actions en los 3 repositorios.
-- [github-issues-bugs.txt](./evidencias/github-issues-bugs.txt) — Listado real de issues abiertas/cerradas y PRs `fix`/`security` de GitHub.
-- [GUIA_CAPTURAS.md](./evidencias/GUIA_CAPTURAS.md) — Checklist exacto de evidencias pendientes y capturas visuales opcionales.
+| Criterio de la rúbrica | Documento |
+| :--- | :--- |
+| Alineación con Alcances, Limitaciones y MVP | [01 — Alineación con el MVP](./01-alineacion-mvp.md) |
+| Fidelidad UI/UX respecto a Maquetado y Prototipo | [02 — UI/UX vs prototipo](./02-ui-ux-vs-prototipo.md) |
+| Implementación Frontend | [03 — Arquitectura §1](./03-arquitectura-front-back-bd.md#1-frontend-bibliotk-frontend) |
+| Implementación Backend | [03 — Arquitectura §2](./03-arquitectura-front-back-bd.md#2-backend-bibliotk-backend) |
+| Integración Frontend-Backend | [03 — Arquitectura §3](./03-arquitectura-front-back-bd.md#3-integración-frontend--backend) |
+| Base de Datos | [03 — Arquitectura §4](./03-arquitectura-front-back-bd.md#4-base-de-datos-bibliotk-infradatabasemigrations) y [Diccionario de Datos](../diccionarioDatos.md) |
+| Uso de Patrones de Diseño | [04 — Patrones de diseño](./04-patrones-diseno.md) |
+| Autenticación de Usuario | [05 — Autenticación §1](./05-autenticacion-sesiones-recuperacion.md#1-autenticación-de-usuario) |
+| Manejo de Multisesiones | [05 — Autenticación §2](./05-autenticacion-sesiones-recuperacion.md#2-manejo-de-multisesiones) |
+| Recuperación de Contraseñas | [05 — Autenticación §3](./05-autenticacion-sesiones-recuperacion.md#3-recuperación-de-contraseña) |
+| Manejo de Rutas Seguras en el Backend | [06 — Seguridad §1](./06-seguridad-rutas-owasp.md#1-rutas-seguras-política-secure-by-default) |
+| Principios de Seguridad y Buenas Prácticas | [06 — Seguridad §2](./06-seguridad-rutas-owasp.md#2-principios-de-seguridad-aplicados-owasp-top-10) |
+| Control de Versiones y Flujo de Trabajo | [07 — Git §1–§2](./07-git-y-politicas-pr.md) |
+| Aplicación de Políticas de Pull Request | [07 — Git §3–§4](./07-git-y-politicas-pr.md#3-políticas-de-pull-request) |
+| Repositorio y documentación técnica final | README de cada repositorio: [backend](https://github.com/Biblio-TK/bibliotk-backend#readme), [frontend](https://github.com/Biblio-TK/bibliotk-frontend#readme), [infra](https://github.com/Biblio-TK/bibliotk-infra#readme) |
+| Metodología y Análisis de Riesgos por Sprint | [08 — Metodología y riesgos por sprint](./08-metodologia-y-riesgos-por-sprint.md) |
+
+---
+
+## Trabajo en curso que actualiza esta unidad
+
+| Issue | Tema | Documento que se actualiza al cerrarlo |
+| :--- | :--- | :--- |
+| [`bibliotk-backend#85`](https://github.com/Biblio-TK/bibliotk-backend/issues/85), [`bibliotk-frontend#129`](https://github.com/Biblio-TK/bibliotk-frontend/issues/129) | Multisesiones: listado y cierre remoto | 05 §2 |
+| [`bibliotk-backend#86`](https://github.com/Biblio-TK/bibliotk-backend/issues/86), [`bibliotk-frontend#130`](https://github.com/Biblio-TK/bibliotk-frontend/issues/130) | Recuperación por pregunta secreta | 05 §3 |
+| [`bibliotk-infra#26`](https://github.com/Biblio-TK/bibliotk-infra/issues/26) | Migraciones `V10` y `V11` | 03 §4 y Diccionario de Datos |
+| [`bibliotk-docs#2`](https://github.com/Biblio-TK/bibliotk-docs/issues/2) | Aprobación obligatoria en PRs y CODEOWNERS | 07 §3 |
+| [`bibliotk-backend#88`](https://github.com/Biblio-TK/bibliotk-backend/issues/88), [`bibliotk-frontend#131`](https://github.com/Biblio-TK/bibliotk-frontend/issues/131) | README reproducibles | Este índice |
+
+## Evidencias visuales
+
+Las capturas van en [`evidencias/capturas/`](./evidencias/capturas/). La lista de capturas de UI está en [02 §4](./02-ui-ux-vs-prototipo.md#4-capturas-comparativas); además: `ruleset.png` (07) y minutas de ceremonias en `evidencias/ceremonias/` (08).
