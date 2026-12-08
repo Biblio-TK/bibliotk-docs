@@ -47,7 +47,7 @@ Este documento describe la cobertura de **pruebas funcionales y End-to-End (E2E)
 - **Inscripción y Credencial QR:** Validación de aceptación de términos (`aceptaTerminos: true`), verificación de `recaptchaToken`, dictamen a `ACTIVO` y emisión de token QR único (`QR-BIBLIOTK-...`).
 - **Catalogación y Portadas en MinIO:** Alta de lote con múltiples ejemplares y ubicaciones topográficas por ejemplar (`pasillo`/`estante`), cálculo/validación de `costo_estimado` (`$0–$50,000 MXN`), descarga de portadas externas hacia MinIO (`/uploads/portadas/...`) y fallback local SVG.
 - **Autopréstamo, Renovaciones y Multas:** Creación de solicitud de autopréstamo pendiente, autorización obligatoria por bibliotecario, regla de **máximo 1 renovación** dentro de la ventana de **3 días previos al vencimiento**, devolución con detección de daño físico y aplicación automática de multa + auditoría en `logs_sistema`.
-- **Modo Offline (Mostrador PWA):** Captura de operaciones sin conexión en `IndexedDB` y sincronización en lote al restablecer red (`POST /sync-offline/batch`).
+- **Modo Offline (Mostrador PWA):** Captura de operaciones sin conexión en `IndexedDB` y sincronización en lote al restablecer red (`POST /sync/batch`).
 
 ---
 
@@ -66,10 +66,20 @@ Este documento describe la cobertura de **pruebas funcionales y End-to-End (E2E)
 
 ---
 
-## 4. Evidencias y Pendientes
+## 4. Evidencias
 
-- **Ejecutado sobre `origin/develop` (`fbe4d98`):** 6 suites y **71 pruebas en verde** contra PostgreSQL 16 de `bibliotk-infra` con `V1..V9` ([backend-e2e-integracion.txt](./evidencias/backend-e2e-integracion.txt)). Se regenera con `evidencias/regenerar-evidencias.sh`.
-- `[PENDIENTE EVIDENCIA]`: Capturas visuales de los flujos funcionales clave ejecutados en `https://biblio-tk.duckdns.org` (ver lista exacta en [`evidencias/GUIA_CAPTURAS.md`](./evidencias/GUIA_CAPTURAS.md)).
+- **Ejecutado sobre `origin/develop` (`e967dc6`):** 7 suites y **85 pruebas en verde** contra PostgreSQL 16 de `bibliotk-infra` con `V1..V11` ([backend-e2e-integracion.txt](./evidencias/backend-e2e-integracion.txt)). Se regenera con `evidencias/regenerar-evidencias.sh`.
+- **Capturas de los flujos funcionales clave** (entorno local con el seed de desarrollo, mismas imágenes Docker y migraciones que producción; ver [`evidencias/GUIA_CAPTURAS.md`](./evidencias/GUIA_CAPTURAS.md)):
+
+| Flujo | Requerimientos | Captura |
+| :--- | :--- | :--- |
+| Catálogo público y ficha de libro | RF-10 / RF-11 / RF-12 | [`ui-catalogo-publico.png`](./evidencias/capturas/ui-catalogo-publico.png) |
+| Login y verificación MFA (TOTP o código de respaldo) | RF-21 / RF-22 | [`ui-login-mfa.png`](./evidencias/capturas/ui-login-mfa.png) |
+| Recuperación de contraseña por correo | RF-23 | [`ui-recuperar-password.png`](./evidencias/capturas/ui-recuperar-password.png) |
+| Panel del lector, credencial QR y autopréstamo | RF-03 / RF-09 / RF-10 | [`ui-lector-credencial-autoprestamo.png`](./evidencias/capturas/ui-lector-credencial-autoprestamo.png) |
+| Mostrador, alta de material y modo offline | RF-04 / RF-07 / RF-18–RF-20 | [`ui-bibliotecario-mostrador-offline.png`](./evidencias/capturas/ui-bibliotecario-mostrador-offline.png) |
+| Panel de administración (personal, tarifas, MFA, sesiones) | RF-14 / RF-16 / RF-21 | [`ui-admin-panel.png`](./evidencias/capturas/ui-admin-panel.png) |
+| Bitácora de auditoría | RF-17 | [`ui-auditoria-logs.png`](./evidencias/capturas/ui-auditoria-logs.png) |
 
 ---
 

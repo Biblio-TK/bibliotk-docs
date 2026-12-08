@@ -1,7 +1,7 @@
 === FRONTEND UNIT TESTS ===
-Fecha: 2026-12-08T10:35:22-0600
-Commit: 31f04e3 (origin/develop)
-Fuente: GitHub Actions run 48100835833 (https://github.com/Biblio-TK/bibliotk-frontend/actions/runs/48100835833), paso "Run unit tests with coverage"
+Fecha: 2026-12-08T14:31:25-0600
+Commit: c680e4e (origin/develop)
+Fuente: GitHub Actions run 48150322563 (https://github.com/Biblio-TK/bibliotk-frontend/actions/runs/48150322563), paso "Run unit tests with coverage"
 Comando: npm run test:cov (ng test --watch=false --coverage)
 Node: 22 (runner ubuntu-latest)
 ---
@@ -18,138 +18,142 @@ Using Vitest configuration file: /home/runner/work/bibliotk-frontend/bibliotk-fr
 ❯ Building...
 ✔ Building...
 Initial chunk files                                                                                           | Names                                                                                                      |  Raw size
-chunk-NTPCYHNC.js                                                                                             | -                                                                                                          | 324.08 kB |
-styles.css                                                                                                    | styles                                                                                                     | 234.83 kB |
-chunk-BXHHOEAF.js                                                                                             | -                                                                                                          | 201.94 kB |
-chunk-2RI7BJ7J.js                                                                                             | -                                                                                                          | 183.75 kB |
-chunk-63MP7RF7.js                                                                                             | -                                                                                                          | 166.26 kB |
-chunk-764VSNOT.js                                                                                             | -                                                                                                          | 115.60 kB |
-chunk-5ZQGDAEF.js                                                                                             | -                                                                                                          | 112.02 kB |
-chunk-HYVXGQZC.js                                                                                             | -                                                                                                          | 108.22 kB |
-chunk-ASNJOBFW.js                                                                                             | -                                                                                                          | 106.17 kB |
-chunk-RAY7KIG5.js                                                                                             | -                                                                                                          |  95.72 kB |
-chunk-QVTHY3YF.js                                                                                             | -                                                                                                          |  87.32 kB |
+chunk-RS5NAFBY.js                                                                                             | -                                                                                                          | 324.08 kB |
+styles.css                                                                                                    | styles                                                                                                     | 238.76 kB |
+chunk-WGULRONY.js                                                                                             | -                                                                                                          | 202.35 kB |
+chunk-SUWOAY4B.js                                                                                             | -                                                                                                          | 187.25 kB |
+chunk-S3SKWUQC.js                                                                                             | -                                                                                                          | 166.26 kB |
+chunk-LB3452A4.js                                                                                             | -                                                                                                          | 115.60 kB |
+chunk-BAW7T4PH.js                                                                                             | -                                                                                                          | 114.05 kB |
+chunk-3ZGLEHOO.js                                                                                             | -                                                                                                          | 108.22 kB |
+chunk-CEVKOTK7.js                                                                                             | -                                                                                                          | 106.31 kB |
+chunk-BC2CX4VQ.js                                                                                             | -                                                                                                          |  96.41 kB |
+chunk-T7JMQE2R.js                                                                                             | -                                                                                                          |  88.18 kB |
 chunk-23XYABPJ.js                                                                                             | -                                                                                                          |  83.61 kB |
-chunk-ATNLP7WK.js                                                                                             | -                                                                                                          |  82.20 kB |
-chunk-S3TNP4RT.js                                                                                             | -                                                                                                          |  77.58 kB |
-chunk-LFMYGIIY.js                                                                                             | -                                                                                                          |  69.69 kB |
+chunk-SJHVP3XD.js                                                                                             | -                                                                                                          |  82.20 kB |
+chunk-56FTNUZV.js                                                                                             | -                                                                                                          |  77.58 kB |
+chunk-QWUYDXZQ.js                                                                                             | -                                                                                                          |  77.48 kB |
+chunk-ZADOPUVT.js                                                                                             | -                                                                                                          |  70.06 kB |
 chunk-SKXKJOUJ.js                                                                                             | -                                                                                                          |  66.48 kB |
 chunk-TTAPTMQC.js                                                                                             | -                                                                                                          |  65.54 kB |
-chunk-Z225VBGI.js                                                                                             | -                                                                                                          |  64.16 kB |
-chunk-7WLU5G6P.js                                                                                             | -                                                                                                          |  51.85 kB |
-chunk-6KHAVWND.js                                                                                             | -                                                                                                          |  51.33 kB |
+chunk-7FPZSGGE.js                                                                                             | -                                                                                                          |  64.16 kB |
+chunk-PPKF6HBO.js                                                                                             | -                                                                                                          |  52.04 kB |
+chunk-M6KMTOLN.js                                                                                             | -                                                                                                          |  51.78 kB |
+chunk-CNWXYGRZ.js                                                                                             | -                                                                                                          |  50.75 kB |
 chunk-DK2FGVZ6.js                                                                                             | -                                                                                                          |  48.33 kB |
+chunk-I4IPEWES.js                                                                                             | -                                                                                                          |  48.12 kB |
 chunk-2WSJZ7QW.js                                                                                             | -                                                                                                          |  47.91 kB |
-chunk-X2P3VLEE.js                                                                                             | -                                                                                                          |  47.54 kB |
 chunk-Q356IXAH.js                                                                                             | -                                                                                                          |  46.89 kB |
-chunk-N5CIY2R4.js                                                                                             | -                                                                                                          |  43.24 kB |
-chunk-PDMQWWFB.js                                                                                             | -                                                                                                          |  41.96 kB |
-chunk-SQ3XGK2W.js                                                                                             | -                                                                                                          |  41.71 kB |
-chunk-GDO64STU.js                                                                                             | -                                                                                                          |  40.49 kB |
-chunk-P7Y2Q57Q.js                                                                                             | -                                                                                                          |  40.19 kB |
-chunk-JDAMMNTM.js                                                                                             | -                                                                                                          |  34.77 kB |
-chunk-J2VOUCBG.js                                                                                             | -                                                                                                          |  31.69 kB |
+chunk-LP2PAHE4.js                                                                                             | -                                                                                                          |  46.73 kB |
+chunk-JQ6M4A2S.js                                                                                             | -                                                                                                          |  43.24 kB |
+chunk-TQ4RFQVV.js                                                                                             | -                                                                                                          |  41.96 kB |
+chunk-5VQQOUJS.js                                                                                             | -                                                                                                          |  41.74 kB |
+chunk-V3FCS67W.js                                                                                             | -                                                                                                          |  41.71 kB |
+chunk-JL3X6KG5.js                                                                                             | -                                                                                                          |  40.19 kB |
+chunk-FVVSAFHS.js                                                                                             | -                                                                                                          |  31.69 kB |
 chunk-CL5NHJ4M.js                                                                                             | -                                                                                                          |  28.33 kB |
 chunk-2MBIP727.js                                                                                             | -                                                                                                          |  28.32 kB |
+spec-app-features-catalogacion-pages-book-ingestion-page-book-ingestion-page.component.js                     | spec-app-features-catalogacion-pages-book-ingestion-page-book-ingestion-page.component                     |  24.89 kB |
 chunk-LIHEWKF2.js                                                                                             | -                                                                                                          |  24.05 kB |
 spec-app-features-catalogo-catalogo.component.js                                                              | spec-app-features-catalogo-catalogo.component                                                              |  23.32 kB |
 chunk-XRHWH3IS.js                                                                                             | -                                                                                                          |  22.98 kB |
-chunk-3Z3S6ESN.js                                                                                             | -                                                                                                          |  22.57 kB |
-chunk-3F67JNK4.js                                                                                             | -                                                                                                          |  21.18 kB |
-spec-app-features-bibliotecario-bibliotecario-dashboard.component.js                                          | spec-app-features-bibliotecario-bibliotecario-dashboard.component                                          |  20.91 kB |
-spec-app-features-catalogacion-pages-book-ingestion-page-book-ingestion-page.component.js                     | spec-app-features-catalogacion-pages-book-ingestion-page-book-ingestion-page.component                     |  19.19 kB |
-spec-app-features-auth-login-login.component.js                                                               | spec-app-features-auth-login-login.component                                                               |  18.95 kB |
+chunk-5UYTTTK3.js                                                                                             | -                                                                                                          |  22.57 kB |
+spec-app-features-bibliotecario-bibliotecario-dashboard.component.js                                          | spec-app-features-bibliotecario-bibliotecario-dashboard.component                                          |  21.25 kB |
+chunk-2GK2N3CW.js                                                                                             | -                                                                                                          |  21.18 kB |
+spec-app-features-auth-login-login.component.js                                                               | spec-app-features-auth-login-login.component                                                               |  19.33 kB |
 spec-app-features-admin-components-personal-admin-personal-admin.component.js                                 | spec-app-features-admin-components-personal-admin-personal-admin.component                                 |  18.57 kB |
 spec-app-features-usuarios-pages-padron-page-padron-page.component.js                                         | spec-app-features-usuarios-pages-padron-page-padron-page.component                                         |  17.88 kB |
 spec-app-features-auth-registro-registro.component.js                                                         | spec-app-features-auth-registro-registro.component                                                         |  16.20 kB |
+spec-app-core-auth-auth.service.js                                                                            | spec-app-core-auth-auth.service                                                                            |  15.47 kB |
 spec-app-features-circulacion-services-mostrador-circulacion.service.js                                       | spec-app-features-circulacion-services-mostrador-circulacion.service                                       |  15.31 kB |
-chunk-WLNUBANO.js                                                                                             | -                                                                                                          |  15.21 kB |
-chunk-JWD44CP3.js                                                                                             | -                                                                                                          |  15.07 kB |
+chunk-GCOW4PQB.js                                                                                             | -                                                                                                          |  15.26 kB |
+chunk-ZQXYELOZ.js                                                                                             | -                                                                                                          |  15.21 kB |
+spec-app-features-lector-lector-dashboard.component.js                                                        | spec-app-features-lector-lector-dashboard.component                                                        |  13.99 kB |
 spec-app-features-catalogacion-components-webcam-cover-modal-webcam-cover-modal.component.js                  | spec-app-features-catalogacion-components-webcam-cover-modal-webcam-cover-modal.component                  |  13.81 kB |
-spec-app-features-lector-lector-dashboard.component.js                                                        | spec-app-features-lector-lector-dashboard.component                                                        |  13.65 kB |
 spec-app-core-services-offline-sync.service.js                                                                | spec-app-core-services-offline-sync.service                                                                |  12.80 kB |
+chunk-CMVRBGML.js                                                                                             | -                                                                                                          |  12.58 kB |
 chunk-7C6AAH26.js                                                                                             | -                                                                                                          |  12.44 kB |
-spec-app-core-auth-auth.service.js                                                                            | spec-app-core-auth-auth.service                                                                            |  12.29 kB |
 chunk-7AE5EZNL.js                                                                                             | -                                                                                                          |  12.12 kB |
 spec-app-features-autoprestamo-validar-autoprestamo.component.js                                              | spec-app-features-autoprestamo-validar-autoprestamo.component                                              |  11.92 kB |
 spec-app-features-bibliotecario-components-ejemplares-sedes-ejemplares-sedes.component.js                     | spec-app-features-bibliotecario-components-ejemplares-sedes-ejemplares-sedes.component                     |  11.81 kB |
 spec-app-features-multas-multas-panel.component.js                                                            | spec-app-features-multas-multas-panel.component                                                            |  11.61 kB |
 chunk-GUTMMVE4.js                                                                                             | -                                                                                                          |  11.57 kB |
-chunk-6J5BMOEG.js                                                                                             | -                                                                                                          |  11.56 kB |
+spec-app-features-multas-configuracion-tarifas.component.js                                                   | spec-app-features-multas-configuracion-tarifas.component                                                   |  11.07 kB |
+chunk-6SUG3J7X.js                                                                                             | -                                                                                                          |  10.77 kB |
 spec-app-features-multas-services-gestion-multas.service.js                                                   | spec-app-features-multas-services-gestion-multas.service                                                   |  10.62 kB |
 chunk-6JPENTAF.js                                                                                             | -                                                                                                          |  10.61 kB |
-chunk-5LTD45PU.js                                                                                             | -                                                                                                          |  10.59 kB |
 spec-app-features-autoprestamo-autoprestamo-page.component.js                                                 | spec-app-features-autoprestamo-autoprestamo-page.component                                                 |  10.33 kB |
 spec-app-features-catalogo-pages-book-detail-page-book-detail-page.component.js                               | spec-app-features-catalogo-pages-book-detail-page-book-detail-page.component                               |  10.30 kB |
 spec-app-features-autoprestamo-autoprestamo.service.js                                                        | spec-app-features-autoprestamo-autoprestamo.service                                                        |  10.19 kB |
-spec-app-features-admin-admin-dashboard.component.js                                                          | spec-app-features-admin-admin-dashboard.component                                                          |   9.73 kB |
+spec-app-features-admin-admin-dashboard.component.js                                                          | spec-app-features-admin-admin-dashboard.component                                                          |  10.07 kB |
+spec-app-features-auth-recuperar-password-recuperar-password.component.js                                     | spec-app-features-auth-recuperar-password-recuperar-password.component                                     |   9.65 kB |
 chunk-LR3ZFMME.js                                                                                             | -                                                                                                          |   9.57 kB |
 spec-app-features-catalogacion-components-barcode-scanner-modal-barcode-scanner-modal.component.js            | spec-app-features-catalogacion-components-barcode-scanner-modal-barcode-scanner-modal.component            |   9.38 kB |
 chunk-GJUQH3HN.js                                                                                             | -                                                                                                          |   9.16 kB |
 spec-app-features-circulacion-pages-mostrador-page-mostrador-page.component.js                                | spec-app-features-circulacion-pages-mostrador-page-mostrador-page.component                                |   8.91 kB |
 chunk-PMDWNPZS.js                                                                                             | -                                                                                                          |   8.62 kB |
-chunk-T2BRHZSQ.js                                                                                             | -                                                                                                          |   8.53 kB |
+chunk-M5X5WX6M.js                                                                                             | -                                                                                                          |   8.53 kB |
 spec-app-shared-components-captura-foto-captura-foto.component.js                                             | spec-app-shared-components-captura-foto-captura-foto.component                                             |   8.45 kB |
 chunk-PGETE3QM.js                                                                                             | -                                                                                                          |   8.38 kB |
-chunk-ZUGKCSUE.js                                                                                             | -                                                                                                          |   8.21 kB |
+chunk-IPQKPGWV.js                                                                                             | -                                                                                                          |   8.21 kB |
+spec-app-core-auth-auth.interceptor.js                                                                        | spec-app-core-auth-auth.interceptor                                                                        |   7.92 kB |
+spec-app-shared-directives-book-cover-fallback.directive.js                                                   | spec-app-shared-directives-book-cover-fallback.directive                                                   |   7.84 kB |
 spec-app-features-catalogacion-components-ingestion-success-dialog-ingestion-success-dialog.component.js      | spec-app-features-catalogacion-components-ingestion-success-dialog-ingestion-success-dialog.component      |   7.69 kB |
 spec-app-features-bibliotecario-components-notificaciones-circulacion-notificaciones-circulacion.component.js | spec-app-features-bibliotecario-components-notificaciones-circulacion-notificaciones-circulacion.component |   7.56 kB |
+spec-app-features-auth-components-sesiones-activas-sesiones-activas.component.js                              | spec-app-features-auth-components-sesiones-activas-sesiones-activas.component                              |   7.42 kB |
 chunk-ICE2RM4H.js                                                                                             | -                                                                                                          |   7.31 kB |
-spec-app-features-multas-configuracion-tarifas.component.js                                                   | spec-app-features-multas-configuracion-tarifas.component                                                   |   7.28 kB |
 spec-app-features-bibliotecario-components-sync-panel-sync-panel.component.js                                 | spec-app-features-bibliotecario-components-sync-panel-sync-panel.component                                 |   7.28 kB |
-spec-app-core-auth-auth.interceptor.js                                                                        | spec-app-core-auth-auth.interceptor                                                                        |   7.16 kB |
+spec-app-core-auth-mfa-step-up.interceptor.js                                                                 | spec-app-core-auth-mfa-step-up.interceptor                                                                 |   7.22 kB |
 spec-app-core-auth-mfa-step-up.service.js                                                                     | spec-app-core-auth-mfa-step-up.service                                                                     |   6.98 kB |
 spec-app-features-auth-components-mfa-seguridad-card-mfa-seguridad-card.component.js                          | spec-app-features-auth-components-mfa-seguridad-card-mfa-seguridad-card.component                          |   6.93 kB |
-spec-app-core-auth-mfa-step-up.interceptor.js                                                                 | spec-app-core-auth-mfa-step-up.interceptor                                                                 |   6.90 kB |
 spec-app-features-auth-registro-solicitud-registro-solicitud.component.js                                     | spec-app-features-auth-registro-solicitud-registro-solicitud.component                                     |   6.62 kB |
 spec-app-features-catalogo-services-catalogo-publico.service.js                                               | spec-app-features-catalogo-services-catalogo-publico.service                                               |   6.60 kB |
 spec-app-shared-components-book-card-book-card.component.js                                                   | spec-app-shared-components-book-card-book-card.component                                                   |   6.55 kB |
-spec-app-shared-directives-book-cover-fallback.directive.js                                                   | spec-app-shared-directives-book-cover-fallback.directive                                                   |   6.32 kB |
 spec-app-core-auth-mfa-step-up-dialog-mfa-step-up-dialog.component.js                                         | spec-app-core-auth-mfa-step-up-dialog-mfa-step-up-dialog.component                                         |   6.07 kB |
 chunk-BRA4PPW6.js                                                                                             | -                                                                                                          |   5.97 kB |
-spec-app-features-lector-pages-credencial-page-credencial-page.component.js                                   | spec-app-features-lector-pages-credencial-page-credencial-page.component                                   |   5.85 kB |
+spec-app-features-auth-components-pregunta-seguridad-card-pregunta-seguridad-card.component.js                | spec-app-features-auth-components-pregunta-seguridad-card-pregunta-seguridad-card.component                |   5.97 kB |
+spec-app-features-lector-pages-credencial-page-credencial-page.component.js                                   | spec-app-features-lector-pages-credencial-page-credencial-page.component                                   |   5.91 kB |
 spec-app-features-multas-solicitudes-registro.component.js                                                    | spec-app-features-multas-solicitudes-registro.component                                                    |   5.82 kB |
-chunk-FPKTSMGQ.js                                                                                             | -                                                                                                          |   5.70 kB |
+chunk-XTEPYTG7.js                                                                                             | -                                                                                                          |   5.70 kB |
 spec-app-features-auth-restablecer-password-restablecer-password.component.js                                 | spec-app-features-auth-restablecer-password-restablecer-password.component                                 |   5.68 kB |
 spec-app-features-lector-services-mis-prestamos.service.js                                                    | spec-app-features-lector-services-mis-prestamos.service                                                    |   5.57 kB |
 spec-app-features-usuarios-services-dictamen-usuarios.service.js                                              | spec-app-features-usuarios-services-dictamen-usuarios.service                                              |   5.49 kB |
 spec-app-core-services-book-catalog.service.js                                                                | spec-app-core-services-book-catalog.service                                                                |   5.30 kB |
 chunk-JBWBLPNK.js                                                                                             | -                                                                                                          |   5.19 kB |
 spec-app-shared-components-site-navbar-site-navbar.component.js                                               | spec-app-shared-components-site-navbar-site-navbar.component                                               |   5.18 kB |
-chunk-FJXHBOGJ.js                                                                                             | -                                                                                                          |   5.08 kB |
+chunk-S4VNVK6Y.js                                                                                             | -                                                                                                          |   5.08 kB |
 spec-app-core-services-offline-queue-db.service.js                                                            | spec-app-core-services-offline-queue-db.service                                                            |   5.04 kB |
+chunk-I5XLPNKE.js                                                                                             | -                                                                                                          |   5.01 kB |
 spec-app-features-landing-landing.component.js                                                                | spec-app-features-landing-landing.component                                                                |   4.88 kB |
 spec-app-features-usuarios-components-dictamen-dialog-dictamen-dialog.component.js                            | spec-app-features-usuarios-components-dictamen-dialog-dictamen-dialog.component                            |   4.73 kB |
-spec-app-app.routes.js                                                                                        | spec-app-app.routes                                                                                        |   4.59 kB |
-chunk-SF2HRLYN.js                                                                                             | -                                                                                                          |   4.57 kB |
+spec-app-app.routes.js                                                                                        | spec-app-app.routes                                                                                        |   4.65 kB |
 spec-app-shared-components-availability-badge-availability-badge.component.js                                 | spec-app-shared-components-availability-badge-availability-badge.component                                 |   4.50 kB |
+chunk-L2LLYXG3.js                                                                                             | -                                                                                                          |   4.50 kB |
 chunk-Y3JXOJPI.js                                                                                             | -                                                                                                          |   4.47 kB |
 chunk-X2S7527W.js                                                                                             | -                                                                                                          |   4.35 kB |
-chunk-LY4MMZEF.js                                                                                             | -                                                                                                          |   4.34 kB |
-chunk-UDEZEJWH.js                                                                                             | -                                                                                                          |   4.32 kB |
+chunk-OIH5MGQD.js                                                                                             | -                                                                                                          |   4.34 kB |
+chunk-BAJXZW6Z.js                                                                                             | -                                                                                                          |   4.32 kB |
 spec-app-shared-utils-prestamo-renovacion.util.js                                                             | spec-app-shared-utils-prestamo-renovacion.util                                                             |   4.30 kB |
 spec-app-shared-directives-bloquear-cierre-dialogo.directive.js                                               | spec-app-shared-directives-bloquear-cierre-dialogo.directive                                               |   4.25 kB |
 spec-app-features-admin-components-auditoria-logs-auditoria-logs.component.js                                 | spec-app-features-admin-components-auditoria-logs-auditoria-logs.component                                 |   4.20 kB |
-chunk-REP276M7.js                                                                                             | -                                                                                                          |   4.02 kB |
-spec-app-features-auth-recuperar-password-recuperar-password.component.js                                     | spec-app-features-auth-recuperar-password-recuperar-password.component                                     |   3.59 kB |
 spec-app-core-services-recaptcha.service.js                                                                   | spec-app-core-services-recaptcha.service                                                                   |   3.50 kB |
 spec-app-features-catalogacion-services-ubicaciones-inventario.service.js                                     | spec-app-features-catalogacion-services-ubicaciones-inventario.service                                     |   3.44 kB |
 spec-app-core-auth-auth.guard.js                                                                              | spec-app-core-auth-auth.guard                                                                              |   3.31 kB |
-chunk-47US2IG7.js                                                                                             | -                                                                                                          |   3.30 kB |
+chunk-KX36DLBQ.js                                                                                             | -                                                                                                          |   3.30 kB |
 spec-app-features-lector-components-lector-navbar-lector-navbar.component.js                                  | spec-app-features-lector-components-lector-navbar-lector-navbar.component                                  |   3.25 kB |
-chunk-GX5XOD53.js                                                                                             | -                                                                                                          |   2.88 kB |
+chunk-OS7N5TQG.js                                                                                             | -                                                                                                          |   2.88 kB |
 spec-app-app.js                                                                                               | spec-app-app                                                                                               |   2.78 kB |
 spec-app-core-services-connectivity-observer.service.js                                                       | spec-app-core-services-connectivity-observer.service                                                       |   2.74 kB |
 spec-app-app.config.js                                                                                        | spec-app-app.config                                                                                        |   2.63 kB |
 chunk-X5ZT5FLZ.js                                                                                             | -                                                                                                          |   2.51 kB |
 spec-app-features-usuarios-services-padron-usuarios.service.js                                                | spec-app-features-usuarios-services-padron-usuarios.service                                                |   2.44 kB |
 chunk-RGHBW7IE.js                                                                                             | -                                                                                                          |   2.44 kB |
-spec-app-features-multas-toasts.js                                                                            | spec-app-features-multas-toasts                                                                            |   2.35 kB |
+spec-app-features-multas-toasts.js                                                                            | spec-app-features-multas-toasts                                                                            |   2.42 kB |
 spec-app-shared-validators-usuario.validators.js                                                              | spec-app-shared-validators-usuario.validators                                                              |   2.32 kB |
 spec-app-features-lector-services-mi-credencial.service.js                                                    | spec-app-features-lector-services-mi-credencial.service                                                    |   2.24 kB |
 spec-app-shared-components-theme-toggle-theme-toggle.component.js                                             | spec-app-shared-components-theme-toggle-theme-toggle.component                                             |   2.21 kB |
 chunk-6D5AV3F4.js                                                                                             | -                                                                                                          |   2.12 kB |
-chunk-2X4FNZMS.js                                                                                             | -                                                                                                          |   1.99 kB |
+chunk-X4VAHWCI.js                                                                                             | -                                                                                                          |   2.08 kB |
 chunk-ZKI7ELIM.js                                                                                             | -                                                                                                          |   1.94 kB |
 chunk-NY4HJVSG.js                                                                                             | -                                                                                                          |   1.93 kB |
 spec-app-features-lector-services-mis-multas.service.js                                                       | spec-app-features-lector-services-mis-multas.service                                                       |   1.92 kB |
@@ -161,7 +165,7 @@ spec-app-core-auth-jwt.util.js                                                  
 chunk-BJEN4PNE.js                                                                                             | -                                                                                                          |   1.50 kB |
 chunk-72JADFNC.js                                                                                             | -                                                                                                          |   1.40 kB |
 init-testbed.js                                                                                               | init-testbed                                                                                               |   1.21 kB |
-chunk-3TVW3URM.js                                                                                             | -                                                                                                          |   1.05 kB |
+chunk-SV2HUU5C.js                                                                                             | -                                                                                                          |   1.05 kB |
 chunk-RC33QDF4.js                                                                                             | -                                                                                                          | 995 bytes |
 chunk-XRG4KQYC.js                                                                                             | -                                                                                                          | 977 bytes |
 vitest-mock-patch.js                                                                                          | vitest-mock-patch                                                                                          | 974 bytes |
@@ -188,34 +192,34 @@ chunk-VANAMET2.js                                                               
 chunk-RG3CZSJL.js                                                                                             | -                                                                                                          | 349 bytes |
 chunk-3WN4J3OU.js                                                                                             | -                                                                                                          | 347 bytes |
 
-                                                                                                              | Initial total                                                                                              |   3.74 MB
+                                                                                                              | Initial total                                                                                              |   3.93 MB
 
 Lazy chunk files                                                                                              | Names                                                                                                      |  Raw size
-chunk-KPESHJAR.js                                                                                             | dashboard-component                                                                                        |  20.45 kB |
-chunk-LAQLFG7O.js                                                                                             | bibliotecario-dashboard-component                                                                          |   2.05 kB |
-chunk-SW6GBDTS.js                                                                                             | book-ingestion-page-component                                                                              |   1.12 kB |
-chunk-XWVRYQXL.js                                                                                             | admin-dashboard-component                                                                                  | 866 bytes |
-chunk-YWRILS5G.js                                                                                             | lector-dashboard-component                                                                                 | 688 bytes |
-chunk-SGISMHY3.js                                                                                             | admin-multas-page-component                                                                                | 688 bytes |
-chunk-QGPEJTAC.js                                                                                             | autoprestamo-page-component                                                                                | 666 bytes |
-chunk-B2LIXNU3.js                                                                                             | book-detail-page-component                                                                                 | 566 bytes |
-chunk-4ZUO5HSQ.js                                                                                             | catalogo-component                                                                                         | 554 bytes |
-chunk-IIXO3BKP.js                                                                                             | credencial-page-component                                                                                  | 536 bytes |
+chunk-ZDE224ZU.js                                                                                             | dashboard-component                                                                                        |  20.45 kB |
+chunk-FR3ZJCF5.js                                                                                             | bibliotecario-dashboard-component                                                                          |   2.11 kB |
+chunk-GCSH3SRH.js                                                                                             | book-ingestion-page-component                                                                              |   1.12 kB |
+chunk-J5UHBVPW.js                                                                                             | admin-dashboard-component                                                                                  | 926 bytes |
+chunk-BKHLFEVL.js                                                                                             | lector-dashboard-component                                                                                 | 748 bytes |
+chunk-MR6BAXFP.js                                                                                             | admin-multas-page-component                                                                                | 688 bytes |
+chunk-YI5SBAEC.js                                                                                             | autoprestamo-page-component                                                                                | 666 bytes |
+chunk-QGVR4ALW.js                                                                                             | credencial-page-component                                                                                  | 596 bytes |
+chunk-KTQZTXJN.js                                                                                             | book-detail-page-component                                                                                 | 566 bytes |
+chunk-P4UKB5X4.js                                                                                             | catalogo-component                                                                                         | 554 bytes |
 chunk-6WWQE3EN.js                                                                                             | registro-component                                                                                         | 464 bytes |
-chunk-TLDLZI73.js                                                                                             | login-component                                                                                            | 368 bytes |
+chunk-QQY6PPJE.js                                                                                             | recuperar-password-component                                                                               | 388 bytes |
+chunk-F7UEFKDR.js                                                                                             | login-component                                                                                            | 368 bytes |
 chunk-O5TZABOW.js                                                                                             | registro-solicitud-component                                                                               | 362 bytes |
-chunk-NCDZLDV4.js                                                                                             | landing-component                                                                                          | 342 bytes |
-chunk-GTEQI6ZA.js                                                                                             | recuperar-password-component                                                                               | 338 bytes |
+chunk-NADPI45P.js                                                                                             | landing-component                                                                                          | 342 bytes |
 ...and 1 more lazy chunks files. Use "--verbose" to show all the files.
 
-Application bundle generation complete. [9.190 seconds] - 2026-12-08T16:02:48.923Z
+Application bundle generation complete. [12.270 seconds] - 2026-12-08T20:10:25.873Z
 
 
  RUN  v4.0.18 /home/runner/work/bibliotk-frontend/bibliotk-frontend
       Coverage enabled with v8
 
-Not implemented: Window's scrollTo() method
 Sourcemap for "/home/runner/work/bibliotk-frontend/bibliotk-frontend/node_modules/@zxing/browser/esm/index.js" points to missing source files
+Not implemented: Window's scrollTo() method
 Sourcemap for "/home/runner/work/bibliotk-frontend/bibliotk-frontend/node_modules/@zxing/browser/esm/common/HTMLCanvasElementLuminanceSource.js" points to missing source files
 Sourcemap for "/home/runner/work/bibliotk-frontend/bibliotk-frontend/node_modules/@zxing/browser/esm/readers/BrowserAztecCodeReader.js" points to missing source files
 Sourcemap for "/home/runner/work/bibliotk-frontend/bibliotk-frontend/node_modules/@zxing/browser/esm/readers/BrowserCodeReader.js" points to missing source files
@@ -227,39 +231,51 @@ Sourcemap for "/home/runner/work/bibliotk-frontend/bibliotk-frontend/node_module
 Sourcemap for "/home/runner/work/bibliotk-frontend/bibliotk-frontend/node_modules/@zxing/browser/esm/readers/BrowserQRCodeReader.js" points to missing source files
 Sourcemap for "/home/runner/work/bibliotk-frontend/bibliotk-frontend/node_modules/@zxing/browser/esm/writers/BrowserCodeSvgWriter.js" points to missing source files
 Sourcemap for "/home/runner/work/bibliotk-frontend/bibliotk-frontend/node_modules/@zxing/browser/esm/writers/BrowserQRCodeSvgWriter.js" points to missing source files
- ✓  bibliotk-frontend  src/app/features/catalogo/catalogo.component.spec.ts (28 tests) 3337ms
-       ✓ agregar espacios al final no dispara otra búsqueda  1259ms
- ✓  bibliotk-frontend  src/app/features/admin/components/personal-admin/personal-admin.component.spec.ts (8 tests) 3377ms
-     ✓ valida campos obligatorios y contraseña débil, y alterna la visibilidad de contraseña  1044ms
-     ✓ da de alta un nuevo bibliotecario, emite cambioPersonal, muestra toast y recarga la lista  359ms
-     ✓ muestra errores 409 y 400 junto al campo correspondiente y los limpia al editar  338ms
-     ✓ edita rol y estado de otro miembro sin exigir contraseña y recarga la lista  484ms
-     ✓ permite dar de baja a otro miembro tras confirmación e ignora cancelación MFA  333ms
-     ✓ reinicia MFA explicando consecuencias, actualiza la insignia a "Sin MFA" sin recargar y permite copiar instrucciones  349ms
- ✓  bibliotk-frontend  src/app/features/bibliotecario/bibliotecario-dashboard.component.spec.ts (11 tests) 2376ms
-     ✓ muestra paginador dinámico basado en totalPages reales sin métricas estáticas falsas  308ms
-     ✓ autoselecciona el único ejemplar y precarga su estado y ubicación sin NG01352  713ms
-     ✓ permite seleccionar entre múltiples ejemplares y guardar cambios vía PATCH  432ms
- ✓  bibliotk-frontend  src/app/features/auth/login/login.component.spec.ts (15 tests) 981ms
- ✓  bibliotk-frontend  src/app/features/catalogacion/pages/book-ingestion-page/book-ingestion-page.component.spec.ts (18 tests) 2506ms
-       ✓ conserva la última ubicación tras guardar, la ofrece como reciente y permite limpiarla  364ms
-       ✓ abre el diálogo persistente tras guardar sin mostrar banner temporal ni "SUCCESS"  340ms
-       ✓ navega al inventario desde el diálogo según el modo embedded o standalone  372ms
- ✓  bibliotk-frontend  src/app/features/circulacion/services/mostrador-circulacion.service.spec.ts (15 tests) 76ms
+ ✓  bibliotk-frontend  src/app/features/catalogo/catalogo.component.spec.ts (28 tests) 3908ms
+     ✓ muestra el encabezado público al visitante, sin accesos del lector  363ms
+       ✓ agregar espacios al final no dispara otra búsqueda  1275ms
+ ✓  bibliotk-frontend  src/app/features/admin/components/personal-admin/personal-admin.component.spec.ts (8 tests) 4623ms
+     ✓ valida campos obligatorios y contraseña débil, y alterna la visibilidad de contraseña  1355ms
+     ✓ da de alta un nuevo bibliotecario, emite cambioPersonal, muestra toast y recarga la lista  482ms
+     ✓ muestra errores 409 y 400 junto al campo correspondiente y los limpia al editar  615ms
+     ✓ edita rol y estado de otro miembro sin exigir contraseña y recarga la lista  659ms
+     ✓ permite dar de baja a otro miembro tras confirmación e ignora cancelación MFA  359ms
+     ✓ reinicia MFA explicando consecuencias, actualiza la insignia a "Sin MFA" sin recargar y permite copiar instrucciones  511ms
+     ✓ reinicia MFA de un miembro bloqueado y limpia su insignia de bloqueo sin recargar  349ms
+ ✓  bibliotk-frontend  src/app/features/catalogacion/pages/book-ingestion-page/book-ingestion-page.component.spec.ts (21 tests) 4351ms
+       ✓ conserva la última ubicación tras guardar, la ofrece como reciente y permite limpiarla  572ms
+       ✓ abre el diálogo persistente tras guardar sin mostrar banner temporal ni "SUCCESS"  415ms
+       ✓ navega al inventario desde el diálogo según el modo embedded o standalone  654ms
+ ✓  bibliotk-frontend  src/app/features/auth/login/login.component.spec.ts (16 tests) 1389ms
+ ✓  bibliotk-frontend  src/app/features/auth/registro/registro.component.spec.ts (25 tests) 2380ms
+       ✓ abre el Aviso de Privacidad y el Reglamento desde el enlace  436ms
+ ✓  bibliotk-frontend  src/app/features/circulacion/services/mostrador-circulacion.service.spec.ts (15 tests) 124ms
+ ✓  bibliotk-frontend  src/app/core/auth/auth.service.spec.ts (20 tests) 110ms
 Not implemented: HTMLMediaElement's pause() method
- ✓  bibliotk-frontend  src/app/features/catalogacion/components/webcam-cover-modal/webcam-cover-modal.component.spec.ts (14 tests) 477ms
- ✓  bibliotk-frontend  src/app/features/auth/registro/registro.component.spec.ts (25 tests) 1480ms
-       ✓ abre el Aviso de Privacidad y el Reglamento desde el enlace  320ms
- ✓  bibliotk-frontend  src/app/features/lector/lector-dashboard.component.spec.ts (22 tests) 779ms
- ✓  bibliotk-frontend  src/app/core/services/offline-sync.service.spec.ts (14 tests) 145ms
- ✓  bibliotk-frontend  src/app/core/auth/auth.service.spec.ts (17 tests) 53ms
- ✓  bibliotk-frontend  src/app/features/autoprestamo/validar-autoprestamo.component.spec.ts (14 tests) 421ms
- ✓  bibliotk-frontend  src/app/features/bibliotecario/components/ejemplares-sedes/ejemplares-sedes.component.spec.ts (5 tests) 886ms
-     ✓ abre la edición directa de un ejemplar, valida observación para baja y guarda vía PATCH  750ms
- ✓  bibliotk-frontend  src/app/features/multas/services/gestion-multas.service.spec.ts (21 tests) 43ms
- ✓  bibliotk-frontend  src/app/features/autoprestamo/autoprestamo.service.spec.ts (20 tests) 41ms
- ✓  bibliotk-frontend  src/app/features/autoprestamo/autoprestamo-page.component.spec.ts (12 tests) 511ms
- ✓  bibliotk-frontend  src/app/features/catalogacion/components/barcode-scanner-modal/barcode-scanner-modal.component.spec.ts (12 tests) 187ms
+ ✓  bibliotk-frontend  src/app/features/bibliotecario/bibliotecario-dashboard.component.spec.ts (11 tests) 2801ms
+     ✓ autoselecciona el único ejemplar y precarga su estado y ubicación sin NG01352  902ms
+     ✓ permite seleccionar entre múltiples ejemplares y guardar cambios vía PATCH  698ms
+ ✓  bibliotk-frontend  src/app/features/catalogacion/components/webcam-cover-modal/webcam-cover-modal.component.spec.ts (14 tests) 575ms
+ ✓  bibliotk-frontend  src/app/core/services/offline-sync.service.spec.ts (14 tests) 160ms
+ ✓  bibliotk-frontend  src/app/features/autoprestamo/validar-autoprestamo.component.spec.ts (14 tests) 419ms
+ ✓  bibliotk-frontend  src/app/features/lector/lector-dashboard.component.spec.ts (22 tests) 1656ms
+ ✓  bibliotk-frontend  src/app/features/bibliotecario/components/ejemplares-sedes/ejemplares-sedes.component.spec.ts (5 tests) 1160ms
+     ✓ abre la edición directa de un ejemplar, valida observación para baja y guarda vía PATCH  870ms
+ ✓  bibliotk-frontend  src/app/features/multas/configuracion-tarifas.component.spec.ts (11 tests) 414ms
+ ✓  bibliotk-frontend  src/app/features/multas/services/gestion-multas.service.spec.ts (21 tests) 63ms
+ ✓  bibliotk-frontend  src/app/features/autoprestamo/autoprestamo.service.spec.ts (20 tests) 61ms
+ ✓  bibliotk-frontend  src/app/features/autoprestamo/autoprestamo-page.component.spec.ts (12 tests) 681ms
+ ✓  bibliotk-frontend  src/app/features/multas/multas-panel.component.spec.ts (12 tests) 2720ms
+     ✓ cobra en caja con folio opcional  357ms
+     ✓ exige 10 caracteres para condonar y muestra el contador  371ms
+     ✓ registra una sanción por daño buscando el préstamo  498ms
+     ✓ avisa y bloquea si el préstamo devuelto ya tuvo una multa  461ms
+     ✓ sincroniza retrasos y muestra el resultado  359ms
+ ✓  bibliotk-frontend  src/app/features/auth/recuperar-password/recuperar-password.component.spec.ts (7 tests) 310ms
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+ ✓  bibliotk-frontend  src/app/features/catalogacion/components/barcode-scanner-modal/barcode-scanner-modal.component.spec.ts (12 tests) 236ms
 Not implemented: Window's scrollTo() method
 Not implemented: Window's scrollTo() method
 Not implemented: Window's scrollTo() method
@@ -267,109 +283,110 @@ Not implemented: Window's scrollTo() method
 Not implemented: Window's scrollTo() method
 Not implemented: Window's scrollTo() method
 Not implemented: Window's scrollTo() method
-Not implemented: Window's scrollTo() method
-Not implemented: Window's scrollTo() method
- ✓  bibliotk-frontend  src/app/features/multas/multas-panel.component.spec.ts (12 tests) 1914ms
-     ✓ registra una sanción por daño buscando el préstamo  343ms
-Not implemented: Window's scrollTo() method
- ✓  bibliotk-frontend  src/app/features/catalogo/pages/book-detail-page/book-detail-page.component.spec.ts (13 tests) 483ms
- ✓  bibliotk-frontend  src/app/features/circulacion/pages/mostrador-page/mostrador-page.component.spec.ts (4 tests) 147ms
- ✓  bibliotk-frontend  src/app/shared/components/captura-foto/captura-foto.component.spec.ts (14 tests) 200ms
- ✓  bibliotk-frontend  src/app/features/multas/configuracion-tarifas.component.spec.ts (8 tests) 173ms
- ✓  bibliotk-frontend  src/app/features/admin/admin-dashboard.component.spec.ts (5 tests) 1040ms
-     ✓ aprueba una solicitud y recarga las cifras  410ms
-     ✓ permite reiniciar el MFA de otro miembro del personal e ignora cancelación step-up  408ms
- ✓  bibliotk-frontend  src/app/features/bibliotecario/components/notificaciones-circulacion/notificaciones-circulacion.component.spec.ts (5 tests) 55ms
- ✓  bibliotk-frontend  src/app/features/auth/components/mfa-seguridad-card/mfa-seguridad-card.component.spec.ts (3 tests) 54ms
- ✓  bibliotk-frontend  src/app/core/auth/auth.interceptor.spec.ts (10 tests) 37ms
- ✓  bibliotk-frontend  src/app/core/auth/mfa-step-up.service.spec.ts (5 tests) 15ms
- ✓  bibliotk-frontend  src/app/features/catalogacion/components/ingestion-success-dialog/ingestion-success-dialog.component.spec.ts (4 tests) 588ms
- ✓  bibliotk-frontend  src/app/features/bibliotecario/components/sync-panel/sync-panel.component.spec.ts (6 tests) 55ms
- ✓  bibliotk-frontend  src/app/core/auth/mfa-step-up.interceptor.spec.ts (19 tests) 44ms
- ✓  bibliotk-frontend  src/app/features/catalogo/services/catalogo-publico.service.spec.ts (8 tests) 22ms
- ✓  bibliotk-frontend  src/app/shared/components/book-card/book-card.component.spec.ts (8 tests) 73ms
- ✓  bibliotk-frontend  src/app/features/auth/registro-solicitud/registro-solicitud.component.spec.ts (7 tests) 458ms
- ✓  bibliotk-frontend  src/app/features/auth/restablecer-password/restablecer-password.component.spec.ts (4 tests) 119ms
- ✓  bibliotk-frontend  src/app/features/lector/pages/credencial-page/credencial-page.component.spec.ts (8 tests) 455ms
- ✓  bibliotk-frontend  src/app/features/usuarios/services/dictamen-usuarios.service.spec.ts (12 tests) 24ms
- ✓  bibliotk-frontend  src/app/features/multas/solicitudes-registro.component.spec.ts (6 tests) 818ms
- ✓  bibliotk-frontend  src/app/core/services/book-catalog.service.spec.ts (3 tests) 6ms
- ✓  bibliotk-frontend  src/app/features/lector/services/mis-prestamos.service.spec.ts (14 tests) 27ms
- ✓  bibliotk-frontend  src/app/features/usuarios/pages/padron-page/padron-page.component.spec.ts (25 tests) 10195ms
-     ✓ ofrece las acciones según el estado (fila 0)  300ms
-     ✓ aprueba y recarga la lista y los indicadores  680ms
-       ✓ se cierra con el botón visible de cerrar  314ms
-       ✓ se cierra al hacer clic fuera del cuadro  309ms
-       ✓ exige contraseña al crear un usuario  330ms
-       ✓ rechaza al crear una contraseña que no cumple la política robusta  433ms
-       ✓ crea el usuario con contraseña robusta y vigencia de hoy al final del día local  491ms
-       ✓ al editar permite dejar la contraseña vacía y no la envía  614ms
-       ✓ al editar rechaza una contraseña escrita que no es robusta  624ms
-       ✓ permite alternar la visibilidad de la contraseña y la reinicia al cerrar y reabrir el diálogo  1297ms
-       ✓ limita los libros a 0..10 y los días a 1..30  440ms
-       ✓ no permite una vigencia en el pasado  352ms
-         ✓ al crear sube la captura a storage y da de alta con la URL devuelta  505ms
-         ✓ al editar guarda los datos y después reemplaza la fotografía  729ms
-         ✓ si la fotografía falla al editar avisa que los datos sí se guardaron  713ms
-         ✓ descartar la captura vuelve a la URL y no sube nada  436ms
+ ✓  bibliotk-frontend  src/app/features/catalogo/pages/book-detail-page/book-detail-page.component.spec.ts (13 tests) 701ms
+ ✓  bibliotk-frontend  src/app/features/circulacion/pages/mostrador-page/mostrador-page.component.spec.ts (4 tests) 260ms
+ ✓  bibliotk-frontend  src/app/shared/components/captura-foto/captura-foto.component.spec.ts (14 tests) 259ms
+ ✓  bibliotk-frontend  src/app/features/auth/components/sesiones-activas/sesiones-activas.component.spec.ts (5 tests) 126ms
+ ✓  bibliotk-frontend  src/app/core/auth/auth.interceptor.spec.ts (11 tests) 54ms
+ ✓  bibliotk-frontend  src/app/features/admin/admin-dashboard.component.spec.ts (5 tests) 1567ms
+     ✓ aprueba una solicitud y recarga las cifras  583ms
+     ✓ permite reiniciar el MFA de otro miembro del personal e ignora cancelación step-up  594ms
+ ✓  bibliotk-frontend  src/app/features/bibliotecario/components/notificaciones-circulacion/notificaciones-circulacion.component.spec.ts (5 tests) 86ms
+ ✓  bibliotk-frontend  src/app/features/auth/components/mfa-seguridad-card/mfa-seguridad-card.component.spec.ts (3 tests) 51ms
+ ✓  bibliotk-frontend  src/app/core/auth/mfa-step-up.interceptor.spec.ts (23 tests) 70ms
+ ✓  bibliotk-frontend  src/app/core/auth/mfa-step-up.service.spec.ts (5 tests) 18ms
+ ✓  bibliotk-frontend  src/app/features/catalogacion/components/ingestion-success-dialog/ingestion-success-dialog.component.spec.ts (4 tests) 856ms
+ ✓  bibliotk-frontend  src/app/features/bibliotecario/components/sync-panel/sync-panel.component.spec.ts (6 tests) 79ms
+ ✓  bibliotk-frontend  src/app/features/catalogo/services/catalogo-publico.service.spec.ts (8 tests) 21ms
+ ✓  bibliotk-frontend  src/app/features/auth/components/pregunta-seguridad-card/pregunta-seguridad-card.component.spec.ts (3 tests) 92ms
+ ✓  bibliotk-frontend  src/app/features/auth/registro-solicitud/registro-solicitud.component.spec.ts (7 tests) 594ms
+     ✓ abre el modal legal con Aviso de Privacidad y Reglamento Interno  308ms
+ ✓  bibliotk-frontend  src/app/shared/directives/book-cover-fallback.directive.spec.ts (12 tests) 45ms
+ ✓  bibliotk-frontend  src/app/shared/components/book-card/book-card.component.spec.ts (8 tests) 81ms
+ ✓  bibliotk-frontend  src/app/features/auth/restablecer-password/restablecer-password.component.spec.ts (4 tests) 233ms
+ ✓  bibliotk-frontend  src/app/features/lector/pages/credencial-page/credencial-page.component.spec.ts (8 tests) 420ms
+ ✓  bibliotk-frontend  src/app/features/usuarios/services/dictamen-usuarios.service.spec.ts (12 tests) 34ms
+ ✓  bibliotk-frontend  src/app/features/lector/services/mis-prestamos.service.spec.ts (14 tests) 35ms
+ ✓  bibliotk-frontend  src/app/core/services/book-catalog.service.spec.ts (3 tests) 13ms
+ ✓  bibliotk-frontend  src/app/features/multas/solicitudes-registro.component.spec.ts (6 tests) 1344ms
+     ✓ aprueba, recarga la lista y avisa al contenedor  435ms
+     ✓ si el dictamen falla cierra el diálogo y recarga la lista  339ms
+ ✓  bibliotk-frontend  src/app/features/landing/landing.component.spec.ts (3 tests) 298ms
  ✓  bibliotk-frontend  src/app/core/services/offline-queue-db.service.spec.ts (5 tests) 20ms
- ✓  bibliotk-frontend  src/app/features/landing/landing.component.spec.ts (3 tests) 296ms
- ✓  bibliotk-frontend  src/app/shared/components/site-navbar/site-navbar.component.spec.ts (6 tests) 175ms
- ✓  bibliotk-frontend  src/app/shared/directives/book-cover-fallback.directive.spec.ts (9 tests) 27ms
- ✓  bibliotk-frontend  src/app/shared/utils/prestamo-renovacion.util.spec.ts (11 tests) 3ms
- ✓  bibliotk-frontend  src/app/shared/components/availability-badge/availability-badge.component.spec.ts (5 tests) 23ms
- ✓  bibliotk-frontend  src/app/core/auth/mfa-step-up-dialog/mfa-step-up-dialog.component.spec.ts (3 tests) 633ms
- ✓  bibliotk-frontend  src/app/features/auth/recuperar-password/recuperar-password.component.spec.ts (3 tests) 84ms
- ✓  bibliotk-frontend  src/app/features/admin/components/auditoria-logs/auditoria-logs.component.spec.ts (3 tests) 260ms
- ✓  bibliotk-frontend  src/app/app.routes.spec.ts (24 tests) 20ms
- ✓  bibliotk-frontend  src/app/core/auth/auth.guard.spec.ts (6 tests) 15ms
- ✓  bibliotk-frontend  src/app/core/services/recaptcha.service.spec.ts (5 tests) 21ms
- ✓  bibliotk-frontend  src/app/features/catalogacion/services/ubicaciones-inventario.service.spec.ts (3 tests) 10ms
- ✓  bibliotk-frontend  src/app/features/lector/components/lector-navbar/lector-navbar.component.spec.ts (5 tests) 61ms
- ✓  bibliotk-frontend  src/app/features/usuarios/components/dictamen-dialog/dictamen-dialog.component.spec.ts (4 tests) 637ms
+ ✓  bibliotk-frontend  src/app/shared/components/site-navbar/site-navbar.component.spec.ts (6 tests) 124ms
+ ✓  bibliotk-frontend  src/app/features/usuarios/pages/padron-page/padron-page.component.spec.ts (25 tests) 13574ms
+     ✓ ofrece las acciones según el estado (fila 0)  304ms
+     ✓ ofrece las acciones según el estado (fila 1)  418ms
+     ✓ ofrece las acciones según el estado (fila 2)  341ms
+     ✓ aprueba y recarga la lista y los indicadores  911ms
+       ✓ se cierra con el botón visible de cerrar  409ms
+       ✓ se cierra al hacer clic fuera del cuadro  337ms
+       ✓ exige contraseña al crear un usuario  537ms
+       ✓ rechaza al crear una contraseña que no cumple la política robusta  560ms
+       ✓ crea el usuario con contraseña robusta y vigencia de hoy al final del día local  627ms
+       ✓ al editar permite dejar la contraseña vacía y no la envía  953ms
+       ✓ al editar rechaza una contraseña escrita que no es robusta  815ms
+       ✓ permite alternar la visibilidad de la contraseña y la reinicia al cerrar y reabrir el diálogo  1941ms
+       ✓ limita los libros a 0..10 y los días a 1..30  561ms
+       ✓ no permite una vigencia en el pasado  475ms
+         ✓ al crear sube la captura a storage y da de alta con la URL devuelta  692ms
+         ✓ al editar guarda los datos y después reemplaza la fotografía  813ms
+         ✓ si la fotografía falla al editar avisa que los datos sí se guardaron  1015ms
+         ✓ descartar la captura vuelve a la URL y no sube nada  793ms
+ ✓  bibliotk-frontend  src/app/shared/utils/prestamo-renovacion.util.spec.ts (11 tests) 5ms
+ ✓  bibliotk-frontend  src/app/core/auth/mfa-step-up-dialog/mfa-step-up-dialog.component.spec.ts (3 tests) 874ms
+     ✓ muestra la etiqueta de la acción delicada y envía el código TOTP al autorizar  333ms
+ ✓  bibliotk-frontend  src/app/shared/components/availability-badge/availability-badge.component.spec.ts (5 tests) 27ms
+ ✓  bibliotk-frontend  src/app/app.routes.spec.ts (24 tests) 21ms
+ ✓  bibliotk-frontend  src/app/core/services/recaptcha.service.spec.ts (5 tests) 26ms
+ ✓  bibliotk-frontend  src/app/features/admin/components/auditoria-logs/auditoria-logs.component.spec.ts (3 tests) 337ms
+ ✓  bibliotk-frontend  src/app/core/auth/auth.guard.spec.ts (6 tests) 19ms
+ ✓  bibliotk-frontend  src/app/features/catalogacion/services/ubicaciones-inventario.service.spec.ts (3 tests) 13ms
+ ✓  bibliotk-frontend  src/app/features/lector/components/lector-navbar/lector-navbar.component.spec.ts (5 tests) 86ms
  ✓  bibliotk-frontend  src/app/features/usuarios/services/padron-usuarios.service.spec.ts (2 tests) 8ms
- ✓  bibliotk-frontend  src/app/shared/validators/usuario.validators.spec.ts (20 tests) 6ms
- ✓  bibliotk-frontend  src/app/shared/components/theme-toggle/theme-toggle.component.spec.ts (2 tests) 10ms
- ✓  bibliotk-frontend  src/app/core/services/connectivity-observer.service.spec.ts (3 tests) 114ms
- ✓  bibliotk-frontend  src/app/features/lector/services/mi-credencial.service.spec.ts (3 tests) 7ms
- ✓  bibliotk-frontend  src/app/features/lector/services/mis-multas.service.spec.ts (3 tests) 5ms
+ ✓  bibliotk-frontend  src/app/core/services/connectivity-observer.service.spec.ts (3 tests) 118ms
+ ✓  bibliotk-frontend  src/app/shared/validators/usuario.validators.spec.ts (20 tests) 8ms
+ ✓  bibliotk-frontend  src/app/features/lector/services/mi-credencial.service.spec.ts (3 tests) 8ms
+ ✓  bibliotk-frontend  src/app/shared/components/theme-toggle/theme-toggle.component.spec.ts (2 tests) 13ms
+ ✓  bibliotk-frontend  src/app/features/lector/services/mis-multas.service.spec.ts (3 tests) 8ms
+ ✓  bibliotk-frontend  src/app/features/usuarios/components/dictamen-dialog/dictamen-dialog.component.spec.ts (4 tests) 932ms
  ✓  bibliotk-frontend  src/app/core/auth/jwt.util.spec.ts (4 tests) 2ms
- ✓  bibliotk-frontend  src/app/app.spec.ts (3 tests) 33ms
+ ✓  bibliotk-frontend  src/app/app.spec.ts (3 tests) 36ms
+ ✓  bibliotk-frontend  src/app/features/multas/toasts.spec.ts (3 tests) 144ms
  ✓  bibliotk-frontend  src/app/shared/utils/archivo-url.spec.ts (3 tests) 1ms
- ✓  bibliotk-frontend  src/app/features/multas/toasts.spec.ts (3 tests) 124ms
  ✓  bibliotk-frontend  src/app/features/autoprestamo/ticket-autoprestamo.spec.ts (7 tests) 1ms
- ✓  bibliotk-frontend  src/app/app.config.spec.ts (2 tests) 0ms
- ✓  bibliotk-frontend  src/app/shared/directives/bloquear-cierre-dialogo.directive.spec.ts (3 tests) 391ms
+ ✓  bibliotk-frontend  src/app/app.config.spec.ts (2 tests) 1ms
+ ✓  bibliotk-frontend  src/app/shared/directives/bloquear-cierre-dialogo.directive.spec.ts (3 tests) 448ms
 
- Test Files  68 passed (68)
-      Tests  627 passed (627)
-   Start at  16:02:49
-   Duration  20.09s (transform 3.01s, setup 1.51s, import 8.10s, tests 37.66s, environment 39.53s)
+ Test Files  70 passed (70)
+      Tests  657 passed (657)
+   Start at  20:10:26
+   Duration  27.92s (transform 3.87s, setup 1.94s, import 11.55s, tests 52.33s, environment 55.68s)
 
  % Coverage report from v8
 -------------------|---------|----------|---------|---------|-------------------
 File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
 -------------------|---------|----------|---------|---------|-------------------
-All files          |    76.1 |    72.11 |    77.5 |   75.95 |
+All files          |   76.33 |     72.5 |   78.03 |   76.17 |
  app               |   34.54 |      100 |    23.4 |   31.11 |
   app.config.ts    |   33.33 |      100 |       0 |   33.33 | 38-42
   app.routes.ts    |   24.44 |      100 |   22.72 |   25.64 | ...36,151-152,172
   app.ts           |     100 |      100 |     100 |     100 |
- app/core/auth     |   88.91 |    87.54 |   95.65 |   89.91 |
+ app/core/auth     |   88.85 |    88.01 |   94.44 |    89.8 |
   auth.guard.ts    |     100 |      100 |     100 |     100 |
   ...nterceptor.ts |     100 |      100 |     100 |     100 |
-  auth.service.ts  |   90.07 |    82.95 |     100 |   92.56 | ...25,243,256,290
+  auth.service.ts  |   89.85 |    84.37 |   96.55 |   92.12 | ...45,263,276,310
   jwt.util.ts      |     100 |     92.3 |     100 |     100 | 24
   mfa-qr.token.ts  |   66.66 |      100 |      50 |     100 |
-  ...nterceptor.ts |    90.9 |    87.09 |   88.88 |    92.5 | 104,116,175
-  ...up.service.ts |   82.17 |     87.5 |   94.73 |   81.45 | ...19,228-235,265
+  ...nterceptor.ts |    90.9 |    87.09 |   88.88 |    92.5 | 124,136,195
+  ...up.service.ts |   82.17 |     87.5 |   94.73 |   81.45 | ...22,231-238,268
  ...step-up-dialog |    82.6 |    89.18 |     100 |   80.48 |
   ....component.ts |    82.6 |    89.18 |     100 |   80.48 | 59,76,85-87,90-92
  app/core/models   |       0 |        0 |       0 |       0 |
   ...ueue.model.ts |       0 |        0 |       0 |       0 |
- app/core/services |   82.74 |    75.84 |   75.16 |   85.44 |
+ app/core/services |   82.74 |     76.4 |   75.16 |   85.44 |
   ...error.util.ts |   80.55 |    80.43 |   83.33 |   82.85 | 4,14,23,28,38,67
-  ...og.service.ts |   75.93 |    67.56 |   74.41 |   75.88 | ...92-400,429-448
+  ...og.service.ts |   75.93 |    68.64 |   74.41 |   75.88 | ...92-400,429-448
   ...er.service.ts |    90.9 |    86.66 |      75 |   92.15 | 44,56,64,85
   ...db.service.ts |   75.84 |    71.42 |    62.9 |   83.78 | ...16,278,290-293
   ...nc.service.ts |   98.93 |    95.91 |     100 |   98.85 | 263
@@ -377,35 +394,39 @@ All files          |    76.1 |    72.11 |    77.5 |   75.95 |
  app/core/theme    |     100 |       80 |     100 |     100 |
   theme.service.ts |     100 |       80 |     100 |     100 | 16-19,25-33
  ...features/admin |   83.33 |       88 |   81.25 |      82 |
-  ....component.ts |   83.33 |       88 |   81.25 |      82 | ...42-144,153-167
+  ....component.ts |   83.33 |       88 |   81.25 |      82 | ...46-148,157-171
  ...auditoria-logs |      80 |    80.88 |   83.33 |   80.45 |
   ....component.ts |      80 |    80.88 |   83.33 |   80.45 | ...19,226,230-235
  ...personal-admin |   81.78 |    70.44 |   91.89 |   81.25 |
   ....component.ts |   81.78 |    70.44 |   91.89 |   81.25 | ...45,648,653-665
  ...seguridad-card |   58.69 |    58.46 |   53.33 |   57.46 |
   ....component.ts |   58.69 |    58.46 |   53.33 |   57.46 | ...08-210,221-293
- ...res/auth/login |    74.6 |    73.03 |      75 |   73.62 |
-  ....component.ts |    74.6 |    73.03 |      75 |   73.62 | ...76,283-328,389
- ...perar-password |   80.55 |    90.47 |   66.66 |   78.12 |
-  ....component.ts |   80.55 |    90.47 |   66.66 |   78.12 | 50,66,79-83
+ ...seguridad-card |      86 |    75.36 |   88.88 |   85.41 |
+  ....component.ts |      86 |    75.36 |   88.88 |   85.41 | ...49,167,174-175
+ ...siones-activas |   87.75 |    76.81 |     100 |   86.04 |
+  ....component.ts |   87.75 |    76.81 |     100 |   86.04 | ...73-175,203-208
+ ...res/auth/login |   74.86 |    73.62 |      75 |   73.91 |
+  ....component.ts |   74.86 |    73.62 |      75 |   73.91 | ...78,285-330,391
+ ...perar-password |   72.78 |     75.9 |      80 |   71.89 |
+  ....component.ts |   72.78 |     75.9 |      80 |   71.89 | ...63-264,305-310
  .../auth/registro |   98.63 |    98.36 |   93.33 |     100 |
   ....component.ts |   98.63 |    98.36 |   93.33 |     100 | 138
  ...stro-solicitud |   47.66 |    55.22 |   35.71 |   46.31 |
   ....component.ts |   47.66 |    55.22 |   35.71 |   46.31 | ...96-209,224-252
  ...lecer-password |   91.66 |    88.37 |     100 |   90.74 |
   ....component.ts |   91.66 |    88.37 |     100 |   90.74 | ...12,132-135,153
- ...s/autoprestamo |   81.23 |     85.3 |   93.75 |   79.89 |
+ ...s/autoprestamo |      80 |    84.48 |    92.5 |   78.55 |
   ....component.ts |   85.33 |    80.76 |   88.23 |   84.28 | ...26,138,146-158
   ...mo.service.ts |    93.5 |    87.27 |     100 |   92.75 | 95-96,105,110,135
   ...co.service.ts |     100 |      100 |     100 |     100 |
   ...toprestamo.ts |     100 |      100 |     100 |     100 |
   ...df.service.ts |   11.53 |       50 |       0 |    8.16 | 23-92
-  ....component.ts |   91.46 |    86.08 |     100 |   90.84 | ...58,271,300,316
+  ....component.ts |   88.41 |    84.34 |   96.96 |   87.58 | ...00,316,331-336
  ...estamo/testing |     100 |      100 |     100 |     100 |
   ...ud.fixture.ts |     100 |      100 |     100 |     100 |
   ...ia.fixture.ts |     100 |      100 |     100 |     100 |
  .../bibliotecario |   77.31 |    69.09 |      76 |   76.02 |
-  ....component.ts |   77.31 |    69.09 |      76 |   76.02 | ...74-479,502-548
+  ....component.ts |   77.31 |    69.09 |      76 |   76.02 | ...78-483,506-552
  ...emplares-sedes |   92.68 |    76.21 |   98.21 |   92.51 |
   ....component.ts |   92.68 |    76.21 |   98.21 |   92.51 | ...05,517,587-589
  ...es-circulacion |     100 |    95.23 |     100 |     100 |
@@ -416,14 +437,14 @@ All files          |    76.1 |    72.11 |    77.5 |   75.95 |
   ....component.ts |   77.59 |    63.58 |   67.79 |   80.62 | ...72-778,786-801
  ...success-dialog |   70.58 |    77.14 |   88.23 |    66.1 |
   ....component.ts |   70.58 |    77.14 |   88.23 |    66.1 | ...,72-77,107-121
- ...am-cover-modal |   85.09 |    82.85 |   71.42 |   87.67 |
-  ....component.ts |   85.09 |    82.85 |   71.42 |   87.67 | ...38,552,557,568
+ ...am-cover-modal |   83.84 |       80 |   68.18 |    87.1 |
+  ....component.ts |   83.84 |       80 |   68.18 |    87.1 | ...54-561,566,577
  ...ogacion/models |       0 |        0 |       0 |       0 |
   libro.model.ts   |       0 |        0 |       0 |       0 |
- ...ingestion-page |    72.1 |    64.19 |   67.16 |   73.35 |
-  ....component.ts |    72.1 |    64.19 |   67.16 |   73.35 | ...56-763,794-795
- ...acion/services |   76.64 |    69.32 |   93.33 |   75.83 |
-  ...ta.service.ts |   56.62 |    51.61 |   83.33 |   54.66 | ...19,228,236-272
+ ...ingestion-page |   73.83 |     68.4 |   72.22 |   74.92 |
+  ....component.ts |   73.83 |     68.4 |   72.22 |   74.92 | ...05-812,843-844
+ ...acion/services |   79.64 |    70.55 |   95.55 |   79.19 |
+  ...ta.service.ts |   62.65 |    53.76 |   88.88 |   61.33 | ...19,228,236-272
   ...io.service.ts |   96.42 |    92.85 |     100 |   97.29 | 116,153
  ...tures/catalogo |   93.86 |    87.64 |   95.65 |   94.55 |
   ....component.ts |   93.86 |    87.64 |   95.65 |   94.55 | ...17,246,250,328
@@ -445,20 +466,20 @@ All files          |    76.1 |    72.11 |    77.5 |   75.95 |
  ...atures/landing |   58.92 |    59.21 |   54.05 |   58.55 |
   ....component.ts |   58.92 |    59.21 |   54.05 |   58.55 | ...75-276,302-334
  ...eatures/lector |   95.65 |    92.22 |   97.87 |   95.19 |
-  ....component.ts |   95.65 |    92.22 |   97.87 |   95.19 | 150,206-209,271
+  ....component.ts |   95.65 |    92.22 |   97.87 |   95.19 | 154,210-213,275
  .../lector-navbar |   94.59 |    88.23 |     100 |    93.1 |
   ....component.ts |   94.59 |    88.23 |     100 |    93.1 | 62-63
  ...redencial-page |   81.19 |    68.51 |   93.33 |   79.62 |
-  ....component.ts |   81.19 |    68.51 |   93.33 |   79.62 | ...36,243,253-257
+  ....component.ts |   81.19 |    68.51 |   93.33 |   79.62 | ...45,252,262-266
  ...ector/services |   96.33 |     87.2 |     100 |      96 |
   ...al.service.ts |    92.1 |    88.88 |     100 |   91.42 | 78-82
   ...as.service.ts |   96.55 |       85 |     100 |   96.15 | 35
   ...os.service.ts |     100 |    86.66 |     100 |     100 | 46,75-80,102
  ...lector/testing |     100 |      100 |     100 |     100 |
   ...os.fixture.ts |     100 |      100 |     100 |     100 |
- ...eatures/multas |   84.09 |    77.92 |   83.78 |   83.59 |
+ ...eatures/multas |   84.44 |    79.33 |   83.78 |   83.98 |
   ....component.ts |     100 |    91.66 |     100 |     100 | 31
-  ....component.ts |   84.09 |    76.66 |   94.44 |    82.5 | ...79,201,220-223
+  ....component.ts |   85.41 |    81.25 |   94.44 |   84.09 | ...42,264,283-286
   ....component.ts |   82.58 |    74.52 |    77.5 |   83.33 | ...16,330,337,358
   ....component.ts |   82.53 |    84.09 |   86.66 |   81.03 | ...7,82-83,93-100
  ...ultas/services |   95.14 |     90.9 |     100 |   94.79 |
@@ -496,9 +517,9 @@ All files          |    76.1 |    72.11 |    77.5 |   75.95 |
   ....component.ts |   71.42 |    72.72 |   73.33 |   70.58 | ...3,68-69,99-113
  ...s/theme-toggle |     100 |      100 |     100 |     100 |
   ....component.ts |     100 |      100 |     100 |     100 |
- ...red/directives |   76.13 |    82.69 |   76.47 |   73.41 |
+ ...red/directives |   76.59 |    82.75 |   77.77 |    73.8 |
   ....directive.ts |     100 |      100 |     100 |     100 |
-  ....directive.ts |   97.22 |    90.32 |     100 |   96.77 | 84
+  ....directive.ts |   95.23 |    89.18 |     100 |   94.44 | 86,97
   ....directive.ts |   51.21 |    53.84 |   33.33 |   48.71 | ...52-54,59,63,75
  app/shared/pipes  |     100 |      100 |     100 |     100 |
   ...o-url.pipe.ts |     100 |      100 |     100 |     100 |
@@ -510,8 +531,8 @@ All files          |    76.1 |    72.11 |    77.5 |   75.95 |
 -------------------|---------|----------|---------|---------|-------------------
 
 =============================== Coverage summary ===============================
-Statements   : 76.1% ( 6162/8097 )
-Branches     : 72.11% ( 3748/5197 )
-Functions    : 77.5% ( 1206/1556 )
-Lines        : 75.95% ( 5606/7381 )
+Statements   : 76.33% ( 6466/8471 )
+Branches     : 72.5% ( 3963/5466 )
+Functions    : 78.03% ( 1254/1607 )
+Lines        : 76.17% ( 5891/7734 )
 ================================================================================

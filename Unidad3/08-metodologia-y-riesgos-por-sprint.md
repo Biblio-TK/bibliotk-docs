@@ -123,7 +123,7 @@ Los IDs `R1`–`R12` son los de la [matriz de la Unidad 1](../Unidad1.md#matriz-
 | :---: | :--- | :-: | :-: | :-: | :--- | :--- |
 | R12 | Robo de credenciales del personal | 2 | 5 | 🟡 10 | MFA TOTP obligatorio y *step-up* en acciones sensibles | Mitigado (`backend#57`) |
 | RS-6 | Registros automatizados (bots) en la solicitud pública | 3 | 3 | 🟡 9 | Google reCAPTCHA validado en servidor | Mitigado (`backend#50`) |
-| R8 / R9 | Caída del servidor o pérdida de datos | 2 | 5 | 🟡 10 | Respaldos automáticos de PostgreSQL y `GET /health` | Mitigado (`infra#11`, `backend#35`); monitoreo continuo en `infra#6` |
+| R8 / R9 | Caída del servidor o pérdida de datos | 2 | 5 | 🟡 10 | Respaldos automáticos de PostgreSQL y `GET /health` | Mitigado (`infra#11`, `backend#35`); métricas en `/health/metrics` (`backend#87`); script de monitoreo continuo fuera de `v1.0.0` (`infra#6`) |
 | RS-7 | Fallas de despliegue por arquitectura de la imagen | 3 | 3 | 🟡 9 | Compilar `linux/amd64` en runner x64 | Materializado → `backend#63`, `backend#64` |
 
 **Lecciones:** automatizar el despliegue antes del cierre; la arquitectura de la imagen Docker requirió varios PRs de corrección.

@@ -12,7 +12,7 @@ flowchart LR
   API["NestJS API (HttpLoggingMiddleware + HttpExceptionFilter)"] --> DKR
   API --> MTR["MetricsService (memoria: peticiones por status, latencia p50/p95, estado BD)"]
   API --> AUD[("PostgreSQL: logs_sistema (Bitacora Forense)")]
-  HC["Docker Healthchecks (+ monitor-health.sh, infra#6 en curso)"] -->|"/api/health + TLS + Disco"| ALT["Bitacora Operativa / Alertas Cron"]
+  HC["Docker Healthchecks (monitor-health.sh fuera de v1.0.0, infra#6)"] -->|"/api/health + TLS + Disco"| ALT["Bitacora Operativa / Alertas Cron"]
   ADM["Administrador"] -->|"GET /api/health/metrics (JWT + ADMIN)"| API
   ADM -->|"GET /api/auditoria/logs"| AUD
 ```
@@ -65,7 +65,7 @@ Complementario al logging técnico, **Biblio-TK** persiste eventos de negocio e 
 ### 3.1 Healthchecks de Contenedores y API
 - **`GET /health` (`GET /api/health` vía Nginx):** Endpoint público ligero que ejecuta un `SELECT 1` real contra PostgreSQL (`AppService.checkHealth()`), respondiendo `200 OK` cuando la API y la base de datos están operativas o `503 Service Unavailable` si falla la conexión.
   - **Evidencia real en producción (8 dic 2026):** `{"status":"ok","database":"up","timestamp":"2026-12-08T13:45:20.854Z"}` (`evidencias/produccion-https-check.txt`).
-- **Docker Healthchecks (`docker-compose.prod.yml` y `docker-compose.yml` — `bibliotk-infra#6`):**
+- **Docker Healthchecks (`docker-compose.prod.yml` y `docker-compose.yml`):**
   - `db`: `pg_isready` cada `10s`.
   - `minio`: `curl -sf http://127.0.0.1:9000/minio/health/live` cada `10s`.
   - `backend`: `fetch('http://127.0.0.1:3000/health')` cada `15s`.
@@ -82,8 +82,8 @@ Protegido con `@Roles('ADMIN')` bajo los guards globales `JwtAuthGuard` y `Roles
 Los contadores viven en memoria del proceso y se reinician con cada despliegue: sirven para monitoreo operativo inmediato, no como histórico. Los errores `5xx` concretos se consultan en los logs (`context: "ExceptionFilter"`) con su `requestId`.
 - **Cobertura de pruebas:** 17 pruebas unitarias en `src/common/observability/` y el bloque *Monitoreo* de `test/seguridad.e2e-spec.ts` (`401`/`403`/`200` y forma de la respuesta); ver `evidencias/backend-seguridad-e2e.txt`.
 
-### 3.3 Script Continuo de Monitoreo (`scripts/monitor-health.sh` — en curso en `bibliotk-infra#6`)
-Aún no existe en `bibliotk-infra/scripts/`; queda asignado a `bibliotk-infra#6`. Script ligero programable vía `cron` cada 5 minutos o `systemd timer`:
+### 3.3 Script Continuo de Monitoreo (`scripts/monitor-health.sh`) — **fuera de alcance de v1.0.0**
+No existe en `bibliotk-infra/scripts/` y no forma parte de la versión `v1.0.0`; queda como trabajo posterior en `bibliotk-infra#6` (abierta, asignada a `EGuereca`). Diseño propuesto, programable vía `cron` cada 5 minutos o `systemd timer`:
 1. Verifica que los 5 contenedores críticos estén en estado `healthy`.
 2. Consulta `https://biblio-tk.duckdns.org/api/health` esperando HTTP `200`.
 3. Comprueba días restantes del certificado TLS Let's Encrypt (alerta preventiva si `< 15 días`).
@@ -109,13 +109,15 @@ docker logs --tail=50 bibliotk-db-backup-prod
 
 ---
 
-## 5. Evidencias y Pendientes
+## 5. Evidencias
 
 - **Verificado en vivo:** Respuesta `200 OK` de `https://biblio-tk.duckdns.org/api/health` confirmando salud de API y PostgreSQL (`evidencias/produccion-https-check.txt`).
-- **Verificado en local (`bibliotk-backend#87`):** logs JSON del backend con `LOG_FORMAT=json` (muestra en la sección 2.1), protección y contenido de `/health/metrics` en `evidencias/backend-seguridad-e2e.txt`.
-- `[PENDIENTE EVIDENCIA]`: Salida real de `GET /api/health/metrics` autenticado como `ADMIN` y muestra de logs JSON del `backend` en la VPS, una vez desplegada la versión con `bibliotk-backend#87` (`evidencias/produccion-monitoreo-metrics.txt`).
-- `[PENDIENTE EVIDENCIA]`: Ejecución de `scripts/monitor-health.sh` al cerrar `bibliotk-infra#6`.
-- `[PENDIENTE EVIDENCIA]`: Captura de pantalla de la vista de **Bitácora de Auditoría** (`auditoria-logs`) en el panel administrativo (`evidencias/capturas/ui-auditoria-logs.png`).
+- **`backend#87` desplegado en producción:** las respuestas de `https://biblio-tk.duckdns.org/api/...` ya traen `X-Request-Id` y `GET /api/health/metrics` sin token responde `401`. La salida autenticada se tomó en local sobre el mismo commit (`e967dc6`) con el `ADMIN` del seed, junto con el `403` para `LECTOR` y una muestra de logs JSON por línea: [`produccion-monitoreo-metrics.txt`](./evidencias/produccion-monitoreo-metrics.txt). No se usan credenciales reales de producción para generar evidencias.
+- **Pruebas:** protección y contenido de `/health/metrics` en `evidencias/backend-seguridad-e2e.txt`.
+- **`scripts/monitor-health.sh`:** fuera de alcance de `v1.0.0` (ver 3.3 y `bibliotk-infra#6`).
+- **Bitácora de Auditoría** (`auditoria-logs`) en el panel administrativo:
+
+  ![Bitácora de auditoría en el panel ADMIN](./evidencias/capturas/ui-auditoria-logs.png)
 
 ---
 

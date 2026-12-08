@@ -40,7 +40,7 @@ El presente **Plan de Pruebas** define la estrategia, alcance, tipos de pruebas,
 | **Usuarios, Personal y Credencial QR** | `bibliotk-backend` / `bibliotk-frontend` / `bibliotk-infra` (`V3`) | Solicitud pública con Google reCAPTCHA y consentimiento legal, dictamen administrativo, emisión/consulta de credencial QR, CRUD de personal (`ADMIN`). |
 | **Préstamos, Renovaciones y Autopréstamo** | `bibliotk-backend` / `bibliotk-frontend` / `bibliotk-infra` (`V7`, `V8`) | Registro de préstamo en mostrador, vista previa de ejemplar, solicitudes pendientes de autopréstamo con autorización obligatoria de bibliotecario, límite de 1 renovación en ventana de 3 días previos al vencimiento, devolución con inspección física. |
 | **Multas y Parámetros Globales** | `bibliotk-backend` / `bibliotk-frontend` | Generación automática de adeudos por retraso/daño, pago en efectivo y condonación (con MFA *step-up*), validación de topes globales (`1–31` días, `$0–$100 MXN`). |
-| **Modo Offline (PWA / IndexedDB)** | `bibliotk-backend` / `bibliotk-frontend` / `bibliotk-infra` (`V4`) | Service Worker (`ngsw-config.json`), cola local en `IndexedDB` (`offline-queue-db`), caché de catálogos/lectores y sincronización idempotente por lote (`POST /sync-offline/batch`). |
+| **Modo Offline (PWA / IndexedDB)** | `bibliotk-backend` / `bibliotk-frontend` / `bibliotk-infra` (`V4`) | Service Worker (`ngsw-config.json`), cola local en `IndexedDB` (`offline-queue-db`), caché de catálogos/lectores y sincronización idempotente por lote (`POST /sync/batch`). |
 | **Auditoría, Observabilidad e Infraestructura** | `bibliotk-backend` / `bibliotk-infra` | Bitácora forense (`logs_sistema`), `GET /health`, `GET /health/metrics`, logs JSON en NestJS/Nginx, TLS/HTTPS, rate limiting y respaldos cifrados PostgreSQL. |
 
 ### 2.2 Exclusiones Explícitas
@@ -56,7 +56,7 @@ flowchart TD
   A["Commit / Pull Request"] --> B["Hooks Locales: Husky + lint-staged + Commitlint"]
   B --> C["Pruebas Unitarias (Jest Backend / Vitest Frontend)"]
   C --> D["Build de Produccion + Lint + Config Compose/Nginx"]
-  D --> E["Integracion y E2E BD (Supertest + PostgreSQL 16 + Flyway V1..V9)"]
+  D --> E["Integracion y E2E BD (Supertest + PostgreSQL 16 + Flyway V1..V11)"]
   E --> F["Suite de Seguridad (RBAC, JWT, SQLi, XSS, Rate Limit, Headers)"]
   F --> G["Despliegue CD a VPS (GHCR + deploy-vps.sh + Healthcheck)"]
   G --> H["Verificacion Post-Despliegue HTTPS/TLS y Monitoreo"]
@@ -66,7 +66,7 @@ flowchart TD
 | :--- | :--- | :--- | :--- |
 | **Estática y Contrato** | Validar estilo, tipos estrictos (cero `any`), mensajes de commit, sintaxis Docker/Nginx y sincronización OpenAPI | Husky local + GitHub Actions (`CI Develop`, `CI Angular`, `CI Infra`) | En cada commit, PR y push |
 | **Unitaria** | Verificar servicios, controladores, DTOs, guards, interceptores, utilidades y componentes Angular de forma aislada | Desarrolladores + GitHub Actions | En cada PR / push a `develop` y `main` |
-| **Integración (API + BD + Infra)** | Validar transacciones Drizzle ORM, restricciones SQL, migraciones Flyway `V1..V9`, almacenamiento y flujos completos Frontend–Backend–BD | Equipo QA / Desarrollo | En cada cambio de esquema/flujo y pre-release |
+| **Integración (API + BD + Infra)** | Validar transacciones Drizzle ORM, restricciones SQL, migraciones Flyway `V1..V11`, almacenamiento y flujos completos Frontend–Backend–BD | Equipo QA / Desarrollo | En cada cambio de esquema/flujo y pre-release |
 | **Funcional / E2E** | Validar casos de uso completos (login, MFA, recuperación de contraseña, rutas seguras, catalogación, circulación, multas, auditoría) | Equipo QA / Desarrollo | Pre-release `v1.0.0` |
 | **Seguridad** | Comprobar ausencia de fallos OWASP (BOLA/IDOR, bypass auth, SQLi, XSS, CSRF/CORS, mass assignment, fuerza bruta, exposición `/docs`) | Líder Técnico / QA Seguridad | En cada cambio crítico de Auth/RBAC y pre-release |
 | **Aceptación y Operación en Producción** | Confirmar TLS válido, redirección 80→443, cabeceras de seguridad, salud `/api/health`, logs y flujos en `https://biblio-tk.duckdns.org` | Product Owner + Scrum Master | En cada despliegue productivo |
@@ -76,9 +76,9 @@ flowchart TD
 ## 4. Entornos de Prueba
 
 1. **Entorno Local de Desarrollo (`bibliotk-infra/docker-compose.yml`):**
-   - PostgreSQL 16 + Flyway (`V1..V9` + `R__seed_dev_data.sql`) + MinIO + **Mailpit** (captura SMTP local en puerto `8025`) + Backend NestJS (`watch`) + Frontend Angular (`4200`) + Nginx (`80`).
+   - PostgreSQL 16 + Flyway (`V1..V11` + `R__seed_dev_data.sql`) + MinIO + **Mailpit** (captura SMTP local en puerto `8025`) + Backend NestJS (`watch`) + Frontend Angular (`4200`) + Nginx (`80`).
 2. **Entorno Aislado E2E (`bibliotk-backend/test/jest-e2e.json`):**
-   - Instancia temporal de PostgreSQL 16 migrada exclusivamente con `database/migrations/` (`V1..V9`, sin seeds obligatorios), `AppModule` real con `configureHttpSecurity()`, mocks únicamente en proveedores HTTP externos (`IsbnMetadataProvider`, `MAIL_TRANSPORTER`) y limpieza automática por corrida en `afterAll`.
+   - Instancia temporal de PostgreSQL 16 migrada exclusivamente con `database/migrations/` (`V1..V11`, sin seeds obligatorios), `AppModule` real con `configureHttpSecurity()`, mocks únicamente en proveedores HTTP externos (`IsbnMetadataProvider`, `MAIL_TRANSPORTER`) y limpieza automática por corrida en `afterAll`.
 3. **Entorno de Integración Continua (GitHub Actions `ubuntu-latest`):**
    - Node.js 22, PostgreSQL 16 en contenedor Docker, migración real Flyway, validación `nginx -t` con Nginx Alpine y compilación de imágenes Docker `linux/amd64`.
 4. **Entorno de Producción (`https://biblio-tk.duckdns.org`):**
@@ -90,7 +90,7 @@ flowchart TD
 
 ### 5.1 Criterios de Entrada
 - Código compilando sin errores (`npm run build`) y sin advertencias bloqueantes de linter (`npm run lint`).
-- Migraciones SQL (`V1..V9`) aplicadas limpiamente en PostgreSQL 16 mediante Flyway sin errores de checksum.
+- Migraciones SQL (`V1..V11`) aplicadas limpiamente en PostgreSQL 16 mediante Flyway sin errores de checksum.
 - Variables de entorno requeridas validadas contra esquema Zod (`env.validation.ts`) y `docker compose config -q`.
 
 ### 5.2 Criterios de Suspensión y Reanudación
@@ -99,7 +99,7 @@ flowchart TD
 
 ### 5.3 Criterios de Aceptación para Release `v1.0.0`
 - **100%** de las suites unitarias aprobadas en Backend (Jest) y Frontend (Vitest), con meta objetivo de cobertura global $\ge 65\%$ y $\ge 80\%$ en módulos críticos de autenticación, seguridad y reglas de negocio.
-- **100%** de las pruebas de integración y E2E (`app`, `flujos-criticos`, `mfa`, `password-reset`, `autorizacion`, `seguridad`) aprobadas contra PostgreSQL real `V1..V9`.
+- **100%** de las pruebas de integración y E2E (`app`, `flujos-criticos`, `mfa`, `password-reset`, `autorizacion`, `seguridad`, `sesiones`) aprobadas contra PostgreSQL real `V1..V11`.
 - **0 defectos Críticos o Altos abiertos** al momento de liberar la etiqueta `v1.0.0`.
 - **100%** de los controles de seguridad HTTP/TLS y bloqueo de `/docs` verificados en `https://biblio-tk.duckdns.org`.
 - Documentación de casos de prueba, defectos, release/rollback, monitoreo y manual de usuario actualizada en `bibliotk-docs/`.

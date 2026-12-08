@@ -1,43 +1,43 @@
 === BACKEND SEGURIDAD E2E (test/seguridad.e2e-spec.ts) ===
-Fecha: 2026-12-08T10:35:22-0600
-Commit: fbe4d98 (origin/develop)
+Fecha: 2026-12-08T14:31:25-0600
+Commit: e967dc6 (origin/develop)
 Comando: npm run test:e2e -- test/seguridad.e2e-spec.ts --json (listado formateado por prueba)
 Node: v26.8.2
 ---
 
 PASS test/seguridad.e2e-spec.ts
   Seguridad OWASP y observabilidad (e2e) › A03 Inyección SQL en la búsqueda del catálogo
-    ✓ trata "' OR 1=1 --" como texto literal: 200 sin resultados (60 ms)
-    ✓ trata "' OR '1'='1" como texto literal: 200 sin resultados (13 ms)
-    ✓ trata "'; DROP TABLE libros; --" como texto literal: 200 sin resultados (15 ms)
-    ✓ trata "%' UNION SELECT password_hash FROM usuarios --" como texto literal: 200 sin resultados (14 ms)
-    ✓ la tabla libros sigue existiendo tras el intento de DROP (34 ms)
-    ✓ rechaza con 400 un filtro numérico con SQL inyectado (6 ms)
+    ✓ trata "' OR 1=1 --" como texto literal: 200 sin resultados (49 ms)
+    ✓ trata "' OR '1'='1" como texto literal: 200 sin resultados (11 ms)
+    ✓ trata "'; DROP TABLE libros; --" como texto literal: 200 sin resultados (12 ms)
+    ✓ trata "%' UNION SELECT password_hash FROM usuarios --" como texto literal: 200 sin resultados (11 ms)
+    ✓ la tabla libros sigue existiendo tras el intento de DROP (30 ms)
+    ✓ rechaza con 400 un filtro numérico con SQL inyectado (5 ms)
   Seguridad OWASP y observabilidad (e2e) › A03 XSS almacenado en campos libres
     ✓ guarda <script> como texto y lo devuelve como JSON con nosniff, nunca como HTML (116 ms)
   Seguridad OWASP y observabilidad (e2e) › A01/A08 Mass assignment en el registro público
     ✓ rechaza con 400 la propiedad rol y no crea la cuenta (8 ms)
-    ✓ rechaza con 400 la propiedad estado y no crea la cuenta (7 ms)
+    ✓ rechaza con 400 la propiedad estado y no crea la cuenta (6 ms)
   Seguridad OWASP y observabilidad (e2e) › A07 JWT manipulado
-    ✓ acepta el token legítimo del LECTOR como control (18 ms)
-    ✓ rechaza con 401 un token firmado con otra clave (6 ms)
-    ✓ rechaza con 401 un token con alg: none (3 ms)
-    ✓ rechaza con 401 un token del LECTOR con rol cambiado a ADMIN (5 ms)
+    ✓ acepta el token legítimo del LECTOR como control (20 ms)
+    ✓ rechaza con 401 un token firmado con otra clave (5 ms)
+    ✓ rechaza con 401 un token con alg: none (4 ms)
+    ✓ rechaza con 401 un token del LECTOR con rol cambiado a ADMIN (4 ms)
   Seguridad OWASP y observabilidad (e2e) › A05 CORS
     ✓ no devuelve Access-Control-Allow-Origin a un origen no permitido (20 ms)
-    ✓ sí lo devuelve al origen configurado en CORS_ORIGIN (11 ms)
+    ✓ sí lo devuelve al origen configurado en CORS_ORIGIN (10 ms)
   Seguridad OWASP y observabilidad (e2e) › A07 Rate limit del login
-    ✓ responde 429 al sexto intento de login en un minuto desde la misma IP (128 ms)
+    ✓ responde 429 al sexto intento de login en un minuto desde la misma IP (104 ms)
   Seguridad OWASP y observabilidad (e2e) › A05 /docs en producción
-    ✓ monta /docs fuera de producción (control) (8 ms)
+    ✓ monta /docs fuera de producción (control) (9 ms)
     ✓ no monta /docs con NODE_ENV=production (6 ms)
   Seguridad OWASP y observabilidad (e2e) › Monitoreo: GET /health/metrics
     ✓ responde 401 sin token (4 ms)
     ✓ responde 403 a un LECTOR (8 ms)
-    ✓ responde 200 al ADMIN con uptime, peticiones, latencia y BD (9 ms)
+    ✓ responde 200 al ADMIN con uptime, peticiones, latencia y BD (10 ms)
   Seguridad OWASP y observabilidad (e2e) › Logging HTTP estructurado
-    ✓ responde un 500 sin stack ni detalle y con el requestId que queda en el log (6 ms)
-    ✓ registra una línea JSON por petición sin contraseñas ni JWT (99 ms)
+    ✓ responde un 500 sin stack ni detalle y con el requestId que queda en el log (7 ms)
+    ✓ registra una línea JSON por petición sin contraseñas ni JWT (136 ms)
 
 Test Suites: 1 passed, 1 total
 Tests:       23 passed, 0 failed, 23 total

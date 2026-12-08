@@ -36,7 +36,7 @@ flowchart LR
 | Estado | Servicios con *signals* por dominio; sesión en `AuthService` (token, usuario, vigencia del JWT) |
 | PWA / offline | `ngsw-config.json`, cola en `IndexedDB` (`offline-queue-db.service.ts`), `offline-sync.service.ts`, `connectivity-observer.service.ts` |
 | Escaneo | `@zxing/browser` para QR e ISBN con cámara (`barcode-scanner-modal`) |
-| Calidad | ESLint + Prettier + Husky + lint-staged + Commitlint; **68 archivos de prueba** con Vitest |
+| Calidad | ESLint + Prettier + Husky + lint-staged + Commitlint; **70 archivos de prueba** con Vitest (657 pruebas) |
 
 **Componentes reutilizables destacados (`shared/`):** `book-card`, `availability-badge`, `site-navbar`, `captura-foto`, `connectivity-banner`, `requisitos-contrasena`, `recaptcha`, `aviso-legal`, `theme-toggle`; directivas `book-cover-fallback` y `bloquear-cierre-dialogo`; pipes, utilidades y validadores de usuario.
 
@@ -53,7 +53,7 @@ flowchart LR
 | Errores | Excepciones HTTP tipadas de Nest con mensajes en español y códigos de negocio (`MFA_REQUIRED`, `MFA_NOT_CONFIGURED`, etc.); filtro global que registra los `5xx` con stack y `requestId` y responde sin detalles internos (`backend#87`) |
 | Integraciones | MinIO (`@aws-sdk/client-s3`), Google Books / OpenLibrary / Crossref, Google reCAPTCHA, SMTP |
 | Observabilidad | Una línea JSON por petición (`HttpLoggingMiddleware`), `X-Request-Id` y `GET /health/metrics` solo `ADMIN` (`backend#87`) |
-| Calidad | **49 suites unitarias** (Jest, 362 pruebas) y **6 suites E2E** contra PostgreSQL real (71 pruebas, incluida `seguridad.e2e-spec.ts`) |
+| Calidad | **52 suites unitarias** (Jest, 430 pruebas) y **7 suites E2E** contra PostgreSQL real (85 pruebas, incluidas `seguridad` y `sesiones`) |
 
 ## 3. Integración Frontend ↔ Backend
 

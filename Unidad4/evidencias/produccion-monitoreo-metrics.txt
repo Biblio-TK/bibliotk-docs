@@ -1,0 +1,65 @@
+=== MONITOREO Y OBSERVABILIDAD (backend#87) ===
+Fecha: 2026-12-08T14:42:06-0600
+
+>>> 1. Producción: https://biblio-tk.duckdns.org (imagen ghcr.io/biblio-tk/bibliotk-backend desplegada por CI Develop run 48130483341, commit e967dc6)
+
+$ curl -si https://biblio-tk.duckdns.org/api/health
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 61ce3cae-044e-4187-9cac-46adf2376780
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Content-Type-Options: nosniff
+{"status":"ok","database":"up","timestamp":"2026-12-08T20:42:07.173Z"}
+
+$ curl -si https://biblio-tk.duckdns.org/api/health/metrics   # sin token: el endpoint existe y exige JWT de ADMIN
+HTTP/1.1 401 Unauthorized
+X-Request-Id: ba8f2709-687d-4226-8a2b-e3c97bcb7ab0
+{"message":"Unauthorized","statusCode":401}
+
+Nota: la salida autenticada en producción requiere la cuenta ADMIN real, que no se usa para generar evidencias.
+La misma versión (e967dc6) se ejecuta en local con el seed de desarrollo:
+
+>>> 2. Local (origin/develop e967dc6, npm run start:dev, PostgreSQL V11 + seed de desarrollo)
+
+$ curl -s http://localhost:3000/health/metrics -H "Authorization: Bearer <JWT ADMIN del seed>"
+{
+    "timestamp": "2026-12-08T20:42:07.497Z",
+    "uptimeSegundos": 283,
+    "peticiones": {
+        "total": 115,
+        "porStatus": {
+            "200": 66,
+            "304": 48,
+            "404": 1
+        },
+        "porClase": {
+            "2xx": 66,
+            "3xx": 48,
+            "4xx": 1
+        }
+    },
+    "latenciaMs": {
+        "p50": 24,
+        "p95": 135.8,
+        "muestras": 115
+    },
+    "baseDeDatos": {
+        "estado": "up",
+        "latenciaMs": 1.3
+    }
+}
+
+$ curl -s http://localhost:3000/health/metrics -H "Authorization: Bearer <JWT LECTOR del seed>"   # RBAC
+{"message":"No cuenta con los privilegios necesarios para realizar esta operación.","error":"Forbidden","statusCode":403}
+
+>>> 3. Muestra de logs HTTP estructurados (JSON por línea, HttpLoggingMiddleware) de la misma corrida local
+
+{"timestamp":"2026-12-08T20:39:19.879Z","level":"info","context":"HTTP","requestId":"73076c0f-be94-4bef-a13f-f387a1de9cf7","method":"GET","path":"/multas/configuracion","status":304,"ms":75.2,"userId":"775d028d-f4d2-43c0-9721-259c3665a549","ip":"::1"}
+{"timestamp":"2026-12-08T20:40:15.797Z","level":"info","context":"HTTP","requestId":"ad07fbca-551f-45c5-a656-8b102499bd3b","method":"GET","path":"/health","status":200,"ms":15.6,"userId":null,"ip":"::1"}
+{"timestamp":"2026-12-08T20:42:06.766Z","level":"info","context":"HTTP","requestId":"3ccaaab5-e316-49a3-9e67-a7a94a7c8d9f","method":"POST","path":"/auth/login","status":200,"ms":142.7,"userId":null,"ip":"10.9.9.9"}
+{"timestamp":"2026-12-08T20:42:07.499Z","level":"info","context":"HTTP","requestId":"f00336b7-cf3b-4758-8e54-1eea6e0d8799","method":"GET","path":"/health/metrics","status":200,"ms":8.1,"userId":"775d028d-f4d2-43c0-9721-259c3665a549","ip":"::1"}
+{"timestamp":"2026-12-08T20:42:11.926Z","level":"warn","context":"HTTP","requestId":"39a0c5c9-d12f-4349-a974-1363c3704a96","method":"GET","path":"/health/metrics","status":403,"ms":8.4,"userId":"886692e5-c196-47bc-a361-f05816e437cc","ip":"::1"}
+
+Nota: en la VPS los mismos registros se leen con
+  docker compose -f docker-compose.prod.yml logs --no-log-prefix --tail=20 backend
+(requiere acceso SSH; la presencia del encabezado X-Request-Id en producción, sección 1, confirma que el middleware está desplegado).

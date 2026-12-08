@@ -1,6 +1,6 @@
 === BACKEND UNIT TESTS & COVERAGE ===
-Fecha: 2026-12-08T10:35:22-0600
-Commit: fbe4d98 (origin/develop)
+Fecha: 2026-12-08T14:31:25-0600
+Commit: e967dc6 (origin/develop)
 Comando: npm run test:cov
 Node: v26.8.2
 ---
@@ -9,40 +9,47 @@ Node: v26.8.2
 > bibliotk-backend@0.0.1 test:cov
 > jest --coverage
 
-[Nest] 28324  - 08/12/2026, 10:35:29 a.m.   ERROR [MultasService] No se pudo completar el barrido inicial de retrasos: DB temporalmente no disponible
-[Nest] 500  - 08/12/2026, 10:35:30 a.m.   ERROR [MultasService] No se pudo completar el barrido inicial de retrasos: Cannot read properties of undefined (reading 'prestamosMarcadosVencidos')
-[Nest] 15500  - 08/12/2026, 10:35:31 a.m.    WARN [RecaptchaService] Verificación reCAPTCHA rechazada por Google: invalid-input-response
-[Nest] 15500  - 08/12/2026, 10:35:31 a.m.    WARN [RecaptchaService] Verificación reCAPTCHA rechazada por Google: timeout-or-duplicate
-[Nest] 15500  - 08/12/2026, 10:35:31 a.m.    WARN [RecaptchaService] Fallo o timeout (4000ms) al verificar reCAPTCHA: ECONNREFUSED network down
-[Nest] 15500  - 08/12/2026, 10:35:34 a.m.    WARN [RecaptchaService] Fallo o timeout (2500ms) al verificar reCAPTCHA: The operation was aborted
-[Nest] 15500  - 08/12/2026, 10:35:31 a.m.    WARN [RecaptchaService] Google reCAPTCHA respondió con estado HTTP 503.
-[Nest] 15500  - 08/12/2026, 10:35:31 a.m.    WARN [RecaptchaService] Google reCAPTCHA devolvió una respuesta con formato inesperado.
-[Nest] 15500  - 08/12/2026, 10:35:31 a.m.   ERROR [RecaptchaService] RECAPTCHA_SECRET_KEY no está configurada; se rechaza la solicitud para proteger el registro.
-[Nest] 15500  - 08/12/2026, 10:35:31 a.m.   ERROR [RecaptchaService] RECAPTCHA_SECRET_KEY no está configurada; se rechaza la solicitud para proteger el registro.
-[Nest] 38536  - 08/12/2026, 10:35:31 a.m.   ERROR [MailService] No se pudo verificar el servidor SMTP (localhost): ECONNREFUSED
------------------------------------------------|---------|----------|---------|---------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+[Nest] 8148  - 08/12/2026, 2:31:42 p.m.   ERROR [MultasService] No se pudo completar el barrido inicial de retrasos: Cannot read properties of undefined (reading 'prestamosMarcadosVencidos')
+[Nest] 28160  - 08/12/2026, 2:31:44 p.m.   ERROR [MultasService] No se pudo completar el barrido inicial de retrasos: DB temporalmente no disponible
+[Nest] 18272  - 08/12/2026, 2:31:47 p.m.    WARN [RecaptchaService] Verificación reCAPTCHA rechazada por Google: invalid-input-response
+[Nest] 18272  - 08/12/2026, 2:31:47 p.m.    WARN [RecaptchaService] Verificación reCAPTCHA rechazada por Google: timeout-or-duplicate
+[Nest] 18272  - 08/12/2026, 2:31:47 p.m.    WARN [RecaptchaService] Fallo o timeout (4000ms) al verificar reCAPTCHA: ECONNREFUSED network down
+[Nest] 18272  - 08/12/2026, 2:31:50 p.m.    WARN [RecaptchaService] Fallo o timeout (2500ms) al verificar reCAPTCHA: The operation was aborted
+[Nest] 18272  - 08/12/2026, 2:31:47 p.m.    WARN [RecaptchaService] Google reCAPTCHA respondió con estado HTTP 503.
+[Nest] 18272  - 08/12/2026, 2:31:48 p.m.    WARN [RecaptchaService] Google reCAPTCHA devolvió una respuesta con formato inesperado.
+[Nest] 18272  - 08/12/2026, 2:31:48 p.m.   ERROR [RecaptchaService] RECAPTCHA_SECRET_KEY no está configurada; se rechaza la solicitud para proteger el registro.
+[Nest] 18272  - 08/12/2026, 2:31:48 p.m.   ERROR [RecaptchaService] RECAPTCHA_SECRET_KEY no está configurada; se rechaza la solicitud para proteger el registro.
+[Nest] 27072  - 08/12/2026, 2:31:48 p.m.   ERROR [MailService] No se pudo verificar el servidor SMTP (localhost): ECONNREFUSED
+-----------------------------------------------|---------|----------|---------|---------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 File                                           | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
------------------------------------------------|---------|----------|---------|---------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-All files                                      |   64.09 |     55.1 |   55.91 |   64.32 |
+-----------------------------------------------|---------|----------|---------|---------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+All files                                      |   65.17 |     56.7 |   56.35 |   65.37 |
  src                                           |    31.7 |       50 |   66.66 |   28.94 |
   app.controller.ts                            |     100 |       75 |     100 |     100 | 15-51
   app.module.ts                                |       0 |      100 |     100 |       0 | 1-74
   app.service.ts                               |     100 |      100 |     100 |     100 |
   generate-openapi.ts                          |       0 |      100 |       0 |       0 | 1-32
   main.ts                                      |       0 |        0 |       0 |       0 | 1-30
- src/auth                                      |   71.09 |    73.15 |   61.53 |    70.9 |
-  auth.controller.ts                           |     100 |    76.47 |     100 |     100 | 38-160
-  auth.module.ts                               |       0 |      100 |       0 |       0 | 1-62
-  auth.service.ts                              |   86.66 |    73.45 |   76.92 |    86.4 | 148-168,218-224,322-328,344-350,435
+ src/auth                                      |    80.1 |    79.05 |   67.16 |   79.72 |
+  auth.controller.ts                           |     100 |    75.55 |     100 |     100 | 62-438
+  auth.module.ts                               |       0 |      100 |       0 |       0 | 1-71
+  auth.service.ts                              |   87.15 |     73.5 |   76.92 |   86.91 | 150-170,227-233,331-337,353-359,451
   password-reset.repository.ts                 |   33.33 |        0 |       0 |   26.31 | 36-123
+  pregunta-seguridad.constants.ts              |     100 |      100 |     100 |     100 |
+  pregunta-seguridad.repository.ts             |   46.66 |        0 |       0 |   38.46 | 14-77
+  pregunta-seguridad.service.ts                |     100 |     87.2 |     100 |     100 | 52-57,153,232,301-302
+  sesiones.repository.ts                       |   33.33 |        0 |       0 |   26.31 | 24-118
+  sesiones.service.ts                          |     100 |    91.52 |     100 |     100 | 44,138-140,206
  src/auth/decorators                           |   94.11 |       50 |     100 |    92.3 |
   current-user.decorator.ts                    |   85.71 |       50 |     100 |   85.71 | 21
   public.decorator.ts                          |     100 |      100 |     100 |     100 |
   roles.decorator.ts                           |     100 |      100 |     100 |     100 |
- src/auth/dto                                  |   94.73 |       25 |      50 |   94.73 |
+ src/auth/dto                                  |   93.18 |     12.5 |      25 |   93.18 |
   login-response.dto.ts                        |     100 |      100 |     100 |     100 |
   login.dto.ts                                 |     100 |       50 |     100 |     100 | 13
+  pregunta-seguridad.dto.ts                    |      90 |        0 |       0 |      90 | 18,21
   restablecer-password.dto.ts                  |     100 |      100 |     100 |     100 |
+  sesion.dto.ts                                |     100 |      100 |     100 |     100 |
   solicitar-recuperacion-password.dto.ts       |   83.33 |        0 |       0 |   83.33 | 10
   user-profile.dto.ts                          |     100 |      100 |     100 |     100 |
  src/auth/guards                               |     100 |    88.88 |     100 |     100 |
@@ -65,10 +72,11 @@ All files                                      |   64.09 |     55.1 |   55.91 | 
  src/auth/mfa/guards                           |    97.5 |    78.12 |     100 |   97.22 |
   mfa-token.guard.ts                           |     100 |    78.57 |     100 |     100 | 25-31
   mfa.guard.ts                                 |   95.45 |    77.77 |     100 |      95 | 36
- src/auth/strategies                           |     100 |     90.9 |     100 |     100 |
-  jwt.strategy.ts                              |     100 |     90.9 |     100 |     100 | 19
+ src/auth/strategies                           |     100 |    88.46 |     100 |     100 |
+  jwt.strategy.ts                              |     100 |    88.46 |     100 |     100 | 20-21
  src/auth/utils                                |     100 |      100 |     100 |     100 |
   assert-propietario.util.ts                   |     100 |      100 |     100 |     100 |
+  describir-dispositivo.util.ts                |     100 |      100 |     100 |     100 |
  src/common/observability                      |   79.86 |    69.23 |   81.81 |   80.91 |
   http-exception.filter.ts                     |   93.75 |    71.87 |     100 |   93.33 | 75,87
   http-logging.middleware.ts                   |     100 |       85 |     100 |     100 | 23,77
@@ -82,20 +90,22 @@ All files                                      |   64.09 |     55.1 |   55.91 | 
  src/config                                    |   95.91 |    97.05 |     100 |   95.91 |
   env.validation.ts                            |   96.29 |      100 |     100 |   96.29 | 154
   http-security.config.ts                      |   95.45 |    85.71 |     100 |   95.45 | 79
- src/database                                  |   12.55 |     4.91 |      10 |      11 |
+ src/database                                  |   13.06 |     4.76 |      10 |   11.57 |
   database.module.ts                           |       0 |      100 |       0 |       0 | 1-18
   database.provider.ts                         |   64.28 |       75 |       0 |   58.33 | 16-29
   logs.repository.ts                           |      75 |      100 |       0 |   66.66 | 7-10
   mfa-reset.ts                                 |       0 |        0 |       0 |       0 | 1-75
   migrate-external-covers.ts                   |       0 |        0 |       0 |       0 | 1-112
   schema.ts                                    |     100 |      100 |   33.33 |     100 |
-  seed.ts                                      |       0 |        0 |       0 |       0 | 1-699
- src/database/schema                           |   64.39 |      100 |   12.69 |   69.67 |
+  seed.ts                                      |       0 |        0 |       0 |       0 | 1-717
+ src/database/schema                           |   64.13 |      100 |   11.76 |   68.88 |
   autoprestamo.schema.ts                       |   63.15 |      100 |   22.22 |   63.15 | 32-34,70-75,98,115
   books.schema.ts                              |   66.66 |      100 |   31.25 |   78.57 | 97-102,137-140,158-174
   circulacion.schema.ts                        |      68 |      100 |    7.14 |   70.83 | 47-56,138-158,168
   mfa.schema.ts                                |   55.55 |      100 |       0 |   55.55 | 22,41,55-58
   multas-auditoria.schema.ts                   |   64.28 |      100 |       0 |   69.23 | 71-92,100,129-136,170
+  preguntas-seguridad.schema.ts                |      75 |      100 |       0 |      75 | 21
+  sesiones.schema.ts                           |   55.55 |      100 |       0 |   55.55 | 23-40,45
   usuarios.schema.ts                           |   61.11 |      100 |       0 |   68.75 | 59-76,87,105,138
  src/database/utils                            |     100 |      100 |     100 |     100 |
   sql-search.util.ts                           |     100 |      100 |     100 |     100 |
@@ -213,11 +223,11 @@ All files                                      |   64.09 |     55.1 |   55.91 | 
   sync-response.dto.ts                         |     100 |       50 |     100 |     100 | 147
  src/modules/sync-offline/repositories         |   14.28 |        0 |       0 |   10.86 |
   sync-offline.repository.ts                   |   14.28 |        0 |       0 |   10.86 | 37-196
- src/modules/usuarios                          |   71.07 |    64.62 |   78.43 |   71.16 |
+ src/modules/usuarios                          |   71.98 |     66.9 |   78.18 |   72.08 |
   recaptcha.service.ts                         |   96.66 |       78 |     100 |   96.55 | 161,174
-  usuarios.controller.ts                       |   93.44 |       75 |   77.77 |   93.22 | 204,625,662,699
+  usuarios.controller.ts                       |   92.18 |       75 |   73.68 |   91.93 | 205,626,663,704,741
   usuarios.module.ts                           |       0 |      100 |     100 |       0 | 1-16
-  usuarios.service.ts                          |   64.33 |    58.57 |   74.07 |    64.3 | 96,103,199-256,286,294,326,336-342,356,362,372-386,390-402,410,422,426,430,434,438,448,466-550,567,638-640,677,691,697,706,740,746,821,827,853-859,872,879,903-914,919-928,933,936,951,955,959,962,965,969,992-998,1010,1023,1029,1035,1097,1134-1139
+  usuarios.service.ts                          |   65.95 |    62.12 |   76.66 |   65.95 | 99,106,202-259,289,297,329,339-345,359,365,375-389,393-405,413,425,429,433,437,441,451,469-555,572,652-654,691,705,711,720,754,760,835,841,867-873,886,893,917-928,933-942,947,950,965,973,976,979,983,1005-1011,1033,1046,1052,1058,1173,1210-1215
  src/modules/usuarios/dto                      |   67.28 |    28.46 |   50.98 |    67.6 |
   actualizar-alumno.dto.ts                     |     100 |      100 |     100 |     100 |
   crear-alumno-admin.dto.ts                    |   63.63 |       20 |   66.66 |   63.63 | 107-111,125-129,145-149
@@ -231,10 +241,10 @@ All files                                      |   64.09 |     55.1 |   55.91 | 
  src/users                                     |   29.16 |      100 |       0 |      25 |
   users.module.ts                              |       0 |      100 |     100 |       0 | 1-8
   users.repository.ts                          |   36.84 |      100 |       0 |   29.41 | 11-55
------------------------------------------------|---------|----------|---------|---------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------|---------|----------|---------|---------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-Test Suites: 49 passed, 49 total
-Tests:       362 passed, 362 total
+Test Suites: 52 passed, 52 total
+Tests:       430 passed, 430 total
 Snapshots:   0 total
-Time:        8.882 s
+Time:        35.182 s
 Ran all test suites.

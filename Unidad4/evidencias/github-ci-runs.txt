@@ -1,31 +1,33 @@
 === GITHUB CI RUNS (ultimas 10 corridas por repositorio) ===
-Fecha: 2026-12-08T10:35:22-0600
+Fecha: 2026-12-08T14:31:25-0600
 
 >>> Biblio-TK/bibliotk-backend <<<
+48130483341 | success | develop | push | 2026-12-08T18:27:50Z | CI Develop | https://github.com/Biblio-TK/bibliotk-backend/actions/runs/48130483341
+48128899001 | success | docs/readme-reproducible | pull_request | 2026-12-08T18:19:56Z | CI Develop | https://github.com/Biblio-TK/bibliotk-backend/actions/runs/48128899001
+48125965103 | success | develop | push | 2026-12-08T18:05:10Z | CI Develop | https://github.com/Biblio-TK/bibliotk-backend/actions/runs/48125965103
+48125699104 | success | feat/recuperacion-pregunta-secreta | pull_request | 2026-12-08T18:03:50Z | CI Develop | https://github.com/Biblio-TK/bibliotk-backend/actions/runs/48125699104
+48118181969 | success | develop | push | 2026-12-08T17:25:51Z | CI Develop | https://github.com/Biblio-TK/bibliotk-backend/actions/runs/48118181969
+48117712060 | success | feat/multisesion-cierre-remoto | pull_request | 2026-12-08T17:23:35Z | CI Develop | https://github.com/Biblio-TK/bibliotk-backend/actions/runs/48117712060
 48104745390 | success | develop | push | 2026-12-08T16:20:43Z | CI Develop | https://github.com/Biblio-TK/bibliotk-backend/actions/runs/48104745390
 48104455864 | success | feat/observabilidad-seguridad-e2e | pull_request | 2026-12-08T16:19:21Z | CI Develop | https://github.com/Biblio-TK/bibliotk-backend/actions/runs/48104455864
 48104358661 | success | feat/observabilidad-seguridad-e2e | pull_request | 2026-12-08T16:18:52Z | CI Develop | https://github.com/Biblio-TK/bibliotk-backend/actions/runs/48104358661
 48104023380 | success | develop | push | 2026-12-08T16:17:13Z | CI Develop | https://github.com/Biblio-TK/bibliotk-backend/actions/runs/48104023380
-48100915992 | success | chore/politicas-pr | pull_request | 2026-12-08T16:02:24Z | CI Develop | https://github.com/Biblio-TK/bibliotk-backend/actions/runs/48100915992
-48000068393 | success | develop | push | 2026-12-08T06:10:43Z | CI Develop | https://github.com/Biblio-TK/bibliotk-backend/actions/runs/48000068393
-47999855849 | success | fix/security-default-auth-rbac | pull_request | 2026-12-08T06:09:13Z | CI Develop | https://github.com/Biblio-TK/bibliotk-backend/actions/runs/47999855849
-47998270262 | success | develop | push | 2026-12-08T05:57:20Z | CI Develop | https://github.com/Biblio-TK/bibliotk-backend/actions/runs/47998270262
-47998063473 | success | feat/auth-password-reset | pull_request | 2026-12-08T05:55:43Z | CI Develop | https://github.com/Biblio-TK/bibliotk-backend/actions/runs/47998063473
-47996288577 | success | develop | push | 2026-12-08T05:41:56Z | CI Develop | https://github.com/Biblio-TK/bibliotk-backend/actions/runs/47996288577
 
 >>> Biblio-TK/bibliotk-frontend <<<
-48100835833 | success | develop | push | 2026-12-08T16:02:00Z | CI Angular | https://github.com/Biblio-TK/bibliotk-frontend/actions/runs/48100835833
-48100132305 | success | chore/politicas-pr | pull_request | 2026-12-08T15:58:37Z | CI Angular | https://github.com/Biblio-TK/bibliotk-frontend/actions/runs/48100132305
-48100056135 | success | develop | push | 2026-12-08T15:58:14Z | CI Angular | https://github.com/Biblio-TK/bibliotk-frontend/actions/runs/48100056135
-48098685237 | success | chore/cobertura-readme | pull_request | 2026-12-08T15:51:25Z | CI Angular | https://github.com/Biblio-TK/bibliotk-frontend/actions/runs/48098685237
-48098656139 | success | chore/politicas-pr | pull_request | 2026-12-08T15:51:17Z | CI Angular | https://github.com/Biblio-TK/bibliotk-frontend/actions/runs/48098656139
-48049180196 | success | develop | push | 2026-12-08T11:22:49Z | CI Angular | https://github.com/Biblio-TK/bibliotk-frontend/actions/runs/48049180196
-48048683857 | success | feat/sesion-expirada-guards | pull_request | 2026-12-08T11:19:55Z | CI Angular | https://github.com/Biblio-TK/bibliotk-frontend/actions/runs/48048683857
-48045793829 | success | develop | push | 2026-12-08T11:02:42Z | CI Angular | https://github.com/Biblio-TK/bibliotk-frontend/actions/runs/48045793829
-48045389479 | success | fix/offline-mostrador | pull_request | 2026-12-08T11:00:20Z | CI Angular | https://github.com/Biblio-TK/bibliotk-frontend/actions/runs/48045389479
-48010628243 | success | develop | push | 2026-12-08T07:26:20Z | CI Angular | https://github.com/Biblio-TK/bibliotk-frontend/actions/runs/48010628243
+48150322563 | success | develop | push | 2026-12-08T20:08:42Z | CI Angular | https://github.com/Biblio-TK/bibliotk-frontend/actions/runs/48150322563
+48149160706 | success | feat/pregunta-seguridad | pull_request | 2026-12-08T20:02:44Z | CI Angular | https://github.com/Biblio-TK/bibliotk-frontend/actions/runs/48149160706
+48146224355 | success | develop | push | 2026-12-08T19:47:37Z | CI Angular | https://github.com/Biblio-TK/bibliotk-frontend/actions/runs/48146224355
+48145761041 | success | feat/sesiones-activas | pull_request | 2026-12-08T19:45:14Z | CI Angular | https://github.com/Biblio-TK/bibliotk-frontend/actions/runs/48145761041
+48116215493 | success | develop | push | 2026-12-08T17:16:13Z | CI Angular | https://github.com/Biblio-TK/bibliotk-frontend/actions/runs/48116215493
+48114335537 | success | style/configuracion-contraste-modo-noche | pull_request | 2026-12-08T17:07:04Z | CI Angular | https://github.com/Biblio-TK/bibliotk-frontend/actions/runs/48114335537
+48112692649 | success | develop | push | 2026-12-08T16:59:12Z | CI Angular | https://github.com/Biblio-TK/bibliotk-frontend/actions/runs/48112692649
+48110695758 | success | fix/configuracion-topes-parametros | pull_request | 2026-12-08T16:49:24Z | CI Angular | https://github.com/Biblio-TK/bibliotk-frontend/actions/runs/48110695758
+48110545311 | success | develop | push | 2026-12-08T16:48:39Z | CI Angular | https://github.com/Biblio-TK/bibliotk-frontend/actions/runs/48110545311
+48110249318 | success | fix/configuracion-topes-parametros | pull_request | 2026-12-08T16:47:13Z | CI Angular | https://github.com/Biblio-TK/bibliotk-frontend/actions/runs/48110249318
 
 >>> Biblio-TK/bibliotk-infra <<<
+48112496692 | success | develop | push | 2026-12-08T16:58:14Z | CI - Validate Infrastructure & SQL Migrations | https://github.com/Biblio-TK/bibliotk-infra/actions/runs/48112496692
+48112358563 | success | feat/db-sesiones-preguntas-seguridad | pull_request | 2026-12-08T16:57:32Z | CI - Validate Infrastructure & SQL Migrations | https://github.com/Biblio-TK/bibliotk-infra/actions/runs/48112358563
 48106275829 | success | develop | push | 2026-12-08T16:28:02Z | CI - Validate Infrastructure & SQL Migrations | https://github.com/Biblio-TK/bibliotk-infra/actions/runs/48106275829
 48106113127 | success | chore/politicas-pr | pull_request | 2026-12-08T16:27:16Z | CI - Validate Infrastructure & SQL Migrations | https://github.com/Biblio-TK/bibliotk-infra/actions/runs/48106113127
 47992505642 | failure | develop | push | 2026-12-08T05:12:58Z | CI - Validate Infrastructure & SQL Migrations | https://github.com/Biblio-TK/bibliotk-infra/actions/runs/47992505642
@@ -34,5 +36,3 @@ Fecha: 2026-12-08T10:35:22-0600
 47758090264 | success | feat/db-max-renovaciones-default-v8 | pull_request | 2026-12-07T05:40:53Z | CI - Validate Infrastructure & SQL Migrations | https://github.com/Biblio-TK/bibliotk-infra/actions/runs/47758090264
 47754585068 | success | develop | push | 2026-12-07T05:12:43Z | CI - Validate Infrastructure & SQL Migrations | https://github.com/Biblio-TK/bibliotk-infra/actions/runs/47754585068
 47753726097 | success | feat/db-solicitudes-autoprestamo-v7 | pull_request | 2026-12-07T05:05:27Z | CI - Validate Infrastructure & SQL Migrations | https://github.com/Biblio-TK/bibliotk-infra/actions/runs/47753726097
-47732475095 | success | develop | push | 2026-12-07T01:58:47Z | CI - Validate Infrastructure & SQL Migrations | https://github.com/Biblio-TK/bibliotk-infra/actions/runs/47732475095
-47731248760 | success | feat/db-libros-costo-estimado-v6 | pull_request | 2026-12-07T01:47:02Z | CI - Validate Infrastructure & SQL Migrations | https://github.com/Biblio-TK/bibliotk-infra/actions/runs/47731248760

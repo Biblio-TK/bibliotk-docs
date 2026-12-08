@@ -12,7 +12,7 @@ sequenceDiagram
   participant UI as "Angular 21 PWA (Browser / IndexedDB)"
   participant NGX as "Nginx Reverse Proxy (/api, /uploads)"
   participant API as "NestJS AppModule (Guards, Pipes, Services)"
-  participant DB as "PostgreSQL 16 (Flyway V1..V9 + Drizzle)"
+  participant DB as "PostgreSQL 16 (Flyway V1..V11 + Drizzle)"
   participant EXT as "MinIO S3 / SMTP Mailpit"
 
   UI->>NGX: "HTTP + Bearer JWT (+ X-MFA-Proof)"
@@ -57,11 +57,11 @@ La integración extremo a extremo entre la SPA Angular (`src/app/core/api` gener
 | **INT-03** | **Autopréstamo, Autorización en Mostrador, Renovación y Devolución con Multa:** Lector crea solicitud pendiente (`V7`) en `/lector/autoprestamo` → Bibliotecario valida y autoriza en mostrador → Lector renueva dentro de ventana de 3 días (máx. 1 vez, `V8`) → Devolución con daño físico → creación automática de multa y registro forense. | `solicitudes_autoprestamo`, `prestamos`, `ejemplares`, `multas`, `configuracion_sistema`, `logs_sistema` | `flujos-criticos.e2e-spec.ts` + PR `backend#73/#74` + PR `frontend#110/#111` |
 | **INT-04** | **Recuperación de Contraseña Self-Service (Angular ↔ NestJS ↔ PostgreSQL `V9` ↔ SMTP/Mailpit):** Usuario solicita en `/recuperar-password` → `POST /auth/password/solicitar` guarda hash SHA-256 en `tokens_recuperacion_password` → envío HTML/texto vía Nodemailer/SMTP → clic en enlace `/restablecer-password?token=...` → `POST /auth/password/restablecer` actualiza `password_hash`, marca `usado_en`, actualiza `password_actualizado_en` (invalidando JWT previos) y audita. | `usuarios`, `tokens_recuperacion_password`, `logs_sistema`, `MailService`, Mailpit | `password-reset.e2e-spec.ts` + PR `frontend#126` + `infra#24` |
 | **INT-05** | **MFA (TOTP) y Verificación Step-Up (`X-MFA-Proof`):** Login personal → enrolamiento `otpauth://` cifrado AES-256-GCM (`V5`) → emisión de 10 códigos de respaldo → interceptor Angular `mfa-step-up.interceptor.ts` solicita `POST /auth/mfa/step-up` ante acciones delicadas (condonar multas, dar de baja ejemplares/usuarios, reiniciar MFA de colaborador). | `mfa_credenciales`, `mfa_codigos_respaldo`, `mfa_stepup_pruebas`, `logs_sistema` | `mfa.e2e-spec.ts` + PR `backend#81` + PR `frontend#125` |
-| **INT-06** | **Sincronización Offline del Mostrador (`IndexedDB` ↔ NestJS ↔ PostgreSQL `V4`):** Operación sin red guardada en `offline-queue-db` → reconexión detectada por `ConnectivityObserverService` → envío idempotente en `POST /sync-offline/batch` con `client_operation_id` único → actualización en PostgreSQL y registro en `cola_sincronizacion_offline`. | `cola_sincronizacion_offline`, `prestamos`, `ejemplares`, `IndexedDB` | `sync-offline.service.spec.ts` + `offline-sync.service.spec.ts` + PR `frontend#127` |
+| **INT-06** | **Sincronización Offline del Mostrador (`IndexedDB` ↔ NestJS ↔ PostgreSQL `V4`):** Operación sin red guardada en `offline-queue-db` → reconexión detectada por `ConnectivityObserverService` → envío idempotente en `POST /sync/batch` con `client_operation_id` único → actualización en PostgreSQL y registro en `cola_sincronizacion_offline`. | `cola_sincronizacion_offline`, `prestamos`, `ejemplares`, `IndexedDB` | `sync-offline.service.spec.ts` + `offline-sync.service.spec.ts` + PR `frontend#127` |
 
 ---
 
-## 4. Procedimiento Reproducible de Pruebas de Integración (Backend + Flyway `V1..V9`)
+## 4. Procedimiento Reproducible de Pruebas de Integración (Backend + Flyway `V1..V11`)
 
 ```bash
 # 1. Levantar PostgreSQL 16 aislado para pruebas
@@ -72,7 +72,7 @@ docker run -d --name bibliotk-pg-e2e \
   -p 5439:5432 \
   postgres:16-alpine
 
-# 2. Aplicar todas las migraciones Flyway V1..V9 desde bibliotk-infra/
+# 2. Aplicar todas las migraciones Flyway V1..V11 desde bibliotk-infra/
 docker run --rm --network host \
   -v "$(pwd)/database/migrations:/flyway/sql/migrations:ro" \
   flyway/flyway:10.22.0 \
@@ -99,9 +99,15 @@ docker rm -f bibliotk-pg-e2e
 
 - **Validación de migraciones Flyway y Nginx en CI (`bibliotk-infra`):** Ejecutada en cada PR/push en GitHub Actions (`evidencias/github-ci-runs.txt`, ej. Run [`47992334160`](https://github.com/Biblio-TK/bibliotk-infra/actions/runs/47992334160) exitoso para `V9__password_reset.sql` y Mailpit).
 - **Verificación de integración en producción (`Frontend ↔ Nginx ↔ Backend ↔ PostgreSQL`):** Confirmada con `GET https://biblio-tk.duckdns.org/api/health` → `200 OK {"status":"ok","database":"up"}` (`evidencias/produccion-https-check.txt`).
-- **Ejecución consolidada local sobre `origin/develop` (`fbe4d98`):** las 6 suites (`app` 2, `autorizacion` 20, `flujos-criticos` 12, `mfa` 8, `password-reset` 6, `seguridad` 23) pasan **71/71** contra PostgreSQL 16 con `V1..V9` ([backend-e2e-integracion.txt](./evidencias/backend-e2e-integracion.txt)).
-- **Pendiente:**
-  - `[PENDIENTE EVIDENCIA]`: Capturas de flujo integrado en navegador (correo capturado en Mailpit o bandeja real, Network DevTools 200/201 en `https://biblio-tk.duckdns.org` y sincronización offline).
+- **Ejecución consolidada local sobre `origin/develop` (`e967dc6`):** las 7 suites (`app` 2, `autorizacion` 20, `flujos-criticos` 12, `mfa` 8, `password-reset` 11, `seguridad` 23, `sesiones` 9) pasan **85/85** contra PostgreSQL 16 con `V1..V11` ([backend-e2e-integracion.txt](./evidencias/backend-e2e-integracion.txt)). `password-reset` incluye la recuperación por pregunta secreta (`backend#86`) y `sesiones` la multisesión con cierre remoto (`backend#85`).
+- **Flujo integrado en navegador (Angular ↔ NestJS ↔ PostgreSQL ↔ SMTP):** entorno local levantado con `make up-db` y el seed de desarrollo. La solicitud en `/recuperar-password` genera el token en `password_reset_tokens`, el backend envía el correo por SMTP a **Mailpit** y el enlace abre `/restablecer-password?token=…`:
+
+  ![Recuperación de contraseña con correo capturado en Mailpit](./evidencias/capturas/ui-recuperar-password.png)
+
+- **Sincronización offline:** el panel *Buffer y Modo Offline* del bibliotecario muestra la cola de IndexedDB (`bibliotk_offline_db`) y el estado de conexión contra `POST /sync/batch` (ver la tercera vista de [`ui-bibliotecario-mostrador-offline.png`](./evidencias/capturas/ui-bibliotecario-mostrador-offline.png)).
+
+> [!NOTE]
+> No se adjuntan capturas de DevTools en producción: la integración en `https://biblio-tk.duckdns.org` se respalda con la respuesta real de `/api/health` y el detalle TLS ([`produccion-https-check.txt`](./evidencias/produccion-https-check.txt), [`produccion-https-candado.png`](./evidencias/capturas/produccion-https-candado.png)), sin usar credenciales reales de producción en capturas.
 
 ---
 

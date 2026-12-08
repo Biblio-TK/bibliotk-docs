@@ -81,10 +81,9 @@ Durante los sprints se incorporaron mejoras que no estaban en la Unidad 1 y que 
 
 | Issue | Descripción | Impacto en el MVP |
 | :--- | :--- | :--- |
-| `frontend#121` | Portada externa en la vista previa del alta | Bajo: el alta funciona y la portada se guarda en MinIO |
-| `frontend#122` | Validación de topes de parámetros globales en el formulario | Bajo: el backend ya rechaza valores fuera de rango (`backend#80`) |
-| `frontend#123` | Contraste de inputs en modo noche (configuración) | Visual |
-| `bibliotk-infra#6` | Healthchecks y monitoreo continuo | Operativo (Unidad 4) |
+| `bibliotk-infra#6` | Script de monitoreo continuo (`monitor-health.sh`) y guía on-premise | Fuera de alcance de `v1.0.0`: los healthchecks de Docker y `GET /health/metrics` sí están implementados |
+
+> `frontend#121–#123` se cerraron el 8 dic 2026 (PRs `#134`, `#136`, `#137`).
 
 ---
 
