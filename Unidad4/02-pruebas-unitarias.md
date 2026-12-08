@@ -80,7 +80,7 @@ Este documento describe la arquitectura, inventario de pruebas unitarias y métr
 ### 3.3 Evidencias de Ejecución y Pendientes
 
 - **Ejecución con cobertura sobre `origin/develop` (`31f04e3`):** **68 archivos `.spec.ts`, 627 tests aprobados, 0 fallidos** en la CI (GitHub Actions run [`48100835833`](https://github.com/Biblio-TK/bibliotk-frontend/actions/runs/48100835833), paso *Run unit tests with coverage*). Cobertura global: `76.10%` statements, `72.11%` branches, `77.50%` functions y `75.95%` lines (`evidencias/frontend-unit-coverage.txt`). La CI publica además el reporte HTML como artefacto `frontend-coverage`.
-- **Por qué se usa la corrida de CI:** con cobertura v8 activa, dos pruebas pesadas superan el límite de `5 s` de Vitest en máquinas locales cargadas (registrado como `BUG-019` en [07 — Registro de Defectos](./07-registro-defectos.md)); sin cobertura pasan las 627 en local.
+- **Por qué se usa la corrida de CI:** con cobertura v8 activa, dos pruebas pesadas superan el límite de `5 s` de Vitest en máquinas locales cargadas (registrado como `BUG-019` en [07 — Registro de Defectos](./07-registro-defectos.md)); sin cobertura pasan las 627 en local. La corrección (`testTimeout: 15_000`) está en revisión en la rama `fix/vitest-timeout-cobertura`; con ella `npm run test:cov` pasa `627/627` en local.
 - **Pendiente:**
   - `[PENDIENTE EVIDENCIA]`: Capturas del reporte HTML de cobertura del frontend (`evidencias/capturas/coverage-frontend-html.png`) y del backend (`evidencias/capturas/coverage-backend-html.png`).
 
