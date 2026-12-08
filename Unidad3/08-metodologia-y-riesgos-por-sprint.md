@@ -50,7 +50,7 @@ Un elemento del backlog está **terminado** cuando:
 4. Hay pruebas nuevas o actualizadas para la lógica modificada (unitarias; E2E si toca autenticación, autorización o flujos de negocio).
 5. Si cambió la API: `openapi.json` regenerado y cliente del frontend regenerado con `npm run generate:api`.
 6. Si cambió el esquema: nueva migración Flyway `Vn` (nunca se edita una existente) y diccionario de datos actualizado.
-7. El PR usa la plantilla, cierra su issue (`Closes #N`) y tiene al menos una aprobación de otro integrante.
+7. El PR usa la plantilla, cierra su issue (`Closes #N`) y tiene la aprobación de un *code owner* (PO o SM) con las conversaciones resueltas.
 8. El incremento está fusionado en `develop` y desplegado sin errores en el VPS.
 
 ---

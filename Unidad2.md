@@ -56,7 +56,7 @@ El equipo trabaja con un flujo basado en **GitHub Flow con rama de integración 
    2. `fix(multas): evitar doble cargo por retraso`
 5. **Pull Request hacia `develop`** con la plantilla del repositorio y `Closes #N`.
 6. **Integración continua obligatoria:** lint, build y pruebas (y migraciones Flyway en infra) deben pasar.
-7. **Revisión por pares:** al menos una aprobación de otro integrante antes de fusionar (regla del ruleset desde `bibliotk-docs#2`).
+7. **Revisión:** aprobación obligatoria de un *code owner* (el *Product Owner* `@EGuereca` o el *Scrum Master* `@LGSUSDLR`), con conversaciones resueltas; si se suben cambios después de aprobar, la aprobación se invalida.
 8. **Fusión y limpieza:** *merge* a `develop`, borrado de la rama y despliegue automático.
 9. **Liberación:** PR `develop` → `main` con etiqueta de versión.
 
@@ -66,7 +66,7 @@ Para asegurar la integridad, trazabilidad y confidencialidad en el desarrollo co
 
 ## A. Parámetros Iniciales del Repositorio
 
-* **Ramas protegidas:** `develop` (rama por defecto) y `main` están cubiertas por un ruleset que exige Pull Request y CI en verde, y bloquea la eliminación y las reescrituras forzadas (*force push*). La aprobación obligatoria de al menos un revisor se activa en `bibliotk-docs#2`.  
+* **Ramas protegidas:** `develop` (rama por defecto) y `main` están cubiertas por un ruleset que exige Pull Request y CI en verde, y bloquea la eliminación y las reescrituras forzadas (*force push*). Además exige la aprobación de un *code owner* (`.github/CODEOWNERS`: `@EGuereca` y `@LGSUSDLR`), invalida aprobaciones previas al subir cambios y obliga a resolver las conversaciones de revisión.  
 * **Estandarización de Fin de Línea y Codificación:** Configuración global de codificación en UTF-8 y normalización de saltos de línea LF mediante .gitattributes para evitar discrepancias entre entornos Linux y Windows.
 
 ## B. Control de Accesos y Permisos
