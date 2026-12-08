@@ -36,7 +36,7 @@ Esta unidad documenta la **implementación** de Biblio-TK frente a los criterios
 | [`bibliotk-backend#85`](https://github.com/Biblio-TK/bibliotk-backend/issues/85), [`bibliotk-frontend#129`](https://github.com/Biblio-TK/bibliotk-frontend/issues/129) | Multisesiones: listado y cierre remoto | 05 §2 |
 | [`bibliotk-backend#86`](https://github.com/Biblio-TK/bibliotk-backend/issues/86), [`bibliotk-frontend#130`](https://github.com/Biblio-TK/bibliotk-frontend/issues/130) | Recuperación por pregunta secreta | 05 §3 |
 | [`bibliotk-infra#26`](https://github.com/Biblio-TK/bibliotk-infra/issues/26) | Migraciones `V10` y `V11` | 03 §4 y Diccionario de Datos |
-| [`bibliotk-backend#88`](https://github.com/Biblio-TK/bibliotk-backend/issues/88), [`bibliotk-frontend#131`](https://github.com/Biblio-TK/bibliotk-frontend/issues/131) | README reproducibles | Este índice |
+| [`bibliotk-backend#88`](https://github.com/Biblio-TK/bibliotk-backend/issues/88) | README reproducible del backend (el del frontend ya quedó en `bibliotk-frontend#131`) | Este índice |
 
 ## Evidencias visuales
 

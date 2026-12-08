@@ -41,10 +41,11 @@ flowchart LR
 | **BUG-012** | `frontend#89` / PR `#103` | La cámara web permanecía encendida (`MediaStream` activo) tras capturar la foto de portada en catalogación. | **Media** | 1. Abrir cámara para captura de portada, tomar foto y cerrar modal. | ✅ **Cerrado** | Liberación inmediata de `MediaStreamTrack.stop()` tras la captura (`7 dic 2026`). |
 | **BUG-013** | `frontend#92` / PR `#113` | El buscador del panel de bibliotecario y los filtros del Inventario General no filtraban correctamente los resultados. | **Media** | 1. Escribir término o cambiar filtros de estado/categoría en Inventario General. | ✅ **Cerrado** | Activado buscador global con atajo y conexión real de filtros a `GET /libros/inventario` (`7 dic 2026`). |
 | **BUG-014** | `infra` (`c2964eb`) | Fallo de compatibilidad en servidor ARM64 al ejecutar el contenedor de migraciones Flyway. | **Media** | 1. Ejecutar `docker compose run flyway migrate` en VPS ARM64. | ✅ **Cerrado** | Fijada imagen multi-arquitectura `flyway/flyway:10.22.0` en `docker-compose.prod.yml` (`6 dic 2026`). |
-| **BUG-015** | `infra` Run `#47992505642` | **Fallo de CD en VPS:** Al desplegar `PR #25` (`V9__password_reset.sql`), `docker compose -f docker-compose.prod.yml config -q` falló porque `.env.prod` en la VPS no tenía aún `FRONTEND_URL` ni `SMTP_HOST`. | **Alta** | 1. Ejecutar `./scripts/deploy-vps.sh infra` tras mergear `infra#24` sin actualizar `.env.prod` en VPS. | 🟡 **Abierto (Operativo)** | Requiere agregar `FRONTEND_URL=https://biblio-tk.duckdns.org` y variables `SMTP_*` en `.env.prod` del servidor y re-ejecutar `./scripts/deploy-vps.sh infra` para aplicar `V9`. |
+| **BUG-015** | `infra` Run `#47992505642` | **Fallo de CD en VPS:** Al desplegar `PR #25` (`V9__password_reset.sql`), `docker compose -f docker-compose.prod.yml config -q` falló porque `.env.prod` en la VPS no tenía aún `FRONTEND_URL` ni `SMTP_HOST`. | **Alta** | 1. Ejecutar `./scripts/deploy-vps.sh infra` tras mergear `infra#24` sin actualizar `.env.prod` en VPS. | ✅ **Cerrado** | Se agregaron `FRONTEND_URL` y `SMTP_*` a `.env.prod` en la VPS. El despliegue de `infra` del 8 dic 2026 (Run [`48106275829`](https://github.com/Biblio-TK/bibliotk-infra/actions/runs/48106275829)) validó Compose y Flyway reporta *Current version of schema "public": 9 … up to date*. |
 | **BUG-016** | `frontend#121` | En alta de material, si la portada externa de ISBN falla (404, *referrer* o pixel `1×1` de Open Library), la caja queda vacía sin placeholder ni limpieza en borrador. | **Media** | 1. Buscar ISBN cuya URL externa falle o devuelva imagen `1×1` en `book-ingestion-page`. | 🔵 **Abierto** | Asignada a `Davidjonatan`. Solución definida: `referrerpolicy="no-referrer"`, `(error)` + validación `naturalWidth <= 1` con fallback `/images/book-placeholder.svg`. |
 | **BUG-017** | `frontend#122` | La edición *inline* de `configuracion-tarifas.component.ts` solo valida formato numérico sin validar los topes de negocio (`1–31` días y `$0–$100 MXN`). | **Media** | 1. Editar parámetro global e ingresar `365` días o `$5000`; el botón Guardar permanece habilitado. | 🔵 **Abierto** | Asignada a `Davidjonatan`. Solución definida: mapa de límites alineado a `backend#79`, texto de ayuda y bloqueo de botón Guardar fuera de rango. |
 | **BUG-018** | `frontend#123` | Inputs en modo noche del panel de administración (`configuracion-tarifas`) muestran fondo blanco (`focus:bg-white`) con texto claro (`dark:text-slate-100`). | **Baja** | 1. Activar tema oscuro (`[data-theme='dark']`), abrir Configuración y enfocar el input *inline*. | 🔵 **Abierto** | Asignada a `Davidjonatan`. Solución definida: reemplazar `[class]` de cadena por clases condicionales con variantes `dark:focus:bg-slate-900` y barrido de contraste AA. |
+| **BUG-019** | `frontend` (sin issue aún) | Con cobertura v8 activa (`npm run test:cov`), dos pruebas pesadas superan el límite de `5000 ms` de Vitest en máquinas locales cargadas: `PersonalAdminComponent › valida campos obligatorios y contraseña débil…` (`5.9–6.2 s`) y `BibliotecarioDashboard › abre la edición directa de un ejemplar…` (`5.4 s`). Sin cobertura tardan `~2 s` y pasan; en la CI de `develop` (runner de GitHub) pasan las 627. Es una prueba inestable, no un fallo funcional. | **Baja** | 1. En `origin/develop` (`31f04e3`) ejecutar `npm run test:cov` en una máquina con 16 hilos.<br>2. Observar `Test timed out in 5000ms` en esas dos pruebas (3 de 3 corridas locales del 8 dic 2026). | 🔵 **Abierto** | Detectado al regenerar evidencias de Unidad 4. Mientras se corrige, la evidencia del frontend se toma de la corrida de CI sobre `develop`. Solución propuesta: `testTimeout: 15000` en `vitest.config.ts` o dividir esas pruebas. |
 
 *(Nota: Otros bugs menores resueltos en ciclos previos —`backend#25, #28, #40, #46, #47, #48, #49, #59` y `frontend#21, #23, #25, #26, #29, #30, #31, #49, #50, #51, #53, #54, #93`— constan completos en [`evidencias/github-issues-bugs.txt`](./evidencias/github-issues-bugs.txt)).*
 
@@ -54,8 +55,8 @@ flowchart LR
 
 | Indicador | Backend | Frontend | Infraestructura | Total |
 | :--- | :---: | :---: | :---: | :---: |
-| **Issues `bug` / `security` cerradas (Nov–Dic 2026)** | 21 | 20 | 6 | **47** |
-| **Defectos / Bugs abiertos en seguimiento (8 dic 2026)** | 0 | 3 (`#121`, `#122`, `#123`) | 1 (incidencia CD `#47992505642`) | **4** |
+| **Issues `bug` / `security` cerradas (Nov–Dic 2026)** | 22 | 21 | 6 | **49** |
+| **Defectos / Bugs abiertos en seguimiento (8 dic 2026)** | 0 | 4 (`#121`, `#122`, `#123` y `BUG-019`) | 0 (`BUG-015` cerrado) | **4** |
 | **Defectos Críticos abiertos** | 0 | 0 | 0 | **0** |
 
 ---
@@ -63,8 +64,9 @@ flowchart LR
 ## 4. Evidencias de Seguimiento
 
 - Listado real extraído de GitHub (`gh issue list` y `gh pr list`): [`evidencias/github-issues-bugs.txt`](./evidencias/github-issues-bugs.txt)
-- Registro de fallo real de CD en VPS (`Run #47992505642`): [`evidencias/github-ci-runs.txt`](./evidencias/github-ci-runs.txt)
-- `[PENDIENTE EVIDENCIA]`: Captura visual del tablero de **GitHub Issues / Projects** (`evidencias/captura-github-issues.png`) y cierre verificado de `#121`, `#122`, `#123` y re-ejecución verde de CD en `bibliotk-infra`.
+- Fallo de CD en VPS (`Run #47992505642`) y su corrección (`Run #48106275829`): [`evidencias/github-ci-runs.txt`](./evidencias/github-ci-runs.txt)
+- `[PENDIENTE EVIDENCIA]`: Captura visual del tablero de **GitHub Issues / Projects** (`evidencias/capturas/github-issues-tablero.png`).
+- Al cerrar `frontend#121–#123` (asignadas a `Davidjonatan`) y `BUG-019`, actualizar su estado aquí y regenerar `github-issues-bugs.txt` con `evidencias/regenerar-evidencias.sh`.
 
 ---
 

@@ -1,9 +1,13 @@
 === GITHUB ISSUES (ABIERTAS Y BUGS/SECURITY CERRADAS) ===
-Fecha: 2026-12-08T07:45:26-06:00
+Fecha: 2026-12-08T10:35:22-0600
 
 >>> Biblio-TK/bibliotk-backend : OPEN ISSUES <<<
+#88 [OPEN] labels=[documentation] assignees=[LGSUSDLR] created=2026-12-08T15:23:44Z | [Backend] docs(readme): reemplazar boilerplate de NestJS por README reproducible | https://github.com/Biblio-TK/bibliotk-backend/issues/88
+#86 [OPEN] labels=[enhancement,security] assignees=[LGSUSDLR] created=2026-12-08T15:23:37Z | [Backend] feat(auth): recuperación de contraseña por pregunta secreta como segundo método | https://github.com/Biblio-TK/bibliotk-backend/issues/86
+#85 [OPEN] labels=[enhancement,security] assignees=[LGSUSDLR] created=2026-12-08T15:23:34Z | [Backend] feat(auth): multisesión con listado de sesiones activas y cierre remoto | https://github.com/Biblio-TK/bibliotk-backend/issues/85
 
 >>> Biblio-TK/bibliotk-backend : CLOSED BUG & SECURITY ISSUES <<<
+#87 [CLOSED] labels=[enhancement,security] created=2026-12-08T15:23:41Z closed=2026-12-08T16:20:41Z | [Backend] test(seguridad): suite seguridad.e2e-spec, /health/metrics y logging HTTP estructurado | https://github.com/Biblio-TK/bibliotk-backend/issues/87
 #79 [CLOSED] labels=[bug,good first issue] created=2026-12-08T04:31:20Z closed=2026-12-08T05:07:47Z | [Backend] fix(multas): validar topes máximos de los parámetros globales (31 días de préstamo y $100 de multa diaria) | https://github.com/Biblio-TK/bibliotk-backend/issues/79
 #78 [CLOSED] labels=[bug] created=2026-12-08T04:31:17Z closed=2026-12-08T05:41:54Z | [Backend] fix(books): descargar y guardar en MinIO las portadas obtenidas por ISBN en lugar de enlazar URLs externas | https://github.com/Biblio-TK/bibliotk-backend/issues/78
 #77 [CLOSED] labels=[enhancement,security] created=2026-12-08T04:31:14Z closed=2026-12-08T05:24:25Z | [Backend] feat(mfa): exponer el estado MFA del personal y limpiar el bloqueo al reiniciar el MFA de un bibliotecario | https://github.com/Biblio-TK/bibliotk-backend/issues/77
@@ -26,24 +30,9 @@ Fecha: 2026-12-08T07:45:26-06:00
 #22 [CLOSED] labels=[bug,security] created=2026-11-24T06:22:43Z closed=2026-11-30T02:28:23Z | [Seguridad] Corregir spoofing de operador en dictamen de usuarios y gestión de multas | https://github.com/Biblio-TK/bibliotk-backend/issues/22
 #21 [CLOSED] labels=[bug,security] created=2026-11-24T06:22:34Z closed=2026-11-30T01:44:23Z | [Seguridad] Proteger endpoints de BooksController y credencial/QR con JWT y RBAC | https://github.com/Biblio-TK/bibliotk-backend/issues/21
 
->>> Biblio-TK/bibliotk-backend : FIX/SECURITY PRs MERGED <<<
-PR #84 (fix/security-default-auth-rbac) merged=2026-12-08T06:10:41Z | fix(seguridad): aplicar autorización por rol y por usuario en todos los endpoints y hacer la API segura por defecto | https://github.com/Biblio-TK/bibliotk-backend/pull/84
-PR #82 (fix/books-portadas-minio) merged=2026-12-08T05:41:53Z | fix(books): descargar y guardar en MinIO las portadas obtenidas por ISBN en lugar de enlazar URLs externas | https://github.com/Biblio-TK/bibliotk-backend/pull/82
-PR #80 (fix/multas-topes-parametros-globales) merged=2026-12-08T05:07:46Z | fix(multas): validar topes máximos de parámetros globales (31 días de préstamo y $100 de multa diaria) | https://github.com/Biblio-TK/bibliotk-backend/pull/80
-PR #70 (fix/mfa-bloquear-acciones-sin-configurar) merged=2026-12-07T00:20:32Z | fix(mfa): bloquear acciones sensibles con MFA_NOT_CONFIGURED si el usuario no tiene MFA habilitado | https://github.com/Biblio-TK/bibliotk-backend/pull/70
-PR #64 (ci/amd64-ghcr-build) merged=2026-12-06T08:02:48Z | ci(docker): compilar imagen de producción para linux/amd64 en runner x64 | https://github.com/Biblio-TK/bibliotk-backend/pull/64
-PR #63 (ci/arm64-ghcr-build) merged=2026-12-06T06:39:08Z | ci(cd): compilar imagen Docker para arquitectura ARM64 en GHCR | https://github.com/Biblio-TK/bibliotk-backend/pull/63
-PR #62 (ci/cd-ghcr-deploy-vps) merged=2026-12-05T23:01:00Z | ci(cd): publicar imagen Docker en GHCR y desplegar automáticamente en VPS | https://github.com/Biblio-TK/bibliotk-backend/pull/62
-PR #42 (fix/alinear-openapi-esquema-seeds) merged=2026-12-01T23:32:29Z | fix(openapi): resolver operationId duplicado y alinear esquema Drizzle y seeds con infra | https://github.com/Biblio-TK/bibliotk-backend/pull/42
-PR #41 (feat/catalogo-filtro-disponibilidad) merged=2026-12-01T18:37:43Z | fix(catalogo): permitir filtrar el catálogo público por etiqueta de d… | https://github.com/Biblio-TK/bibliotk-backend/pull/41
-PR #36 (fix/auditoria-trazabilidad-modulos) merged=2026-11-30T03:58:41Z | fix(auditoria): auditar inventario, solicitudes y unificar metadatos forenses | https://github.com/Biblio-TK/bibliotk-backend/pull/36
-PR #34 (fix/integridad-prestamos-circulacion) merged=2026-11-30T03:37:39Z | fix(prestamos): corregir doble multa RETRASO, visibilidad de vencidos y concurrencia | https://github.com/Biblio-TK/bibliotk-backend/pull/34
-PR #33 (fix/seguridad-spoofing-operador-dictamen-multas) merged=2026-11-30T02:28:21Z | fix(seguridad): evitar spoofing de operador en dictamen de usuarios y… | https://github.com/Biblio-TK/bibliotk-backend/pull/33
-PR #32 (fix/protect-endpoints) merged=2026-11-30T01:44:21Z | fix(auth): proteger los endpoints de libros y de credenciales de usua… | https://github.com/Biblio-TK/bibliotk-backend/pull/32
-PR #20 (feat/catalogo-indices-ruteo) merged=2026-11-24T05:39:52Z | perf(catalogo): indexar esquema drizzle, optimizar busqueda y servir … | https://github.com/Biblio-TK/bibliotk-backend/pull/20
-PR #6 (fix/libros-diccionario-datos) merged=2026-11-08T17:50:18Z | fix(libros): alinear modulo de libros con diccionario de datos | https://github.com/Biblio-TK/bibliotk-backend/pull/6
-
 >>> Biblio-TK/bibliotk-frontend : OPEN ISSUES <<<
+#130 [OPEN] labels=[enhancement] assignees=[LGSUSDLR] created=2026-12-08T15:23:50Z | [Frontend] feat(auth): configurar pregunta secreta y recuperar contraseña con ella | https://github.com/Biblio-TK/bibliotk-frontend/issues/130
+#129 [OPEN] labels=[enhancement] assignees=[LGSUSDLR] created=2026-12-08T15:23:47Z | [Frontend] feat(cuenta): pantalla de sesiones activas, cierre remoto y logout en servidor | https://github.com/Biblio-TK/bibliotk-frontend/issues/129
 #123 [OPEN] labels=[accessibility,bug,good first issue] assignees=[Davidjonatan] created=2026-12-08T04:31:44Z | [Frontend] style(configuracion): corregir contraste de inputs en modo noche en la configuración del panel de administración | https://github.com/Biblio-TK/bibliotk-frontend/issues/123
 #122 [OPEN] labels=[bug,good first issue] assignees=[Davidjonatan] created=2026-12-08T04:31:41Z | [Frontend] fix(configuracion): validar topes de parámetros globales (máx. 31 días y $100 de multa diaria) en la edición inline | https://github.com/Biblio-TK/bibliotk-frontend/issues/122
 #121 [OPEN] labels=[bug] assignees=[Davidjonatan] created=2026-12-08T04:31:38Z | [Frontend] fix(catalogacion): mostrar correctamente la portada externa en la vista previa del alta y respaldo ante error | https://github.com/Biblio-TK/bibliotk-frontend/issues/121
@@ -69,24 +58,10 @@ PR #6 (fix/libros-diccionario-datos) merged=2026-11-08T17:50:18Z | fix(libros): 
 #25 [CLOSED] labels=[bug,enhancement] created=2026-11-24T06:25:38Z closed=2026-11-30T03:13:05Z | [Usuarios] Conectar flujo real de aprobación/rechazo de solicitudes (dictaminar) en panel admin (RF-02) | https://github.com/Biblio-TK/bibliotk-frontend/issues/25
 #23 [CLOSED] labels=[bug,enhancement] created=2026-11-24T06:25:32Z closed=2026-12-01T18:40:15Z | [Catálogo] Migrar catálogo público a /catalogo/* con ubicación topográfica real y recomendaciones (RF-11..13) | https://github.com/Biblio-TK/bibliotk-frontend/issues/23
 #21 [CLOSED] labels=[bug,enhancement] created=2026-11-24T06:25:25Z closed=2026-11-30T03:02:15Z | [Escáner/Inventario] Decodificación real en escáner de cámara, corregir alta (cantidad/formato) y persistir bajas/estados (RF-04, RF-06) | https://github.com/Biblio-TK/bibliotk-frontend/issues/21
-
->>> Biblio-TK/bibliotk-frontend : FIX/SECURITY PRs MERGED <<<
-PR #127 (fix/offline-mostrador) merged=2026-12-08T11:02:39Z | fix(offline): restaurar el modo offline del mostrador | https://github.com/Biblio-TK/bibliotk-frontend/pull/127
-PR #112 (fix/responsividad-movil-navbar-landing-bibliotecario) merged=2026-12-07T07:32:00Z | Fix/responsividad movil navbar landing bibliotecario | https://github.com/Biblio-TK/bibliotk-frontend/pull/112
-PR #104 (fix/auth-gestionar-bloqueo-mfa-no-configurado) merged=2026-12-07T00:28:31Z | fix(auth): gestionar bloqueo MFA_NOT_CONFIGURED en interceptor y guiar a configuración de MFA | https://github.com/Biblio-TK/bibliotk-frontend/pull/104
-PR #103 (fix/catalogacion-liberar-camara-portada) merged=2026-12-07T00:12:53Z | fix(catalogacion): liberar cámara y MediaStream inmediatamente tras c… | https://github.com/Biblio-TK/bibliotk-frontend/pull/103
-PR #85 (ci/amd64-ghcr-build) merged=2026-12-06T08:03:08Z | ci(docker): compilar imagen de producción para linux/amd64 en runner x64 | https://github.com/Biblio-TK/bibliotk-frontend/pull/85
-PR #84 (ci/arm64-ghcr-build) merged=2026-12-06T06:46:36Z | ci(cd): compilar imagen Docker para arquitectura ARM64 en GHCR | https://github.com/Biblio-TK/bibliotk-frontend/pull/84
-PR #83 (ci/cd-ghcr-deploy-vps) merged=2026-12-05T23:01:06Z | ci(cd): publicar imagen Docker en GHCR y desplegar automáticamente en VPS | https://github.com/Biblio-TK/bibliotk-frontend/pull/83
-PR #81 (fix/produccion-api-csp) merged=2026-12-04T23:23:13Z | fix(produccion): configurar apiUrl en /api y compatibilizar CSP en producción | https://github.com/Biblio-TK/bibliotk-frontend/pull/81
-PR #77 (fix/catalogacion-portadas-minio-url) merged=2026-12-04T07:16:06Z | fix(portadas): evitar error 413/Base64 subiendo a MinIO y activar bot… | https://github.com/Biblio-TK/bibliotk-frontend/pull/77
-PR #68 (fix/autoprestamo-lector-preview-camara) merged=2026-12-03T23:48:53Z | fix(autoprestamo): préstamo como lector con vista previa verificada y… | https://github.com/Biblio-TK/bibliotk-frontend/pull/68
-PR #67 (fix/login-ui-modo-oscuro) merged=2026-12-04T00:32:25Z | fix(login): corregir estilos visuales y contraste en modo oscuro de /login | https://github.com/Biblio-TK/bibliotk-frontend/pull/67
-PR #65 (fix/modal-ejemplares-ng01352) merged=2026-12-04T01:02:50Z | fix(inventario): corregir error NG01352 al seleccionar y modificar ejemplares | https://github.com/Biblio-TK/bibliotk-frontend/pull/65
-PR #64 (fix/usuarios-validaciones-password-topes) merged=2026-12-03T19:33:53Z | fix(usuarios): exigir contraseña robusta, topes de préstamo y vigenci… | https://github.com/Biblio-TK/bibliotk-frontend/pull/64
-PR #63 (fix/modales-cierre) merged=2026-12-03T19:21:51Z | fix(ui): permitir cerrar todos los modales con botón, clic fuera y Esc | https://github.com/Biblio-TK/bibliotk-frontend/pull/63
+#17 [CLOSED] labels=[bug,enhancement] created=2026-11-24T06:25:12Z closed=2026-12-08T07:39:56Z | Sincronizar openapi.json (17 → 41 endpoints), regenerar API client y corregir environment.ts (/api) | https://github.com/Biblio-TK/bibliotk-frontend/issues/17
 
 >>> Biblio-TK/bibliotk-infra : OPEN ISSUES <<<
+#26 [OPEN] labels=[enhancement,security] assignees=[LGSUSDLR] created=2026-12-08T15:23:31Z | [Infra] feat(db): migraciones V10 sesiones_usuario y V11 preguntas de seguridad | https://github.com/Biblio-TK/bibliotk-infra/issues/26
 #6 [OPEN] labels=[enhancement] assignees=[EGuereca] created=2026-11-24T06:26:13Z | [Monitoreo/Despliegue] Completar healthchecks, monitoreo continuo y script/guía de despliegue local (Riesgos #8/#9) | https://github.com/Biblio-TK/bibliotk-infra/issues/6
 
 >>> Biblio-TK/bibliotk-infra : CLOSED BUG & SECURITY ISSUES <<<
@@ -97,5 +72,7 @@ PR #63 (fix/modales-cierre) merged=2026-12-03T19:21:51Z | fix(ui): permitir cerr
 #5 [CLOSED] labels=[enhancement,security] created=2026-11-24T06:26:10Z closed=2026-12-02T20:21:26Z | [Respaldos] Automatizar backups periódicos de PostgreSQL con compresión, retención y cifrado (Riesgos #9/#12) | https://github.com/Biblio-TK/bibliotk-infra/issues/5
 #3 [CLOSED] labels=[enhancement,security] created=2026-11-24T06:26:03Z closed=2026-12-02T08:15:47Z | [Nginx/Seguridad] Configurar HTTPS/SSL (TLS), headers de seguridad, rate limit en auth y restringir /docs (Riesgo #12) | https://github.com/Biblio-TK/bibliotk-infra/issues/3
 
->>> Biblio-TK/bibliotk-infra : FIX/SECURITY PRs MERGED <<<
-PR #18 (ci/cd-deploy-vps) merged=2026-12-05T23:00:07Z | ci(cd): agregar despliegue automático de infraestructura en VPS desde develop | https://github.com/Biblio-TK/bibliotk-infra/pull/18
+>>> Biblio-TK/bibliotk-docs : OPEN ISSUES <<<
+#3 [OPEN] labels=[documentation] assignees=[LGSUSDLR] created=2026-12-08T15:24:05Z | [Docs] docs(unidad4): cerrar evidencias pendientes y publicar release v1.0.0 | https://github.com/Biblio-TK/bibliotk-docs/issues/3
+
+>>> Biblio-TK/bibliotk-docs : CLOSED BUG & SECURITY ISSUES <<<

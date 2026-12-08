@@ -30,7 +30,7 @@ gh release create v1.0.0 --title "Biblio-TK v1.0.0" --notes-file CHANGELOG.md
 ```
 
 > [!NOTE]
-> Estado actual al 8 de diciembre de 2026: aún no existen tags publicados en los repositorios (`package.json` pendiente de actualizar de `0.0.1`/`0.0.0` a `1.0.0` y cierre de issues `#121–#123` + `infra#6`). Este procedimiento y el `CHANGELOG` consolidado dejan listo el corte formal `v1.0.0`. `[PENDIENTE EVIDENCIA]` captura/enlace de GitHub Releases una vez publicado `v1.0.0`.
+> Estado al 8 de diciembre de 2026: aún no existen tags publicados. Por decisión del equipo, el corte `v1.0.0` se hará cuando se integren en `develop` los issues abiertos: multisesión (`backend#85`, `frontend#129`), pregunta secreta (`backend#86`, `frontend#130`, `infra#26`), README del backend (`backend#88`), bugs `frontend#121–#123` y monitoreo `infra#6`. En ese momento se actualiza `package.json` (`0.0.1`/`0.0.0` → `1.0.0`), se crean los `CHANGELOG.md` de cada repo a partir de la sección 2 y se regeneran las evidencias con `evidencias/regenerar-evidencias.sh`. `[PENDIENTE EVIDENCIA]` enlace de GitHub Releases una vez publicado `v1.0.0`.
 
 ---
 
@@ -48,7 +48,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 - **Gestión de Personal y Portal Lector:** CRUD completo de bibliotecarios desde panel admin (`frontend#119`), credencial digital QR con exportación PDF, catálogo público con índices `pg_trgm` (`V2`) y recomendaciones.
 - **Modo Offline (PWA + IndexedDB):** Service Worker Angular, cola local `IndexedDB` (`V4`) y sincronización idempotente por lote (`POST /sync-offline/batch`).
 - **Infraestructura Productiva y CI/CD:** `docker-compose.prod.yml` con redes segmentadas, proxy inverso Nginx HTTPS (TLS 1.2/1.3), respaldos automatizados cifrados AES-256-CBC y pipelines `ci-develop.yml` con push a GHCR `linux/amd64` y despliegue SSH en VPS (`infra#2/#3/#5/#17/#18`, `backend#62/#64`, `frontend#83/#85`).
-- **Observabilidad y Operación (Diseño v1.0.0):** Logging JSON de accesos/errores HTTP en NestJS y Nginx, endpoint `GET /health/metrics` (`ADMIN`), healthchecks completos, `scripts/deploy.sh` y `scripts/monitor-health.sh` (`infra#6`).
+- **Observabilidad y Operación:** Logs JSON de accesos y errores HTTP en NestJS con `X-Request-Id`, filtro de errores `5xx` sin fuga de stack, `LOG_FORMAT` y endpoint `GET /health/metrics` (`ADMIN`) con peticiones por status, latencia p50/p95 y estado de PostgreSQL (`backend#87`). Healthchecks Docker en los cinco servicios productivos; `scripts/monitor-health.sh` sigue en curso en `infra#6`.
+- **Calidad y Proceso:** Suite `seguridad.e2e-spec.ts` con vectores OWASP (`backend#87`), cobertura del frontend con `@vitest/coverage-v8` publicada como artefacto de CI (`frontend#131`) y revisión obligatoria por *code owners* (PO/SM) en los tres repositorios de código.
 
 #### Fixed (Correcciones)
 - **Seguridad API por Defecto:** `JwtAuthGuard` y `RolesGuard` aplicados globalmente (`APP_GUARD`), validación de propietario `assertPropietario` (`backend#76`) y mitigación de *spoofing* de operador (`backend#22`).
@@ -65,10 +66,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 ## 3. Checklist Formal de Liberación (Release Checklist)
 
 ### Pre-Release
-- [ ] Todos los bugs críticos y altos cerrados; issues objetivo (`frontend#121–#123`, `infra#6`) verificadas e integradas en `develop`.
+- [ ] Todos los bugs críticos y altos cerrados; issues del corte (`backend#85/#86/#88`, `frontend#121–#123/#129/#130`, `infra#6/#26`) integradas en `develop`.
 - [ ] `npm run lint` y `npm run build` sin errores en `bibliotk-backend` y `bibliotk-frontend`.
 - [ ] Suites unitarias con reporte de cobertura (`npm run test:cov`) al 100% en verde.
-- [ ] Suites E2E e Integración (`app`, `flujos-criticos`, `mfa`, `password-reset`, `autorizacion`, `seguridad`) aprobadas contra PostgreSQL 16 migrado con `V1..V9`.
+- [ ] Suites E2E e Integración (`app`, `flujos-criticos`, `mfa`, `password-reset`, `autorizacion`, `seguridad`) aprobadas contra PostgreSQL 16 con todas las migraciones aplicadas.
+- [ ] Evidencias regeneradas sobre `origin/develop` con `bash bibliotk-docs/Unidad4/evidencias/regenerar-evidencias.sh` y totales actualizados en los documentos 02, 03 y 04.
 - [ ] `openapi.json` sincronizado entre backend y frontend (`npm run openapi:generate` / `npm run generate:api`).
 - [ ] `.env.prod` en la VPS verificado (incluyendo `FRONTEND_URL` y `SMTP_*` requeridos por `V9`).
 

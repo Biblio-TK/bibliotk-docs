@@ -111,7 +111,7 @@ flowchart TD
 | Categoría | Herramienta | Uso en Biblio-TK |
 | :--- | :--- | :--- |
 | **Pruebas Unitarias Backend** | Jest 30 + `ts-jest` + `@nestjs/testing` | Suites `src/**/*.spec.ts` y reporte de cobertura (`npm run test:cov`). |
-| **Pruebas Unitarias Frontend** | Vitest ~4.0.8 + `@angular/build:unit-test` + `jsdom` + `fake-indexeddb` + `@vitest/coverage-v8` *(objetivo)* | Suites `src/**/*.spec.ts` incluyendo persistencia offline simulada en IndexedDB. |
+| **Pruebas Unitarias Frontend** | Vitest ~4.0.8 + `@angular/build:unit-test` + `jsdom` + `fake-indexeddb` + `@vitest/coverage-v8` (`npm run test:cov`, `frontend#131`) | Suites `src/**/*.spec.ts` incluyendo persistencia offline simulada en IndexedDB. |
 | **Pruebas Integración / E2E API** | Supertest 7 + Jest E2E + PostgreSQL 16 + Flyway 10.22 | Validación HTTP real de controladores, guards, Drizzle ORM y transacciones ACID. |
 | **Pruebas SMTP en Dev** | Mailpit (`axllent/mailpit`) | Recepción e inspección de correos reales de recuperación de contraseña en local. |
 | **Análisis Estático y Git Hooks** | ESLint 9/10 + Prettier 3 + Husky 9 + `lint-staged` + Commitlint | Cumplimiento de tipado estricto (cero `any`) y *Conventional Commits*. |

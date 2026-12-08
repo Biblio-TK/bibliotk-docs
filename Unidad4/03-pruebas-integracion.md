@@ -99,8 +99,8 @@ docker rm -f bibliotk-pg-e2e
 
 - **Validación de migraciones Flyway y Nginx en CI (`bibliotk-infra`):** Ejecutada en cada PR/push en GitHub Actions (`evidencias/github-ci-runs.txt`, ej. Run [`47992334160`](https://github.com/Biblio-TK/bibliotk-infra/actions/runs/47992334160) exitoso para `V9__password_reset.sql` y Mailpit).
 - **Verificación de integración en producción (`Frontend ↔ Nginx ↔ Backend ↔ PostgreSQL`):** Confirmada con `GET https://biblio-tk.duckdns.org/api/health` → `200 OK {"status":"ok","database":"up"}` (`evidencias/produccion-https-check.txt`).
-- **Pendientes de ejecución consolidada local:**
-  - `[PENDIENTE EVIDENCIA]`: Salida completa en consola de `npm run test:e2e` contra PostgreSQL 16 con `V1..V9` ejecutando las 6 suites (`app`, `flujos-criticos`, `mfa`, `password-reset`, `autorizacion`, `seguridad`) archivada en `evidencias/backend-e2e-integracion.txt`.
+- **Ejecución consolidada local sobre `origin/develop` (`fbe4d98`):** las 6 suites (`app` 2, `autorizacion` 20, `flujos-criticos` 12, `mfa` 8, `password-reset` 6, `seguridad` 23) pasan **71/71** contra PostgreSQL 16 con `V1..V9` ([backend-e2e-integracion.txt](./evidencias/backend-e2e-integracion.txt)).
+- **Pendiente:**
   - `[PENDIENTE EVIDENCIA]`: Capturas de flujo integrado en navegador (correo capturado en Mailpit o bandeja real, Network DevTools 200/201 en `https://biblio-tk.duckdns.org` y sincronización offline).
 
 ---

@@ -25,12 +25,12 @@ flowchart LR
 
 | Repositorio | Workflow | Disparadores (`on`) | Job 1 — Validación Continua | Job 2 — Build & CD (`develop` / manual) |
 | :--- | :--- | :--- | :--- | :--- |
-| **`bibliotk-backend`** | `.github/workflows/ci-develop.yml` (`CI Develop`) | `push` (`main`, `develop`), `pull_request` (`main`, `develop`), `workflow_dispatch` | `validate-nestjs`: Node 22, `npm ci`, `npm run lint`, `npm run build`, `npm run test` (46 suites / 345 tests). | `build-and-deploy`: Docker Buildx (`target: production`, `linux/amd64`), push a `ghcr.io/biblio-tk/bibliotk-backend:develop` y `sha-<commit>`, SSH a VPS (`./scripts/deploy-vps.sh backend`) con `concurrency: deploy-backend-develop`. |
-| **`bibliotk-frontend`** | `.github/workflows/ci-develop.yml` (`CI Angular`) | `push` (`develop`, `main`), `pull_request` (`develop`, `main`), `workflow_dispatch` | `validate-angular`: Node 22, `npm ci`, `npm run lint`, `npm run build -- --configuration production`, `npx ng test --watch=false --browsers=ChromeHeadless` (58+ suites / 441+ tests). | `build-and-deploy`: Docker Buildx (`target: runtime`, `linux/amd64`), push a `ghcr.io/biblio-tk/bibliotk-frontend:develop` y `sha-<commit>`, SSH a VPS (`./scripts/deploy-vps.sh frontend`) con `concurrency: deploy-frontend-develop`. |
+| **`bibliotk-backend`** | `.github/workflows/ci-develop.yml` (`CI Develop`) | `push` (`main`, `develop`), `pull_request` (`main`, `develop`), `workflow_dispatch` | `validate-nestjs`: Node 22, `npm ci`, `npm run lint`, `npm run build`, `npm run test` (49 suites / 362 tests en `origin/develop`). | `build-and-deploy`: Docker Buildx (`target: production`, `linux/amd64`), push a `ghcr.io/biblio-tk/bibliotk-backend:develop` y `sha-<commit>`, SSH a VPS (`./scripts/deploy-vps.sh backend`) con `concurrency: deploy-backend-develop`. |
+| **`bibliotk-frontend`** | `.github/workflows/ci-develop.yml` (`CI Angular`) | `push` (`develop`, `main`), `pull_request` (`develop`, `main`), `workflow_dispatch` | `validate-angular`: Node 22, `npm ci`, `npm run lint`, `npm run build -- --configuration production`, `npm run test:cov` (Vitest + `@vitest/coverage-v8`; 68 archivos / 627 tests) y subida del reporte como artefacto `frontend-coverage` (retención 14 días, `frontend#131`). | `build-and-deploy`: Docker Buildx (`target: runtime`, `linux/amd64`), push a `ghcr.io/biblio-tk/bibliotk-frontend:develop` y `sha-<commit>`, SSH a VPS (`./scripts/deploy-vps.sh frontend`) con `concurrency: deploy-frontend-develop`. |
 | **`bibliotk-infra`** | `.github/workflows/ci-develop.yml` (`CI - Validate Infrastructure & SQL Migrations`) | `push` (`develop`, `main`), `pull_request` (`develop`, `main`), `workflow_dispatch` | `validate-infra`: `docker compose --profile full config -q`, `docker compose -f docker-compose.prod.yml config -q`, `bash -n scripts/*.sh`, `nginx -t` (dev y prod sobre `nginx:alpine`), inicio real de `postgres:16-alpine` y ejecución real de `flyway migrate` (`V1..V9` + seeds), y `down -v`. | `deploy-infra`: SSH a VPS ejecutando `./scripts/deploy-vps.sh infra` (`git pull`, validación Compose, Flyway `V1..V9` sobre BD prod y `nginx -t && nginx -s reload`). |
 
 > [!NOTE]
-> Como extensión planificada del pipeline (sin alterar la estabilidad de los workflows actuales durante el cierre documental), se contempla incorporar la subida de artefactos de cobertura (`npm run test:cov` en backend y frontend) y la ejecución automática de `npm run test:e2e` contra un servicio PostgreSQL efímero en `validate-nestjs`.
+> El frontend ya publica su cobertura como artefacto de CI (`frontend#131`). **Fuera de alcance de v1.0.0:** subir la cobertura del backend como artefacto y ejecutar `npm run test:e2e` en `validate-nestjs` contra un PostgreSQL efímero; hoy las suites E2E se ejecutan localmente y su salida se archiva en `evidencias/backend-e2e-integracion.txt`.
 
 ---
 
@@ -44,10 +44,13 @@ flowchart LR
 
 ## 4. Evidencias Reales de Corridas de CI/CD (GitHub Actions)
 
-Muestra verificada del historial real consultado el **8 de diciembre de 2026** (archivo completo en [`evidencias/github-ci-runs.txt`](./evidencias/github-ci-runs.txt)):
+Muestra verificada del historial real consultado el **8 de diciembre de 2026** (de la más reciente a la más antigua) (archivo completo en [`evidencias/github-ci-runs.txt`](./evidencias/github-ci-runs.txt)):
 
 | Repositorio | Run ID | Rama / Evento | Fecha (UTC) | Resultado | Observación |
 | :--- | :--- | :--- | :--- | :---: | :--- |
+| **`bibliotk-backend`** | [`48104745390`](https://github.com/Biblio-TK/bibliotk-backend/actions/runs/48104745390) | `develop` (`push`) | `2026-12-08 16:20` | ✅ `success` | Validó la integración de `backend#87` (observabilidad y `seguridad.e2e-spec.ts`): lint, build y 49 suites unitarias. |
+| **`bibliotk-frontend`** | [`48100835833`](https://github.com/Biblio-TK/bibliotk-frontend/actions/runs/48100835833) | `develop` (`push`) | `2026-12-08 16:02` | ✅ `success` | Primera corrida en `develop` con `npm run test:cov` (`frontend#131`): 627 pruebas, `76.10%` statements y artefacto `frontend-coverage`. |
+| **`bibliotk-infra`** | [`48106275829`](https://github.com/Biblio-TK/bibliotk-infra/actions/runs/48106275829) | `develop` (`push`) | `2026-12-08 16:28` | ✅ `success` | `deploy-infra` vuelve a verde tras completar `.env.prod` en la VPS; Flyway confirma el esquema en `V9` (cierra `BUG-015`). |
 | **`bibliotk-backend`** | [`48000068393`](https://github.com/Biblio-TK/bibliotk-backend/actions/runs/48000068393) | `develop` (`push`) | `2026-12-08 06:10` | ✅ `success` | Validó PR #84 (`fix/security-default-auth-rbac`), publicó imagen GHCR y desplegó en VPS. |
 | **`bibliotk-backend`** | [`47998270262`](https://github.com/Biblio-TK/bibliotk-backend/actions/runs/47998270262) | `develop` (`push`) | `2026-12-08 05:57` | ✅ `success` | Validó PR #83 (recuperación de contraseña SMTP), publicó GHCR y desplegó en VPS. |
 | **`bibliotk-backend`** | [`47998063473`](https://github.com/Biblio-TK/bibliotk-backend/actions/runs/47998063473) | `feat/auth-password-reset` (`PR`) | `2026-12-08 05:55` | ✅ `success` | Lint, build y 46 suites unitarias aprobadas en PR #83. |
@@ -59,7 +62,7 @@ Muestra verificada del historial real consultado el **8 de diciembre de 2026** (
 | **`bibliotk-infra`** | [`47758245597`](https://github.com/Biblio-TK/bibliotk-infra/actions/runs/47758245597) | `develop` (`push`) | `2026-12-07 05:42` | ✅ `success` | Despliegue exitoso previo en VPS con migración `V8`. |
 
 - **Archivo completo de corridas:** [`evidencias/github-ci-runs.txt`](./evidencias/github-ci-runs.txt)
-- `[PENDIENTE EVIDENCIA]`: Capturas visuales de la pestaña **GitHub Actions** y de los paquetes publicados en **GHCR (`ghcr.io/biblio-tk/...`)** (`evidencias/captura-ci-actions.png`).
+- `[PENDIENTE EVIDENCIA]`: Capturas visuales de la pestaña **GitHub Actions** y de los paquetes publicados en **GHCR (`ghcr.io/biblio-tk/...`)** (`evidencias/capturas/ci-actions-ghcr.png`).
 
 ---
 

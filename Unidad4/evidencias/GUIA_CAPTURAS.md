@@ -1,17 +1,23 @@
 # Guía de Capturas y Evidencias Pendientes — Unidad 4
 
-Este checklist reúne **únicamente las evidencias que requieren ejecución futura o captura visual en navegador/GitHub** para completar el 100% del soporte visual en `bibliotk-docs/Unidad4/`. Todas las evidencias técnicas de consola ya recolectadas hoy (`backend-unit-coverage.txt`, `frontend-unit-tests.txt`, `github-ci-runs.txt`, `github-issues-bugs.txt`, `produccion-https-check.txt`) ya se encuentran en esta carpeta.
+Este checklist reúne **las evidencias que faltan** para completar el soporte visual de `bibliotk-docs/Unidad4/`.
+
+Las evidencias de consola (`backend-unit-coverage.txt`, `backend-e2e-integracion.txt`, `backend-seguridad-e2e.txt`, `frontend-unit-tests.txt`, `frontend-unit-coverage.txt`, `github-ci-runs.txt`, `github-issues-bugs.txt`) se generan todas sobre `origin/develop` con un solo comando, desde la carpeta que contiene los cuatro repos:
+
+```bash
+bash bibliotk-docs/Unidad4/evidencias/regenerar-evidencias.sh
+```
+
+El script deja cada repo en `origin/develop` mientras corre y al final lo regresa a su rama. Requisitos y detalles en su encabezado. Tras correrlo, actualizar los totales citados en los documentos 02, 03, 04 y 08.
 
 ---
 
-## 1. Evidencias de Comandos / Ejecución Técnica Pendientes
+## 1. Evidencias de Comandos Pendientes
 
 | # | Archivo Destino en `evidencias/` | Cómo Generarlo | Documento que lo Referencia |
 | :-: | :--- | :--- | :--- |
-| 1 | `frontend-unit-coverage.txt` | Tras instalar `@vitest/coverage-v8` y actualizar `bibliotk-frontend` a `origin/develop`, ejecutar `npm run test:cov` y guardar la tabla de porcentajes. | [02 — Pruebas Unitarias](./../02-pruebas-unitarias.md) |
-| 2 | `backend-e2e-integracion.txt` | Levantar PostgreSQL 16 temporal, aplicar Flyway `V1..V9` y ejecutar `npm run test:e2e` en `bibliotk-backend` guardando la salida de las suites (`app`, `flujos-criticos`, `mfa`, `password-reset`, `autorizacion`). | [03 — Integración](./../03-pruebas-integracion.md), [04 — Funcionales/E2E](./../04-pruebas-funcionales-e2e.md) |
-| 3 | `backend-seguridad-e2e.txt` | Ejecutar `test/seguridad.e2e-spec.ts` una vez implementada junto con el resto de E2E. | [05 — Pruebas de Seguridad](./../05-pruebas-seguridad.md) |
-| 4 | `produccion-monitoreo-metrics.txt` | Tras actualizar `FRONTEND_URL` y `SMTP_*` en `.env.prod` del VPS, aplicar `V9` e implementar `/health/metrics` + `monitor-health.sh`: guardar salida de `GET /api/health/metrics` (con token `ADMIN`), muestra de logs JSON y `docker compose ps`. | [10 — Producción](./../10-despliegue-produccion.md), [11 — Monitoreo y Logging](./../11-monitoreo-logging.md) |
+| 1 | `produccion-monitoreo-metrics.txt` | Una vez desplegada en la VPS la versión con `bibliotk-backend#87`: guardar la salida de `GET https://biblio-tk.duckdns.org/api/health/metrics` con token `ADMIN`, una muestra de `docker compose -f docker-compose.prod.yml logs --no-log-prefix --tail=20 backend` y `docker compose ps`. | [10 — Producción](./../10-despliegue-produccion.md), [11 — Monitoreo y Logging](./../11-monitoreo-logging.md) |
+| 2 | Salida de `scripts/monitor-health.sh` | Al cerrar `bibliotk-infra#6`. | [11 — Monitoreo y Logging](./../11-monitoreo-logging.md) |
 
 ---
 

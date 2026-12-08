@@ -93,7 +93,7 @@ Salida verificada en vivo desde [`evidencias/produccion-https-check.txt`](./evid
 | **Salud API y PostgreSQL** | `curl https://biblio-tk.duckdns.org/api/health` | `HTTP 200`: `{"status":"ok","database":"up","timestamp":"2026-12-08T13:45:20.854Z"}` | ✅ **Verificado** |
 | **Bloqueo de `/docs`** | `curl https://biblio-tk.duckdns.org/docs` | `HTTP 404`: `{"statusCode":404,"error":"Not Found","message":"La documentacion interactiva no esta disponible en produccion."}` | ✅ **Verificado** |
 
-- `[PENDIENTE EVIDENCIA]`: Captura visual del navegador mostrando `https://biblio-tk.duckdns.org` con el candado TLS válido y la aplicación operativa (`evidencias/captura-produccion-https.png`), además de captura de `docker compose ps` tras aplicar `V9` en la VPS.
+- `[PENDIENTE EVIDENCIA]`: Captura visual del navegador mostrando `https://biblio-tk.duckdns.org` con el candado TLS válido y la aplicación operativa (`evidencias/capturas/produccion-https-candado.png`), además de captura de `docker compose ps` tras aplicar `V9` en la VPS.
 
 ---
 

@@ -9,7 +9,7 @@ flowchart LR
   end
   subgraph VPS["VPS (Docker Compose)"]
     NGX["Nginx<br/>TLS 1.2/1.3, CSP, rate limit"]
-    API["NestJS 11<br/>73 endpoints REST"]
+    API["NestJS 11<br/>74 endpoints REST"]
     DB[("PostgreSQL 16<br/>Flyway V1–V9")]
     S3[("MinIO S3<br/>portadas y fotos")]
   end
@@ -46,13 +46,14 @@ flowchart LR
 | :--- | :--- |
 | Framework | NestJS `^11`, TypeScript estricto (cero `any`) |
 | Módulos | `auth` (+ `mfa`), `usuarios`, `books`, `catalogo`, `prestamos`, `autoprestamo`, `circulacion`, `multas`, `auditoria`, `sync-offline`, `storage`, `mail` |
-| API | **73 endpoints** en 13 controladores, documentados con Swagger (`/docs` solo fuera de producción) y exportados a `openapi.json` |
+| API | **74 endpoints** en 14 controladores, documentados con Swagger (`/docs` solo fuera de producción) y exportados a `openapi.json` |
 | Validación | DTOs con `class-validator`; `ValidationPipe` global con `whitelist`, `forbidNonWhitelisted` y `transform` |
 | Autenticación | JWT (`JWT_EXPIRES_IN=8h`), MFA TOTP (`otplib`) con *step-up* `X-MFA-Proof`, recuperación de contraseña por SMTP (`nodemailer`) |
 | Autorización | `JwtAuthGuard` y `RolesGuard` globales (`APP_GUARD`); `@Public()` solo en 17 endpoints; `@RequireMfa()` en 14 |
-| Errores | Excepciones HTTP tipadas de Nest con mensajes en español y códigos de negocio (`MFA_REQUIRED`, `MFA_NOT_CONFIGURED`, etc.) |
+| Errores | Excepciones HTTP tipadas de Nest con mensajes en español y códigos de negocio (`MFA_REQUIRED`, `MFA_NOT_CONFIGURED`, etc.); filtro global que registra los `5xx` con stack y `requestId` y responde sin detalles internos (`backend#87`) |
 | Integraciones | MinIO (`@aws-sdk/client-s3`), Google Books / OpenLibrary / Crossref, Google reCAPTCHA, SMTP |
-| Calidad | **46 suites unitarias** (Jest) y **5 suites E2E** contra PostgreSQL real (`test/`) |
+| Observabilidad | Una línea JSON por petición (`HttpLoggingMiddleware`), `X-Request-Id` y `GET /health/metrics` solo `ADMIN` (`backend#87`) |
+| Calidad | **49 suites unitarias** (Jest, 362 pruebas) y **6 suites E2E** contra PostgreSQL real (71 pruebas, incluida `seguridad.e2e-spec.ts`) |
 
 ## 3. Integración Frontend ↔ Backend
 

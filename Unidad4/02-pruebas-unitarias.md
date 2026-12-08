@@ -8,11 +8,11 @@ Este documento describe la arquitectura, inventario de pruebas unitarias y métr
 
 | Repositorio | Framework | Suites / Archivos | Casos Totales | Estado | Cobertura Global (`Lines / Stmts / Branch / Funcs`) | Evidencia |
 | :--- | :--- | :---: | :---: | :---: | :--- | :--- |
-| **`bibliotk-backend`** *(commit `149f229`)* | Jest 30 + `ts-jest` | **46 / 46** | **345** | ✅ **100% Aprobadas** | `64.09%` / `63.85%` / `55.00%` / `55.28%` *(incluye repositorios BD y DTOs; servicios/guards 80–100%)* | [backend-unit-coverage.txt](./evidencias/backend-unit-coverage.txt) |
-| **`bibliotk-frontend`** *(commit `273d925`)* | Angular 21 + Vitest 4 (`jsdom`) | **58 / 58** | **441** | ✅ **100% Aprobadas** | Ejecución unitaria verificada; reporte porcentual `@vitest/coverage-v8` y corrida post-PR #128: `[PENDIENTE EVIDENCIA]` | [frontend-unit-tests.txt](./evidencias/frontend-unit-tests.txt) |
+| **`bibliotk-backend`** *(`origin/develop` `fbe4d98`)* | Jest 30 + `ts-jest` | **49 / 49** | **362** | ✅ **100% Aprobadas** | `64.32%` / `64.09%` / `55.10%` / `55.91%` *(incluye repositorios BD y DTOs; servicios/guards 80–100%)* | [backend-unit-coverage.txt](./evidencias/backend-unit-coverage.txt) |
+| **`bibliotk-frontend`** *(`origin/develop` `31f04e3`)* | Angular 21 + Vitest 4 (`jsdom`) + `@vitest/coverage-v8` | **68 / 68** | **627** | ✅ **100% Aprobadas** (CI) | `75.95%` / `76.10%` / `72.11%` / `77.50%` *(excluye cliente OpenAPI generado, dobles de prueba y `*.spec.ts`)* | [frontend-unit-coverage.txt](./evidencias/frontend-unit-coverage.txt), [frontend-unit-tests.txt](./evidencias/frontend-unit-tests.txt) |
 
 > [!NOTE]
-> El promedio global del backend (`63.85% Stmts`) incluye archivos declarativos (`*.module.ts`, `seed.ts`, `migrate-external-covers.ts`, `mfa-reset.ts` y los `*.repository.ts` Drizzle ORM) cuya cobertura SQL transaccional se valida directamente mediante las **pruebas de integración y E2E contra PostgreSQL real** ([03-pruebas-integracion.md](./03-pruebas-integracion.md)). En controladores, guards, utilidades y servicios de dominio, la cobertura alcanza **75% a 100%**.
+> El promedio global del backend (`64.09% Stmts`) incluye archivos declarativos (`*.module.ts`, `seed.ts`, `migrate-external-covers.ts`, `mfa-reset.ts` y los `*.repository.ts` Drizzle ORM) cuya cobertura SQL transaccional se valida directamente mediante las **pruebas de integración y E2E contra PostgreSQL real** ([03-pruebas-integracion.md](./03-pruebas-integracion.md)). En controladores, guards, utilidades y servicios de dominio, la cobertura alcanza **75% a 100%**.
 
 ---
 
@@ -23,11 +23,11 @@ Este documento describe la arquitectura, inventario de pruebas unitarias y métr
 - **Aislamiento:** Repositorios Drizzle ORM, clientes S3 (MinIO), `MAIL_TRANSPORTER` (Nodemailer) y proveedores HTTP externos (Google Books / OpenLibrary / Crossref / Google reCAPTCHA) se reemplazan con dobles deterministas (`jest.fn()`).
 - **Comandos:**
   ```bash
-  npm run test       # Ejecución estándar de las 46 suites
+  npm run test       # Ejecución estándar de las 49 suites
   npm run test:cov   # Ejecución con reporte de cobertura en ./coverage/
   ```
 
-### 2.2 Desglose Real de Cobertura por Módulo (Ejecución `149f229`)
+### 2.2 Desglose Real de Cobertura por Módulo (Ejecución `fbe4d98`, `origin/develop`)
 
 | Módulo / Capa | Archivos `.spec.ts` | `% Stmts` | `% Branch` | `% Funcs` | `% Lines` | Funciones / Clases Críticas Validadas |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -49,10 +49,10 @@ Este documento describe la arquitectura, inventario de pruebas unitarias y métr
 | **`src/modules/storage/`** | 2 | `76.47–100%` | `56.86–69.23%` | `78.94–100%` | `77.22–100%` | `StorageController`, `StorageService`, `file-validation.util.ts` (límite 5 MB, MIME y magic bytes). |
 | **`src/modules/auditoria/`** | 1 | `75%` (`service`) / `93.33%` (`utils`) | `60–79.16%` | `77.77–100%` | `73.91–93.33%` | `AuditoriaService`, `contexto-auditoria.util.ts`. |
 | **`src/database/` (Schemas/Utils)** | 4 | `100%` (`sql-search.util`) | `100%` | `100%` | `100%` | `autoprestamo.schema.spec.ts`, `books.schema.spec.ts`, `circulacion.schema.spec.ts`, `sql-search.util.ts`. |
-| **`src/common/observability/`** *(Diseño objetivo)* | 3 *(planificadas)* | Meta $\ge 90\%$ | Meta $\ge 85\%$ | Meta $\ge 90\%$ | Meta $\ge 90\%$ | `MetricsService`, `HttpLoggingInterceptor`, `HttpExceptionFilter` (ver [11-monitoreo-logging.md](./11-monitoreo-logging.md)). |
+| **`src/common/observability/`** *(`backend#87`)* | 3 | `79.86%` | `69.23%` | `81.81%` | `80.91%` | `MetricsService` y `HttpLoggingMiddleware` `100%`, `HttpExceptionFilter` `93.75%`, `request-id.util` `100%`. `ObservabilityController`, `ObservabilityModule` y `JsonLogWriter` (escritura a `stdout`) se ejercitan en `seguridad.e2e-spec.ts`. |
 
 > [!TIP]
-> El registro completo de las 46 suites y el detalle línea por línea de cobertura se encuentra archivado en [`evidencias/backend-unit-coverage.txt`](./evidencias/backend-unit-coverage.txt).
+> El registro completo de las 49 suites y el detalle línea por línea de cobertura se encuentra archivado en [`evidencias/backend-unit-coverage.txt`](./evidencias/backend-unit-coverage.txt).
 
 ---
 
@@ -61,10 +61,10 @@ Este documento describe la arquitectura, inventario de pruebas unitarias y métr
 ### 3.1 Configuración Técnica y Cobertura Objetivo
 - **Runner:** `@angular/build:unit-test` respaldado por **Vitest ~4.0.8** (`vitest.config.ts` con entorno `jsdom` y `fake-indexeddb` para pruebas de cola *offline*).
 - **Estándar de Cobertura (`@vitest/coverage-v8`):**
-  - Se configura `coverage` con `provider: 'v8'`, reporteros `['text', 'json-summary', 'html']` y exclusión del cliente autogenerado por `ng-openapi-gen` (`src/app/core/api/**`) y archivos `*.spec.ts`.
-  - Comando estándar: `npm run test:cov` (`npx ng test --watch=false --coverage`).
+  - Configurado en `angular.json` (`frontend#131`): `coverageInclude: src/app/**/*.ts`, reporteros `text`, `text-summary`, `json-summary` y `html`, y exclusión del cliente autogenerado por `ng-openapi-gen` (`src/app/core/api/**`), los dobles de prueba (`src/app/core/auth/testing/**`) y los `*.spec.ts`.
+  - Comando estándar: `npm run test:cov` (`ng test --watch=false --coverage`); el reporte HTML queda en `coverage/bibliotk-frontend/index.html` y la CI lo publica como artefacto `frontend-coverage`.
 
-### 3.2 Cobertura Funcional de los 58+ Archivos `.spec.ts`
+### 3.2 Cobertura Funcional de los 68 Archivos `.spec.ts`
 
 1. **Núcleo de Autenticación, Seguridad y Sesión (`src/app/core/auth/`):**
    - `auth.service.spec.ts`, `auth.interceptor.spec.ts`, `mfa-step-up.service.spec.ts`, `mfa-step-up.interceptor.spec.ts`, `mfa-step-up-dialog.component.spec.ts`, `login.component.spec.ts`, `registro.component.spec.ts`, `registro-solicitud.component.spec.ts`, `mfa-seguridad-card.component.spec.ts`, `app.routes.spec.ts` *(y pantallas de recuperación de contraseña integradas en PR #126 y detección de sesión expirada en PR #128)*.
@@ -79,15 +79,15 @@ Este documento describe la arquitectura, inventario de pruebas unitarias y métr
 
 ### 3.3 Evidencias de Ejecución y Pendientes
 
-- **Ejecución verificada (`commit 273d925`):** **58 archivos `.spec.ts`, 441 tests aprobados, 0 fallidos** en `20.66 s` (`evidencias/frontend-unit-tests.txt`).
-- **Pendiente de anexar tras configurar `@vitest/coverage-v8` sobre `origin/develop` (post-PR #128):**
-  - `[PENDIENTE EVIDENCIA]`: Tabla resumen de porcentajes `Statements / Branches / Functions / Lines` generada por `@vitest/coverage-v8` (`evidencias/frontend-unit-coverage.txt`) y captura HTML de cobertura (`evidencias/captura-coverage-frontend.png`).
-  - `[PENDIENTE EVIDENCIA]`: Captura del reporte HTML de cobertura Jest en backend (`evidencias/captura-coverage-backend.png`).
+- **Ejecución con cobertura sobre `origin/develop` (`31f04e3`):** **68 archivos `.spec.ts`, 627 tests aprobados, 0 fallidos** en la CI (GitHub Actions run [`48100835833`](https://github.com/Biblio-TK/bibliotk-frontend/actions/runs/48100835833), paso *Run unit tests with coverage*). Cobertura global: `76.10%` statements, `72.11%` branches, `77.50%` functions y `75.95%` lines (`evidencias/frontend-unit-coverage.txt`). La CI publica además el reporte HTML como artefacto `frontend-coverage`.
+- **Por qué se usa la corrida de CI:** con cobertura v8 activa, dos pruebas pesadas superan el límite de `5 s` de Vitest en máquinas locales cargadas (registrado como `BUG-019` en [07 — Registro de Defectos](./07-registro-defectos.md)); sin cobertura pasan las 627 en local.
+- **Pendiente:**
+  - `[PENDIENTE EVIDENCIA]`: Capturas del reporte HTML de cobertura del frontend (`evidencias/capturas/coverage-frontend-html.png`) y del backend (`evidencias/capturas/coverage-backend-html.png`).
 
 ---
 
 ## 4. Referencias
 
 - Evidencia Backend: [backend-unit-coverage.txt](./evidencias/backend-unit-coverage.txt)
-- Evidencia Frontend: [frontend-unit-tests.txt](./evidencias/frontend-unit-tests.txt)
+- Evidencia Frontend: [frontend-unit-tests.txt](./evidencias/frontend-unit-tests.txt) y [frontend-unit-coverage.txt](./evidencias/frontend-unit-coverage.txt)
 - Siguiente documento: [03 — Pruebas de Integración](./03-pruebas-integracion.md)

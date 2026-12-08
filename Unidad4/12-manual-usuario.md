@@ -38,7 +38,7 @@ Las siguientes cuentas provienen del *seeder* oficial (`bibliotk-backend/src/dat
 2. Utiliza el **buscador** por título, autor o código ISBN, y combina filtros por **categoría** o **disponibilidad**.
 3. Haz clic en cualquier libro para abrir su ficha (`/catalogo/:id`), donde verás portada, descripción, disponibilidad en tiempo real, ubicación topográfica exacta (**pasillo** y **estante**) y recomendaciones relacionadas.
 
-`[PENDIENTE EVIDENCIA: capturas/ui-catalogo-publico.png — Captura del catálogo público y ficha de detalle de libro]`
+`[PENDIENTE EVIDENCIA: evidencias/capturas/ui-catalogo-publico.png — Captura del catálogo público y ficha de detalle de libro]`
 
 ### 3.2 Solicitud de Registro (`/solicitar-acceso` o `/registro`)
 1. Si aún no tienes cuenta, selecciona **Solicitar acceso**.
@@ -54,7 +54,7 @@ Las siguientes cuentas provienen del *seeder* oficial (`bibliotk-backend/src/dat
    - En accesos posteriores, introduce el código TOTP vigente de 6 dígitos (o un código de respaldo de un solo uso).
 3. Si tu sesión expira por inactividad o cambio de contraseña, la aplicación te redirigirá automáticamente a `/login` con un aviso claro para volver a autenticarte.
 
-`[PENDIENTE EVIDENCIA: capturas/ui-login-mfa.png — Captura de /login y pantalla de verificación MFA]`
+`[PENDIENTE EVIDENCIA: evidencias/capturas/ui-login-mfa.png — Captura de /login y pantalla de verificación MFA]`
 
 ### 3.4 Recuperación de Contraseña (`/recuperar-password`)
 1. En `/login`, haz clic en **"¿Olvidaste tu contraseña?"** (`/recuperar-password`).
@@ -62,7 +62,7 @@ Las siguientes cuentas provienen del *seeder* oficial (`bibliotk-backend/src/dat
 3. Revisa tu bandeja de correo electrónico (o Mailpit en puerto `8025` en entorno local) y abre el enlace recibido hacia `/restablecer-password?token=...` (válido durante **30 minutos** y de **un solo uso**).
 4. Escribe y confirma tu nueva contraseña robusta. Al guardar, todas las sesiones previas quedarán cerradas automáticamente por seguridad (si tienes MFA activo, seguirá protegido).
 
-`[PENDIENTE EVIDENCIA: capturas/ui-recuperar-password.png — Captura de /recuperar-password y /restablecer-password]`
+`[PENDIENTE EVIDENCIA: evidencias/capturas/ui-recuperar-password.png — Captura de /recuperar-password y /restablecer-password]`
 
 ---
 
@@ -81,7 +81,7 @@ Al autenticarte como `LECTOR`, accedes a tu panel personal:
    - Escanea con la cámara (o ingresa manualmente) el código interno o ISBN del ejemplar disponible.
    - Confirma para generar una **solicitud de autopréstamo pendiente**, la cual debe ser autorizada por un bibliotecario en mostrador antes de retirar el libro.
 
-`[PENDIENTE EVIDENCIA: capturas/ui-lector-credencial-autoprestamo.png — Captura del panel Lector, Credencial QR y Autopréstamo]`
+`[PENDIENTE EVIDENCIA: evidencias/capturas/ui-lector-credencial-autoprestamo.png — Captura del panel Lector, Credencial QR y Autopréstamo]`
 
 ---
 
@@ -106,7 +106,7 @@ El menú lateral (y menú móvil tipo *drawer*) organiza las operaciones diarias
    - Si se pierde la conexión a internet en mostrador, las operaciones admitidas se almacenan localmente en **IndexedDB** usando datos previamente cacheados y el indicador de conectividad muestra el estado *offline*.
    - Al restablecerse la red, abre el **Panel de Sincronización** para enviar el lote pendiente al servidor (`POST /sync-offline/batch`) y revisar el historial de resultados.
 
-`[PENDIENTE EVIDENCIA: capturas/ui-bibliotecario-mostrador-offline.png — Captura de Mostrador, Catalogación y Panel Offline]`
+`[PENDIENTE EVIDENCIA: evidencias/capturas/ui-bibliotecario-mostrador-offline.png — Captura de Mostrador, Catalogación y Panel Offline]`
 
 ---
 
@@ -122,7 +122,7 @@ Además de las capacidades operativas, el usuario `ADMIN` dispone de módulos de
 3. **Bitácora de Auditoría (`/admin`):**
    - Filtra y consulta todos los eventos trazables en `logs_sistema` (usuario, acción, entidad, IP, fecha y detalle técnico).
 
-`[PENDIENTE EVIDENCIA: capturas/ui-admin-panel.png — Captura de Gestión de Personal/MFA, Configuración Global y Bitácora]`
+`[PENDIENTE EVIDENCIA: evidencias/capturas/ui-admin-panel.png — Captura de Gestión de Personal/MFA, Configuración Global y Bitácora]`
 
 ---
 
