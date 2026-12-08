@@ -36,12 +36,17 @@ En este repositorio se concentran los entregables técnicos y de análisis del p
 - 📄 **[Unidad 2 — Maquetado, Control de Versiones y Modelado del Sistema](./Unidad2.md)**  
   Documenta el prototipado en Figma, justificación de Git y GitHub, flujo de trabajo (*GitHub Flow*), configuración de seguridad del repositorio, diagramas del sistema (Arquitectura, Casos de Uso/BPMN, DER) y el enlace al Diccionario de Datos.
 
-- 📄 **[Unidad 3 — Pruebas, Seguridad, CI/CD, Liberación, Operación y Manual de Usuario](./Unidad3/README.md)**  
-  Concentra los 12 entregables finales de aseguramiento de calidad, despliegue y operación de **Biblio-TK v1.0.0**:
-  - [01 — Plan de Pruebas](./Unidad3/01-plan-de-pruebas.md) | [02 — Pruebas Unitarias](./Unidad3/02-pruebas-unitarias.md) | [03 — Pruebas de Integración](./Unidad3/03-pruebas-integracion.md)
-  - [04 — Pruebas Funcionales / E2E](./Unidad3/04-pruebas-funcionales-e2e.md) | [05 — Pruebas de Seguridad](./Unidad3/05-pruebas-seguridad.md) | [06 — Casos de Prueba](./Unidad3/06-casos-de-prueba.md)
-  - [07 — Registro y Gestión de Defectos](./Unidad3/07-registro-defectos.md) | [08 — CI/CD y Automatización](./Unidad3/08-ci-cd.md) | [09 — Proceso de Liberación (Release)](./Unidad3/09-proceso-release.md)
-  - [10 — Despliegue en Producción (`https://biblio-tk.duckdns.org`)](./Unidad3/10-despliegue-produccion.md) | [11 — Monitoreo y Logging](./Unidad3/11-monitoreo-logging.md) | [12 — Manual de Usuario](./Unidad3/12-manual-usuario.md)
+- 📄 **[Unidad 3 — Entrega del Proyecto: Implementación, Seguridad y Gestión](./Unidad3/README.md)**  
+  Evidencia de la implementación frente a la rúbrica de entrega:
+  - [01 — Alineación con el MVP](./Unidad3/01-alineacion-mvp.md) | [02 — UI/UX vs Prototipo](./Unidad3/02-ui-ux-vs-prototipo.md) | [03 — Frontend, Backend, Integración y BD](./Unidad3/03-arquitectura-front-back-bd.md) | [04 — Patrones de Diseño](./Unidad3/04-patrones-diseno.md)
+  - [05 — Autenticación, Multisesiones y Recuperación](./Unidad3/05-autenticacion-sesiones-recuperacion.md) | [06 — Rutas Seguras y OWASP](./Unidad3/06-seguridad-rutas-owasp.md) | [07 — Git y Políticas de PR](./Unidad3/07-git-y-politicas-pr.md) | [08 — Metodología y Riesgos por Sprint](./Unidad3/08-metodologia-y-riesgos-por-sprint.md)
+
+- 📄 **[Unidad 4 — Pruebas, Seguridad, CI/CD, Liberación, Operación y Manual de Usuario](./Unidad4/README.md)**  
+  Concentra los 12 entregables de aseguramiento de calidad, despliegue y operación de **Biblio-TK v1.0.0**:
+  - [01 — Plan de Pruebas](./Unidad4/01-plan-de-pruebas.md) | [02 — Pruebas Unitarias](./Unidad4/02-pruebas-unitarias.md) | [03 — Pruebas de Integración](./Unidad4/03-pruebas-integracion.md)
+  - [04 — Pruebas Funcionales / E2E](./Unidad4/04-pruebas-funcionales-e2e.md) | [05 — Pruebas de Seguridad](./Unidad4/05-pruebas-seguridad.md) | [06 — Casos de Prueba](./Unidad4/06-casos-de-prueba.md)
+  - [07 — Registro y Gestión de Defectos](./Unidad4/07-registro-defectos.md) | [08 — CI/CD y Automatización](./Unidad4/08-ci-cd.md) | [09 — Proceso de Liberación (Release)](./Unidad4/09-proceso-release.md)
+  - [10 — Despliegue en Producción (`https://biblio-tk.duckdns.org`)](./Unidad4/10-despliegue-produccion.md) | [11 — Monitoreo y Logging](./Unidad4/11-monitoreo-logging.md) | [12 — Manual de Usuario](./Unidad4/12-manual-usuario.md)
 
 ---
 
