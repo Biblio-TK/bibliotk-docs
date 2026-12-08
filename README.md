@@ -36,16 +36,24 @@ En este repositorio se concentran los entregables técnicos y de análisis del p
 - 📄 **[Unidad 2 — Maquetado, Control de Versiones y Modelado del Sistema](./Unidad2.md)**  
   Documenta el prototipado en Figma, justificación de Git y GitHub, flujo de trabajo (*GitHub Flow*), configuración de seguridad del repositorio, diagramas del sistema (Arquitectura, Casos de Uso/BPMN, DER) y el enlace al Diccionario de Datos.
 
+- 📄 **[Unidad 3 — Pruebas, Seguridad, CI/CD, Liberación, Operación y Manual de Usuario](./Unidad3/README.md)**  
+  Concentra los 12 entregables finales de aseguramiento de calidad, despliegue y operación de **Biblio-TK v1.0.0**:
+  - [01 — Plan de Pruebas](./Unidad3/01-plan-de-pruebas.md) | [02 — Pruebas Unitarias](./Unidad3/02-pruebas-unitarias.md) | [03 — Pruebas de Integración](./Unidad3/03-pruebas-integracion.md)
+  - [04 — Pruebas Funcionales / E2E](./Unidad3/04-pruebas-funcionales-e2e.md) | [05 — Pruebas de Seguridad](./Unidad3/05-pruebas-seguridad.md) | [06 — Casos de Prueba](./Unidad3/06-casos-de-prueba.md)
+  - [07 — Registro y Gestión de Defectos](./Unidad3/07-registro-defectos.md) | [08 — CI/CD y Automatización](./Unidad3/08-ci-cd.md) | [09 — Proceso de Liberación (Release)](./Unidad3/09-proceso-release.md)
+  - [10 — Despliegue en Producción (`https://biblio-tk.duckdns.org`)](./Unidad3/10-despliegue-produccion.md) | [11 — Monitoreo y Logging](./Unidad3/11-monitoreo-logging.md) | [12 — Manual de Usuario](./Unidad3/12-manual-usuario.md)
+
 ---
 
 ## 💻 Stack Tecnológico
 
 | Capa | Tecnología | Propósito Principal |
 | :--- | :--- | :--- |
-| **Frontend** | Angular 20+ (PWA) + IndexedDB | Interfaces de usuario responsivas y persistencia local sin conexión. |
-| **Backend** | NestJS (TypeScript) | API RESTful modular, lógica de negocio, sanciones y sincronización. |
-| **Base de Datos** | PostgreSQL + Drizzle ORM | Persistencia relacional transaccional, integridad referencial y bitácora. |
-| **Infraestructura** | Docker + Docker Compose + Nginx | Contenerización estandarizada y proxy inverso para despliegue local o en la nube. |
+| **Frontend** | Angular 21 (PWA) + IndexedDB | Interfaces de usuario responsivas y persistencia local sin conexión. |
+| **Backend** | NestJS (TypeScript) | API RESTful modular, autenticación JWT/MFA, recuperación SMTP, auditoría y sincronización. |
+| **Base de Datos** | PostgreSQL 16 + Flyway (`V1`–`V9`) + Drizzle ORM | Persistencia relacional transaccional, integridad referencial, índices `pg_trgm` y bitácora. |
+| **Almacenamiento** | MinIO (S3-Compatible) | Almacenamiento de portadas de libros y fotografías de usuarios (`/uploads/`). |
+| **Infraestructura y CI/CD** | Docker + Docker Compose + Nginx HTTPS (TLS 1.2/1.3) + GitHub Actions / GHCR | Contenerización estandarizada, proxy inverso en [`https://biblio-tk.duckdns.org`](https://biblio-tk.duckdns.org) y despliegue automatizado en VPS. |
 
 ---
 

@@ -1,0 +1,121 @@
+# Proceso de Liberación (Release) — Biblio-TK v1.0.0
+
+Este documento formaliza el **proceso de liberación de software** de **Biblio-TK**: esquema de versionado semántico (**SemVer**), etiquetas (*tags*), registro de cambios (**CHANGELOG**), *checklist* de liberación, estrategia de despliegue y plan de *rollback*.
+
+---
+
+## 1. Política de Versionado (SemVer y Etiquetas Git)
+
+Biblio-TK adopta **Semantic Versioning 2.0.0** (`MAJOR.MINOR.PATCH`) de forma sincronizada entre sus cuatro repositorios (`bibliotk-backend`, `bibliotk-frontend`, `bibliotk-infra`, `bibliotk-docs`):
+
+- **`MAJOR` (`1.x.x`):** Cambios incompatibles en API REST/OpenAPI, esquema SQL o arquitectura de despliegue.
+- **`MINOR` (`x.1.x`):** Nuevas funcionalidades retrocompatibles (ej. MFA, autopréstamo con autorización, recuperación de contraseña).
+- **`PATCH` (`x.x.1`):** Correcciones de bugs, ajustes de seguridad o parches de UI/infraestructura sin cambios de contrato incompatibles.
+
+### Convención de Etiquetas y Artefactos
+- **Etiqueta Git anotada:** `v1.0.0` creada sobre `main` tras integrar `develop` mediante Pull Request.
+- **Versiones de paquetes:** `package.json` en `bibliotk-backend` y `bibliotk-frontend` fijados en `"version": "1.0.0"`.
+- **Imágenes Docker en GHCR:** Etiquetado doble inmutable en `ghcr.io/biblio-tk/bibliotk-backend` y `ghcr.io/biblio-tk/bibliotk-frontend`:
+  - `v1.0.0` (versión liberada en producción) / `develop` (integración)
+  - `sha-<commit>` (trazabilidad exacta para *rollback*)
+
+### Procedimiento de Etiquetado y Release (Estándar `v1.0.0`)
+
+```bash
+# En cada repositorio (tras integrar develop -> main con CI en verde):
+git checkout main && git pull origin main
+git tag -a v1.0.0 -m "Release v1.0.0: Biblio-TK MVP Produccion"
+git push origin v1.0.0
+gh release create v1.0.0 --title "Biblio-TK v1.0.0" --notes-file CHANGELOG.md
+```
+
+> [!NOTE]
+> Estado actual al 8 de diciembre de 2026: aún no existen tags publicados en los repositorios (`package.json` pendiente de actualizar de `0.0.1`/`0.0.0` a `1.0.0` y cierre de issues `#121–#123` + `infra#6`). Este procedimiento y el `CHANGELOG` consolidado dejan listo el corte formal `v1.0.0`. `[PENDIENTE EVIDENCIA]` captura/enlace de GitHub Releases una vez publicado `v1.0.0`.
+
+---
+
+## 2. CHANGELOG Consolidado (`v1.0.0` — 8 de diciembre de 2026)
+
+Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
+
+### `[1.0.0]` — Liberación Inicial de Producción (MVP Completo)
+
+#### Added (Nuevas Funcionalidades)
+- **Autenticación Multifactor (MFA/TOTP) y Step-Up:** Enrolamiento TOTP cifrado con AES-256-GCM, 10 códigos de respaldo de un solo uso, prueba `X-MFA-Proof` para acciones delicadas, consulta de estado MFA del personal y reinicio administrativo (`backend#54/#55/#56/#77`, `infra#15`, `frontend#120`).
+- **Recuperación de Contraseña Self-Service:** Migración `V9__password_reset.sql`, envío SMTP con Nodemailer (y Mailpit en desarrollo), tokens SHA-256 de un solo uso con expiración de 30 min, invalidación automática de JWT previos (`password_actualizado_en`) y vistas en Angular (`infra#24`, `backend#75`, `frontend#118`).
+- **Autopréstamo con Autorización y Reglas de Renovación:** Migraciones `V7` y `V8`, flujo de solicitudes pendientes en quiosco lector con aprobación obligatoria en mostrador, y límite de 1 renovación dentro de la ventana de 3 días previos al vencimiento (`backend#65/#67`, `infra#22/#23`, `frontend#87/#94`).
+- **Catalogación Avanzada y Almacenamiento MinIO:** Consulta ISBN multi-proveedor (Google Books, OpenLibrary, Crossref), migración `V6` (`costo_estimado` en `libros`, ubicaciones individuales por ejemplar), captura fotográfica con escáner QR/barcode y almacenamiento S3 en MinIO (`backend#68/#69`, `infra#21`, `frontend#88`).
+- **Gestión de Personal y Portal Lector:** CRUD completo de bibliotecarios desde panel admin (`frontend#119`), credencial digital QR con exportación PDF, catálogo público con índices `pg_trgm` (`V2`) y recomendaciones.
+- **Modo Offline (PWA + IndexedDB):** Service Worker Angular, cola local `IndexedDB` (`V4`) y sincronización idempotente por lote (`POST /sync-offline/batch`).
+- **Infraestructura Productiva y CI/CD:** `docker-compose.prod.yml` con redes segmentadas, proxy inverso Nginx HTTPS (TLS 1.2/1.3), respaldos automatizados cifrados AES-256-CBC y pipelines `ci-develop.yml` con push a GHCR `linux/amd64` y despliegue SSH en VPS (`infra#2/#3/#5/#17/#18`, `backend#62/#64`, `frontend#83/#85`).
+- **Observabilidad y Operación (Diseño v1.0.0):** Logging JSON de accesos/errores HTTP en NestJS y Nginx, endpoint `GET /health/metrics` (`ADMIN`), healthchecks completos, `scripts/deploy.sh` y `scripts/monitor-health.sh` (`infra#6`).
+
+#### Fixed (Correcciones)
+- **Seguridad API por Defecto:** `JwtAuthGuard` y `RolesGuard` aplicados globalmente (`APP_GUARD`), validación de propietario `assertPropietario` (`backend#76`) y mitigación de *spoofing* de operador (`backend#22`).
+- **Integridad de Circulación, Multas y Portadas:** Prevención de doble multa y condiciones de carrera (`backend#24`), descarga local de portadas ISBN en MinIO (`backend#78`), topes de configuración global `31 días / $100 MXN` (`backend#79`) y bloqueo estructurado `MFA_NOT_CONFIGURED` (`backend#66`, `frontend#86`).
+- **Frontend, Sesión y Modo Offline:** Detección de sesión expirada y refuerzo de guards (`frontend#117`), restauración del modo *offline* en mostrador (`frontend#116`), liberación de cámara `MediaStream` (`frontend#89`), filtros reales en inventario (`frontend#92`), corrección `NG01352` (`frontend#47`), carga multipart a MinIO (`frontend#56`) y enrutamiento `/api` compatible con CSP (`frontend#81`).
+- **Infraestructura:** Imagen multi-arch `flyway/flyway:10.22.0` compatible con ARM64 (`c2964eb`).
+
+#### Security (Hardening)
+- Cabeceras `Strict-Transport-Security`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` y `Content-Security-Policy` en Nginx y Helmet.
+- Doble capa de *rate limiting* (Nginx + `ThrottlerGuard`), Google reCAPTCHA en registro público (`backend#49`, `infra#13`), bloqueo de `/docs` en producción y acceso `/uploads/*` limitado a `GET`/`HEAD`.
+
+---
+
+## 3. Checklist Formal de Liberación (Release Checklist)
+
+### Pre-Release
+- [ ] Todos los bugs críticos y altos cerrados; issues objetivo (`frontend#121–#123`, `infra#6`) verificadas e integradas en `develop`.
+- [ ] `npm run lint` y `npm run build` sin errores en `bibliotk-backend` y `bibliotk-frontend`.
+- [ ] Suites unitarias con reporte de cobertura (`npm run test:cov`) al 100% en verde.
+- [ ] Suites E2E e Integración (`app`, `flujos-criticos`, `mfa`, `password-reset`, `autorizacion`, `seguridad`) aprobadas contra PostgreSQL 16 migrado con `V1..V9`.
+- [ ] `openapi.json` sincronizado entre backend y frontend (`npm run openapi:generate` / `npm run generate:api`).
+- [ ] `.env.prod` en la VPS verificado (incluyendo `FRONTEND_URL` y `SMTP_*` requeridos por `V9`).
+
+### Ejecución del Release
+- [ ] Respaldo preventivo de base de datos en producción (`./scripts/backup-db.sh` dentro de `bibliotk-infra`).
+- [ ] Actualizar `"version": "1.0.0"` y `CHANGELOG.md` en los repositorios.
+- [ ] Integrar `develop` → `main` vía Pull Request con CI en verde.
+- [ ] Crear tags anotados `v1.0.0` y publicar *GitHub Releases*.
+- [ ] Desplegar infraestructura y aplicaciones en la VPS (`./scripts/deploy-vps.sh all`).
+
+### Post-Release (Smoke Test)
+- [ ] `GET https://biblio-tk.duckdns.org/api/health` responde `200 OK` (`database: up`).
+- [ ] `GET https://biblio-tk.duckdns.org/docs` responde `404 Not Found`.
+- [ ] Login funcional, verificación de flujo MFA, catálogo público e imágenes `/uploads/`.
+
+---
+
+## 4. Estrategia de Despliegue y Plan de Rollback
+
+### 4.1 Estrategia de Despliegue (Atómico por Servicio)
+El script [`bibliotk-infra/scripts/deploy-vps.sh`](../../bibliotk-infra/scripts/deploy-vps.sh) implementa un despliegue controlado con las siguientes garantías:
+1. **Exclusión mutua (`flock`):** Adquiere bloqueo en `/tmp/bibliotk-deploy.lock` (timeout 300s) evitando despliegues paralelos corruptos.
+2. **Orden seguro (`infra` → `backend` → `frontend`):** Primero valida `docker compose -f docker-compose.prod.yml config -q`, asegura PostgreSQL saludable, aplica migraciones incrementales Flyway (`flyway migrate`) y recarga Nginx previa validación (`nginx -t`).
+3. **Recreo sin cascada (`--no-deps --no-build`):** Descarga la imagen de GHCR y recrea únicamente el contenedor objetivo sin reiniciar PostgreSQL ni MinIO.
+4. **Verificación de salud (`wait_for_healthy`):** Monitorea el `healthcheck` Docker durante hasta `90 segundos` antes de dar por exitoso el despliegue.
+
+### 4.2 Plan de Rollback
+
+#### Nivel 1 — Rollback Automático de Contenedor (Integrado en `deploy-vps.sh`)
+Antes de reemplazar el contenedor de `backend` o `frontend`, `deploy-vps.sh` guarda el ID exacto de la imagen previa (`prev_image_id`). Si el nuevo contenedor reporta estado `unhealthy`, `exited`, `dead` o excede el timeout de 90s:
+1. Imprime las últimas 50 líneas de log del contenedor fallido a `stderr`.
+2. Re-etiqueta automáticamente `prev_image_id` con el tag activo (`docker tag "$prev_image_id" "$target_image"`).
+3. Levanta nuevamente la versión previa funcional (`compose up -d --no-deps --no-build "$service"`) y espera su `healthcheck`.
+
+#### Nivel 2 — Rollback Manual a Tag / SHA Anterior
+Si un defecto funcional se detecta después de pasar el `healthcheck`:
+1. Editar `BACKEND_IMAGE` o `FRONTEND_IMAGE` en `.env.prod` apuntando al tag estable anterior (ej. `ghcr.io/biblio-tk/bibliotk-backend:sha-<commit-previo>` o `:v1.0.0`).
+2. Ejecutar `./scripts/deploy-vps.sh backend` o `frontend`.
+
+#### Nivel 3 — Rollback de Base de Datos (Ante Migraciones SQL Fallidas)
+Dado que Flyway utiliza migraciones *forward-only* (`V1`..`V9`):
+1. Siempre ejecutar `./scripts/backup-db.sh` antes de aplicar una migración mayor en producción.
+2. En caso de inconsistencia irreversible, detener `backend`, restaurar el último dump verificado (cifrado AES-256-CBC o `.sql.gz`) con [`scripts/restore-db.sh`](../../bibliotk-infra/scripts/restore-db.sh) y desplegar la imagen de aplicación compatible con la versión restaurada.
+
+---
+
+## 5. Referencias
+
+- Documento anterior: [08 — CI/CD y Automatización de Pruebas](./08-ci-cd.md)
+- Siguiente documento: [10 — Despliegue en Producción / Entorno Final](./10-despliegue-produccion.md)

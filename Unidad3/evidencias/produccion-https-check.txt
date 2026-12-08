@@ -1,0 +1,51 @@
+=== PRODUCCION HTTPS / TLS VERIFICACION ===
+Fecha: 2026-12-08T07:45:20-06:00
+Dominio: https://biblio-tk.duckdns.org
+
+--- 1. Redireccion HTTP 80 -> HTTPS 443 ---
+HTTP/1.1 301 Moved Permanently
+Server: nginx
+Date: Tue, 08 Dec 2026 13:45:20 GMT
+Content-Type: text/html
+Content-Length: 162
+Connection: keep-alive
+Location: https://biblio-tk.duckdns.org/
+
+
+--- 2. Cabeceras HTTPS y Seguridad ---
+HTTP/2 200 
+server: nginx
+date: Tue, 08 Dec 2026 13:45:20 GMT
+content-type: text/html
+content-length: 1865
+vary: Accept-Encoding
+last-modified: Tue, 08 Dec 2026 11:25:38 GMT
+vary: Accept-Encoding
+etag: "6b17e932-749"
+accept-ranges: bytes
+expires: Tue, 08 Dec 2026 13:45:19 GMT
+cache-control: no-cache
+strict-transport-security: max-age=31536000; includeSubDomains
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+referrer-policy: strict-origin-when-cross-origin
+permissions-policy: camera=(self), microphone=(), geolocation=(), payment=(), usb=()
+content-security-policy: default-src 'self'; script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ https:; frame-src 'self' https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; worker-src 'self' blob:; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'
+cache-control: no-cache, no-store, must-revalidate
+pragma: no-cache
+expires: 0
+
+
+--- 3. Healthcheck API (/api/health) ---
+{"status":"ok","database":"up","timestamp":"2026-12-08T13:45:20.854Z"}
+HTTP_STATUS:200
+
+--- 4. Bloqueo de /docs en produccion ---
+{"statusCode":404,"error":"Not Found","message":"La documentacion interactiva no esta disponible en produccion."}
+HTTP_STATUS:404
+
+--- 5. Certificado TLS/SSL (OpenSSL) ---
+issuer=C=US, O=Let's Encrypt, CN=YE2
+subject=CN=biblio-tk.duckdns.org
+notBefore=Dec  6 07:10:12 2026 GMT
+notAfter=Mar  6 07:10:11 2027 GMT

@@ -1,0 +1,74 @@
+# Registro y Gestión de Defectos (Bugs) — Biblio-TK v1.0.0
+
+Este documento presenta el proceso de gestión de defectos y el **registro real de bugs e incidencias** detectados durante el desarrollo, pruebas, auditoría de seguridad y despliegue de **Biblio-TK**, con trazabilidad directa hacia **GitHub Issues** y **Pull Requests** de los tres repositorios (`bibliotk-backend`, `bibliotk-frontend`, `bibliotk-infra`).
+
+---
+
+## 1. Proceso de Gestión y Ciclo de Vida de Defectos
+
+```mermaid
+flowchart LR
+  A["Deteccion (Prueba / Revision / CI)"] --> B["Issue en GitHub (etiqueta bug / security)"]
+  B --> C["Triaje: Severidad + Responsable"]
+  C --> D["Rama fix/... + Correccion + Pruebas"]
+  D --> E["Pull Request + CI Develop en Verde"]
+  E --> F["Merge a develop y Cierre Automatico"]
+```
+
+### Escala de Severidad
+- **Crítica:** Vulnerabilidad de seguridad explotable (bypass de autenticación/RBAC, suplantación de identidad) o caída total de producción.
+- **Alta:** Falla grave de integridad de datos, pérdida de flujo operativo principal (modo *offline*, subida de archivos, bloqueo de despliegue CD) o riesgo de seguridad alto.
+- **Media:** Validación incompleta, fallo visual/funcional con alternativa parcial, inconsistencia menor entre capas o incompatibilidad de entorno.
+- **Baja:** Defectos cosméticos, contraste UI/accesibilidad menor o ajustes de texto.
+
+---
+
+## 2. Registro Real de Defectos (Cerrados y Abiertos al 8 de diciembre de 2026)
+
+| ID | Repo / Issue o PR | Descripción del Defecto | Severidad | Pasos para Reproducir (Resumen) | Estado | Resolución y Seguimiento |
+| :---: | :--- | :--- | :---: | :--- | :---: | :--- |
+| **BUG-001** | `backend#76` / PR `#84` | Endpoints sin decoradores explícitos de autorización quedaban expuestos o sin validación estricta de propietario (`LECTOR` accediendo a recursos de terceros). | **Crítica** | 1. Definir un endpoint sin `@UseGuards`.<br>2. Consultar préstamo/multa de otro `LECTOR` enviando su UUID. | ✅ **Cerrado** | `JwtAuthGuard` y `RolesGuard` configurados como `APP_GUARD` globales (*secure-by-default*) + helper `assertPropietario` + `autorizacion.e2e-spec.ts` (8 dic 2026). |
+| **BUG-002** | `backend#22` / PR `#33` | Posible *spoofing* del identificador de operador en dictamen de usuarios y gestión de multas al aceptarse desde payload en lugar de sesión JWT. | **Crítica** | 1. Enviar `aprobadoPorId` distinto al usuario autenticado en payload de dictamen/multa. | ✅ **Cerrado** | Identidad del operador tomada exclusivamente de `@CurrentUser()` del JWT (`PR #33`, 30 nov 2026; acompañado de `frontend#46`). |
+| **BUG-003** | `backend#21` / PR `#32` | Endpoints de `BooksController` y consulta de credencial/QR carecían de guardas JWT y restricción RBAC completa. | **Crítica** | 1. Invocar rutas administrativas de libros o credenciales sin token o como `LECTOR`. | ✅ **Cerrado** | Aplicados `JwtAuthGuard`, `RolesGuard` y `@Roles(...)` en `BooksController` y endpoints de credenciales (`PR #32`, 30 nov 2026). |
+| **BUG-004** | `backend#66` / PR `#70` + `frontend#86` / PR `#104` | Cuando `MFA_ENFORCED=false`, un operador sin MFA habilitado podía intentar acciones sensibles sin recibir bloqueo estructurado `MFA_NOT_CONFIGURED`. | **Alta** | 1. Iniciar sesión como bibliotecario sin MFA con `MFA_ENFORCED=false`.<br>2. Intentar acción con `@RequireMfa`. | ✅ **Cerrado** | `MfaGuard` bloquea explícitamente con `MFA_NOT_CONFIGURED` y el interceptor Angular redirige al usuario a configurar su MFA (`7 dic 2026`). |
+| **BUG-005** | `backend#24` / PR `#34` | Doble generación de multa `RETRASO`, falta de visibilidad en préstamos `VENCIDO` y condiciones de carrera en concurrencia de préstamos. | **Alta** | 1. Ejecutar sincronización de retrasos sobre préstamo ya multado o solicitar préstamo concurrente del mismo ejemplar. | ✅ **Cerrado** | Corrección transaccional con bloqueo pesimista e idempotencia en `PrestamosService` y `MultasService` (`PR #34`, 30 nov 2026). |
+| **BUG-006** | `frontend#116` / PR `#127` | El modo *offline* del mostrador presentaba fallos al consultar cachés locales y sincronizar operaciones por lote tras recuperación de red. | **Alta** | 1. Cortar conexión en mostrador.<br>2. Consultar catálogos/usuarios en caché y encolar operación para sincronizar al reconectar. | ✅ **Cerrado** | Restaurado soporte PWA, almacenamiento en caché de consultas y sincronización por lote con `POST /sync-offline/batch` (`8 dic 2026`). |
+| **BUG-007** | `frontend` PR `#81` | En producción tras Nginx, `apiUrl` no apuntaba a `/api` y las reglas CSP bloqueaban peticiones o scripts requeridos. | **Alta** | 1. Desplegar build de producción detrás de Nginx HTTPS.<br>2. Intentar login o cargar reCAPTCHA. | ✅ **Cerrado** | `apiUrl` unificado a `/api` y directivas CSP alineadas en `nginx/snippets/security-headers.conf` (`4 dic 2026`, junto a `infra#13`). |
+| **BUG-008** | `frontend#56` / PR `#77` | Subir portadas en Base64 dentro del JSON provocaba errores `413 Payload Too Large` y el botón de aplicar portada por URL no respondía. | **Alta** | 1. Capturar imagen de alta resolución en catalogación y guardar libro. | ✅ **Cerrado** | Migración de carga multipart a MinIO (`POST /storage/upload`) y activación del flujo de aplicación por URL (`4 dic 2026`). |
+| **BUG-009** | `frontend#47` / PR `#65` | Error Angular `NG01352` al seleccionar y modificar ejemplares dentro del modal de inventario. | **Alta** | 1. Abrir modal de edición de ejemplares en dashboard bibliotecario y seleccionar un ejemplar. | ✅ **Cerrado** | Corregido manejo reactivo y autoselección de ejemplares con pruebas en `bibliotecario-dashboard.component.spec.ts` (`4 dic 2026`). |
+| **BUG-010** | `backend#78` / PR `#82` | Las portadas obtenidas por ISBN se guardaban como URLs externas sujetas a caídas, bloqueos *hotlink* o errores CORS. | **Media** | 1. Dar de alta un libro consultado por ISBN.<br>2. Revisar `portadaUrl` almacenada en BD. | ✅ **Cerrado** | `BooksService` descarga la imagen externa validada y la persiste en MinIO bajo `/uploads/portadas/...` (`8 dic 2026`). |
+| **BUG-011** | `backend#79` / PR `#80` | Los parámetros globales (`DIAS_PRESTAMO_DEFAULT`, `MONTO_MULTA_DIARIA`) no validaban topes máximos en backend (`31 días` y `$100 MXN`). | **Media** | 1. Enviar `PATCH /multas/configuracion/DIAS_PRESTAMO_DEFAULT` con `365`. | ✅ **Cerrado** | Validación estricta de rangos en DTO/servicio (`1–31` días y `$0–$100 MXN`) (`8 dic 2026`). |
+| **BUG-012** | `frontend#89` / PR `#103` | La cámara web permanecía encendida (`MediaStream` activo) tras capturar la foto de portada en catalogación. | **Media** | 1. Abrir cámara para captura de portada, tomar foto y cerrar modal. | ✅ **Cerrado** | Liberación inmediata de `MediaStreamTrack.stop()` tras la captura (`7 dic 2026`). |
+| **BUG-013** | `frontend#92` / PR `#113` | El buscador del panel de bibliotecario y los filtros del Inventario General no filtraban correctamente los resultados. | **Media** | 1. Escribir término o cambiar filtros de estado/categoría en Inventario General. | ✅ **Cerrado** | Activado buscador global con atajo y conexión real de filtros a `GET /libros/inventario` (`7 dic 2026`). |
+| **BUG-014** | `infra` (`c2964eb`) | Fallo de compatibilidad en servidor ARM64 al ejecutar el contenedor de migraciones Flyway. | **Media** | 1. Ejecutar `docker compose run flyway migrate` en VPS ARM64. | ✅ **Cerrado** | Fijada imagen multi-arquitectura `flyway/flyway:10.22.0` en `docker-compose.prod.yml` (`6 dic 2026`). |
+| **BUG-015** | `infra` Run `#47992505642` | **Fallo de CD en VPS:** Al desplegar `PR #25` (`V9__password_reset.sql`), `docker compose -f docker-compose.prod.yml config -q` falló porque `.env.prod` en la VPS no tenía aún `FRONTEND_URL` ni `SMTP_HOST`. | **Alta** | 1. Ejecutar `./scripts/deploy-vps.sh infra` tras mergear `infra#24` sin actualizar `.env.prod` en VPS. | 🟡 **Abierto (Operativo)** | Requiere agregar `FRONTEND_URL=https://biblio-tk.duckdns.org` y variables `SMTP_*` en `.env.prod` del servidor y re-ejecutar `./scripts/deploy-vps.sh infra` para aplicar `V9`. |
+| **BUG-016** | `frontend#121` | En alta de material, si la portada externa de ISBN falla (404, *referrer* o pixel `1×1` de Open Library), la caja queda vacía sin placeholder ni limpieza en borrador. | **Media** | 1. Buscar ISBN cuya URL externa falle o devuelva imagen `1×1` en `book-ingestion-page`. | 🔵 **Abierto** | Asignada a `Davidjonatan`. Solución definida: `referrerpolicy="no-referrer"`, `(error)` + validación `naturalWidth <= 1` con fallback `/images/book-placeholder.svg`. |
+| **BUG-017** | `frontend#122` | La edición *inline* de `configuracion-tarifas.component.ts` solo valida formato numérico sin validar los topes de negocio (`1–31` días y `$0–$100 MXN`). | **Media** | 1. Editar parámetro global e ingresar `365` días o `$5000`; el botón Guardar permanece habilitado. | 🔵 **Abierto** | Asignada a `Davidjonatan`. Solución definida: mapa de límites alineado a `backend#79`, texto de ayuda y bloqueo de botón Guardar fuera de rango. |
+| **BUG-018** | `frontend#123` | Inputs en modo noche del panel de administración (`configuracion-tarifas`) muestran fondo blanco (`focus:bg-white`) con texto claro (`dark:text-slate-100`). | **Baja** | 1. Activar tema oscuro (`[data-theme='dark']`), abrir Configuración y enfocar el input *inline*. | 🔵 **Abierto** | Asignada a `Davidjonatan`. Solución definida: reemplazar `[class]` de cadena por clases condicionales con variantes `dark:focus:bg-slate-900` y barrido de contraste AA. |
+
+*(Nota: Otros bugs menores resueltos en ciclos previos —`backend#25, #28, #40, #46, #47, #48, #49, #59` y `frontend#21, #23, #25, #26, #29, #30, #31, #49, #50, #51, #53, #54, #93`— constan completos en [`evidencias/github-issues-bugs.txt`](./evidencias/github-issues-bugs.txt)).*
+
+---
+
+## 3. Métricas de Seguimiento de Defectos
+
+| Indicador | Backend | Frontend | Infraestructura | Total |
+| :--- | :---: | :---: | :---: | :---: |
+| **Issues `bug` / `security` cerradas (Nov–Dic 2026)** | 21 | 20 | 6 | **47** |
+| **Defectos / Bugs abiertos en seguimiento (8 dic 2026)** | 0 | 3 (`#121`, `#122`, `#123`) | 1 (incidencia CD `#47992505642`) | **4** |
+| **Defectos Críticos abiertos** | 0 | 0 | 0 | **0** |
+
+---
+
+## 4. Evidencias de Seguimiento
+
+- Listado real extraído de GitHub (`gh issue list` y `gh pr list`): [`evidencias/github-issues-bugs.txt`](./evidencias/github-issues-bugs.txt)
+- Registro de fallo real de CD en VPS (`Run #47992505642`): [`evidencias/github-ci-runs.txt`](./evidencias/github-ci-runs.txt)
+- `[PENDIENTE EVIDENCIA]`: Captura visual del tablero de **GitHub Issues / Projects** (`evidencias/captura-github-issues.png`) y cierre verificado de `#121`, `#122`, `#123` y re-ejecución verde de CD en `bibliotk-infra`.
+
+---
+
+## 5. Referencias
+
+- Documento anterior: [06 — Casos de Prueba](./06-casos-de-prueba.md)
+- Siguiente documento: [08 — CI/CD y Automatización de Pruebas](./08-ci-cd.md)
