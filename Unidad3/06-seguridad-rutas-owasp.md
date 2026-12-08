@@ -24,7 +24,7 @@ En `src/app.module.ts` se registran tres guards **globales** (`APP_GUARD`), así
 | Público (`@Public()`) | 17 | `POST /auth/login`, `POST /auth/password/*`, `POST /usuarios/solicitud`, `GET /catalogo/*`, `GET /health` |
 | Autenticado, cualquier rol | — | `GET /auth/me`, `GET /prestamos/mis-prestamos`, `GET /usuarios/mi-credencial` |
 | Personal (`ADMIN`, `BIBLIOTECARIO`) | mayoría | Préstamos, devoluciones, inventario, dictamen de usuarios, multas, sincronización offline |
-| Solo `ADMIN` | — | Gestión de personal (`/usuarios/personal`), bitácora (`/auditoria`), reinicio de MFA |
+| Solo `ADMIN` | — | Gestión de personal (`/usuarios/personal`), bitácora (`/auditoria`), reinicio de MFA, métricas (`/health/metrics`) |
 | Sensibles con MFA *step-up* | 14 | Condonar / cobrar multas, cambiar tarifas, baja de libros y usuarios, dictaminar, regenerar QR, gestionar personal, reiniciar MFA |
 
 ### 1.2 Aislamiento por propietario (BOLA / IDOR)
@@ -49,7 +49,7 @@ Todas las rutas privadas declaran `authGuard` + `roleGuard(...)` en `app.routes.
 | **A05 Security Misconfiguration** | Helmet; CORS restringido a `CORS_ORIGIN`; Swagger `/docs` deshabilitado en producción; `server_tokens off` | `http-security.config.ts`, `nginx/prod.conf` |
 | **A07 Identification & Auth Failures** | MFA TOTP para personal, bloqueo por intentos, *rate limit* en login, expiración de JWT y cierre de sesión al vencer | Ver [05](./05-autenticacion-sesiones-recuperacion.md) |
 | **A08 Mass Assignment / Integridad** | `ValidationPipe` con `whitelist` y `forbidNonWhitelisted`; el rol nunca se acepta del cliente | `http-security.config.ts`, DTOs |
-| **A09 Logging & Monitoring** | Bitácora forense `logs_sistema` de acciones críticas, intentos fallidos y eventos MFA | `AuditoriaService` |
+| **A09 Logging & Monitoring** | Bitácora forense `logs_sistema` de acciones críticas, intentos fallidos y eventos MFA; logs JSON por petición sin contraseñas ni JWT, `5xx` con `requestId` y `GET /health/metrics` (`backend#87`) | `AuditoriaService`, `src/common/observability/` |
 | **A10 SSRF** | Las portadas externas solo se descargan desde una lista blanca de hosts (`ALLOWED_EXTERNAL_COVER_HOSTS`) | `storage/utils/external-image.util.ts` |
 
 ### 2.1 Validación y sanitización de entradas

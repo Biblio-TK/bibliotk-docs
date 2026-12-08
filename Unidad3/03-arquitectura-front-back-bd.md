@@ -9,7 +9,7 @@ flowchart LR
   end
   subgraph VPS["VPS (Docker Compose)"]
     NGX["Nginx<br/>TLS 1.2/1.3, CSP, rate limit"]
-    API["NestJS 11<br/>73 endpoints REST"]
+    API["NestJS 11<br/>74 endpoints REST"]
     DB[("PostgreSQL 16<br/>Flyway V1–V9")]
     S3[("MinIO S3<br/>portadas y fotos")]
   end
@@ -36,7 +36,7 @@ flowchart LR
 | Estado | Servicios con *signals* por dominio; sesión en `AuthService` (token, usuario, vigencia del JWT) |
 | PWA / offline | `ngsw-config.json`, cola en `IndexedDB` (`offline-queue-db.service.ts`), `offline-sync.service.ts`, `connectivity-observer.service.ts` |
 | Escaneo | `@zxing/browser` para QR e ISBN con cámara (`barcode-scanner-modal`) |
-| Calidad | ESLint + Prettier + Husky + lint-staged + Commitlint; **68 archivos de prueba** con Vitest |
+| Calidad | ESLint + Prettier + Husky + lint-staged + Commitlint; **70 archivos de prueba** con Vitest (657 pruebas) |
 
 **Componentes reutilizables destacados (`shared/`):** `book-card`, `availability-badge`, `site-navbar`, `captura-foto`, `connectivity-banner`, `requisitos-contrasena`, `recaptcha`, `aviso-legal`, `theme-toggle`; directivas `book-cover-fallback` y `bloquear-cierre-dialogo`; pipes, utilidades y validadores de usuario.
 
@@ -46,13 +46,14 @@ flowchart LR
 | :--- | :--- |
 | Framework | NestJS `^11`, TypeScript estricto (cero `any`) |
 | Módulos | `auth` (+ `mfa`), `usuarios`, `books`, `catalogo`, `prestamos`, `autoprestamo`, `circulacion`, `multas`, `auditoria`, `sync-offline`, `storage`, `mail` |
-| API | **73 endpoints** en 13 controladores, documentados con Swagger (`/docs` solo fuera de producción) y exportados a `openapi.json` |
+| API | **74 endpoints** en 14 controladores, documentados con Swagger (`/docs` solo fuera de producción) y exportados a `openapi.json` |
 | Validación | DTOs con `class-validator`; `ValidationPipe` global con `whitelist`, `forbidNonWhitelisted` y `transform` |
 | Autenticación | JWT (`JWT_EXPIRES_IN=8h`), MFA TOTP (`otplib`) con *step-up* `X-MFA-Proof`, recuperación de contraseña por SMTP (`nodemailer`) |
 | Autorización | `JwtAuthGuard` y `RolesGuard` globales (`APP_GUARD`); `@Public()` solo en 17 endpoints; `@RequireMfa()` en 14 |
-| Errores | Excepciones HTTP tipadas de Nest con mensajes en español y códigos de negocio (`MFA_REQUIRED`, `MFA_NOT_CONFIGURED`, etc.) |
+| Errores | Excepciones HTTP tipadas de Nest con mensajes en español y códigos de negocio (`MFA_REQUIRED`, `MFA_NOT_CONFIGURED`, etc.); filtro global que registra los `5xx` con stack y `requestId` y responde sin detalles internos (`backend#87`) |
 | Integraciones | MinIO (`@aws-sdk/client-s3`), Google Books / OpenLibrary / Crossref, Google reCAPTCHA, SMTP |
-| Calidad | **46 suites unitarias** (Jest) y **5 suites E2E** contra PostgreSQL real (`test/`) |
+| Observabilidad | Una línea JSON por petición (`HttpLoggingMiddleware`), `X-Request-Id` y `GET /health/metrics` solo `ADMIN` (`backend#87`) |
+| Calidad | **52 suites unitarias** (Jest, 430 pruebas) y **7 suites E2E** contra PostgreSQL real (85 pruebas, incluidas `seguridad` y `sesiones`) |
 
 ## 3. Integración Frontend ↔ Backend
 

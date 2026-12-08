@@ -1,274 +1,250 @@
 === BACKEND UNIT TESTS & COVERAGE ===
-Fecha: 2026-12-08T07:45:09-06:00
-Commit: 149f229 (fix/security-default-auth-rbac)
+Fecha: 2026-12-08T14:31:25-0600
+Commit: e967dc6 (origin/develop)
 Comando: npm run test:cov
+Node: v26.8.2
 ---
+
 
 > bibliotk-backend@0.0.1 test:cov
 > jest --coverage
 
-[31m[Nest] 228996  - [39m12/08/2026, 7:45:20 AM [31m  ERROR[39m [38;5;3m[MultasService] [39m[31mNo se pudo completar el barrido inicial de retrasos: DB temporalmente no disponible[39m
-PASS src/modules/multas/multas.service.spec.ts (8.424 s)
-PASS src/modules/prestamos/prestamos.controller.spec.ts (9.522 s)
-[31m[Nest] 228996  - [39m12/08/2026, 7:45:23 AM [31m  ERROR[39m [38;5;3m[MultasService] [39m[31mNo se pudo completar el barrido inicial de retrasos: Cannot read properties of undefined (reading 'prestamosMarcadosVencidos')[39m
-PASS src/modules/autoprestamo/autoprestamo.controller.spec.ts (10.831 s)
-PASS src/modules/usuarios/usuarios.service.spec.ts (10.998 s)
-PASS src/auth/mfa/mfa.service.spec.ts
-PASS src/modules/multas/multas.controller.spec.ts
-PASS src/config/http-security.config.spec.ts (12.454 s)
-PASS src/modules/books/books.service.spec.ts
-PASS src/modules/storage/storage.controller.spec.ts
-PASS src/modules/usuarios/usuarios.controller.spec.ts (13.066 s)
-PASS src/modules/catalogo/catalogo.controller.spec.ts
-PASS src/modules/books/books.controller.spec.ts (13.136 s)
-PASS src/modules/usuarios/dto/usuario-validators.decorator.spec.ts
-PASS src/auth/auth.service.spec.ts
-PASS src/modules/sync-offline/sync-offline.controller.spec.ts
-PASS src/auth/auth.controller.spec.ts
-PASS src/modules/prestamos/prestamos.service.spec.ts
-PASS src/modules/books/repositories/books.repository.spec.ts
-PASS src/modules/prestamos/repositories/prestamos.repository.spec.ts
-PASS src/modules/storage/storage.service.spec.ts
-PASS src/auth/mfa/mfa.controller.spec.ts
-PASS src/config/env.validation.spec.ts
-PASS src/app.controller.spec.ts
-PASS src/auth/strategies/jwt.strategy.spec.ts
-PASS src/modules/books/providers/isbn-metadata.provider.spec.ts
-PASS src/auth/mfa/guards/mfa.guard.spec.ts
-[31m[Nest] 228988  - [39m12/08/2026, 7:45:27 AM [31m  ERROR[39m [38;5;3m[MailService] [39m[31mNo se pudo verificar el servidor SMTP (localhost): ECONNREFUSED[39m
-PASS src/modules/catalogo/repositories/catalogo.repository.spec.ts
-PASS src/modules/mail/mail.service.spec.ts
-PASS src/modules/autoprestamo/autoprestamo.service.spec.ts
-PASS src/modules/catalogo/catalogo.service.spec.ts
-PASS src/auth/mfa/guards/mfa-token.guard.spec.ts
-PASS src/modules/autoprestamo/repositories/autoprestamo.repository.spec.ts
-PASS src/modules/circulacion/repositories/circulacion.repository.spec.ts
-PASS src/auth/guards/jwt-auth.guard.spec.ts
-PASS src/modules/sync-offline/sync-offline.service.spec.ts
-PASS src/modules/circulacion/circulacion.service.spec.ts
-PASS src/modules/usuarios/repositories/usuarios.repository.spec.ts
-PASS src/database/utils/sql-search.util.spec.ts
-[31m[Nest] 228988  - [39m12/08/2026, 7:45:28 AM [31m  ERROR[39m [38;5;3m[RecaptchaService] [39m[31mRECAPTCHA_SECRET_KEY no está configurada; se rechaza la solicitud para proteger el registro.[39m
-[31m[Nest] 228988  - [39m12/08/2026, 7:45:28 AM [31m  ERROR[39m [38;5;3m[RecaptchaService] [39m[31mRECAPTCHA_SECRET_KEY no está configurada; se rechaza la solicitud para proteger el registro.[39m
-PASS src/database/schema/circulacion.schema.spec.ts
-PASS src/modules/usuarios/recaptcha.service.spec.ts
-[33m[Nest] 228988  - [39m12/08/2026, 7:45:28 AM [33m   WARN[39m [38;5;3m[RecaptchaService] [39m[33mVerificación reCAPTCHA rechazada por Google: invalid-input-response[39m
-[33m[Nest] 228988  - [39m12/08/2026, 7:45:28 AM [33m   WARN[39m [38;5;3m[RecaptchaService] [39m[33mVerificación reCAPTCHA rechazada por Google: timeout-or-duplicate[39m
-[33m[Nest] 228988  - [39m12/08/2026, 7:45:28 AM [33m   WARN[39m [38;5;3m[RecaptchaService] [39m[33mFallo o timeout (4000ms) al verificar reCAPTCHA: ECONNREFUSED network down[39m
-[33m[Nest] 228988  - [39m12/08/2026, 7:45:30 AM [33m   WARN[39m [38;5;3m[RecaptchaService] [39m[33mFallo o timeout (2500ms) al verificar reCAPTCHA: The operation was aborted[39m
-[33m[Nest] 228988  - [39m12/08/2026, 7:45:28 AM [33m   WARN[39m [38;5;3m[RecaptchaService] [39m[33mGoogle reCAPTCHA respondió con estado HTTP 503.[39m
-[33m[Nest] 228988  - [39m12/08/2026, 7:45:28 AM [33m   WARN[39m [38;5;3m[RecaptchaService] [39m[33mGoogle reCAPTCHA devolvió una respuesta con formato inesperado.[39m
-PASS src/modules/auditoria/auditoria.service.spec.ts
-PASS src/modules/books/utils/isbn.util.spec.ts
-PASS src/auth/utils/assert-propietario.util.spec.ts
-PASS src/database/schema/autoprestamo.schema.spec.ts
-PASS src/database/schema/books.schema.spec.ts
-PASS src/auth/mfa/mfa-crypto.util.spec.ts
------------------------------------------------|---------|----------|---------|---------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-File                                           | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                                                                                                                                                                                                                                     
------------------------------------------------|---------|----------|---------|---------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-All files                                      |   63.85 |       55 |   55.28 |   64.09 |                                                                                                                                                                                                                                                       
- src                                           |   33.33 |       75 |   66.66 |   30.55 |                                                                                                                                                                                                                                                       
-  app.controller.ts                            |     100 |       75 |     100 |     100 | 15-51                                                                                                                                                                                                                                                 
-  app.module.ts                                |       0 |      100 |     100 |       0 | 1-72                                                                                                                                                                                                                                                  
-  app.service.ts                               |     100 |      100 |     100 |     100 |                                                                                                                                                                                                                                                       
-  generate-openapi.ts                          |       0 |      100 |       0 |       0 | 1-32                                                                                                                                                                                                                                                  
-  main.ts                                      |       0 |      100 |       0 |       0 | 1-20                                                                                                                                                                                                                                                  
- src/auth                                      |   71.09 |    73.15 |   61.53 |    70.9 |                                                                                                                                                                                                                                                       
-  auth.controller.ts                           |     100 |    76.47 |     100 |     100 | 38-160                                                                                                                                                                                                                                                
-  auth.module.ts                               |       0 |      100 |       0 |       0 | 1-62                                                                                                                                                                                                                                                  
-  auth.service.ts                              |   86.66 |    73.45 |   76.92 |    86.4 | 148-168,218-224,322-328,344-350,435                                                                                                                                                                                                                   
-  password-reset.repository.ts                 |   33.33 |        0 |       0 |   26.31 | 36-123                                                                                                                                                                                                                                                
- src/auth/decorators                           |   94.11 |       50 |     100 |    92.3 |                                                                                                                                                                                                                                                       
-  current-user.decorator.ts                    |   85.71 |       50 |     100 |   85.71 | 21                                                                                                                                                                                                                                                    
-  public.decorator.ts                          |     100 |      100 |     100 |     100 |                                                                                                                                                                                                                                                       
-  roles.decorator.ts                           |     100 |      100 |     100 |     100 |                                                                                                                                                                                                                                                       
- src/auth/dto                                  |   94.73 |       25 |      50 |   94.73 |                                                                                                                                                                                                                                                       
-  login-response.dto.ts                        |     100 |      100 |     100 |     100 |                                                                                                                                                                                                                                                       
-  login.dto.ts                                 |     100 |       50 |     100 |     100 | 13                                                                                                                                                                                                                                                    
-  restablecer-password.dto.ts                  |     100 |      100 |     100 |     100 |                                                                                                                                                                                                                                                       
-  solicitar-recuperacion-password.dto.ts       |   83.33 |        0 |       0 |   83.33 | 10                                                                                                                                                                                                                                                    
-  user-profile.dto.ts                          |     100 |      100 |     100 |     100 |                                                                                                                                                                                                                                                       
- src/auth/guards                               |     100 |    88.88 |     100 |     100 |                                                                                                                                                                                                                                                       
-  jwt-auth.guard.ts                            |     100 |    83.33 |     100 |     100 | 8                                                                                                                                                                                                                                                     
-  roles.guard.ts                               |     100 |    91.66 |     100 |     100 | 19                                                                                                                                                                                                                                                    
- src/auth/mfa                                  |   84.61 |    77.66 |   69.64 |   84.21 |                                                                                                                                                                                                                                                       
-  mfa-crypto.util.ts                           |   94.44 |       80 |     100 |   94.11 | 24                                                                                                                                                                                                                                                    
-  mfa.constants.ts                             |     100 |      100 |     100 |     100 |                                                                                                                                                                                                                                                       
-  mfa.controller.ts                            |     100 |       74 |     100 |     100 | 54-246                                                                                                                                                                                                                                                
-  mfa.repository.ts                            |   22.58 |        0 |       0 |   17.24 | 17-170                                                                                                                                                                                                                                                
-  mfa.service.ts                               |   90.44 |    82.06 |   92.85 |   90.34 | 161,192,196,201,227,370-383,399,408,430,493,545                                                                                                                                                                                                       
- src/auth/mfa/decorators                       |     100 |      100 |     100 |     100 |                                                                                                                                                                                                                                                       
-  mfa-scopes.decorator.ts                      |     100 |      100 |     100 |     100 |                                                                                                                                                                                                                                                       
-  require-mfa.decorator.ts                     |     100 |      100 |     100 |     100 |                                                                                                                                                                                                                                                       
- src/auth/mfa/dto                              |   91.66 |        0 |       0 |   91.66 |                                                                                                                                                                                                                                                       
-  mfa-activar-response.dto.ts                  |     100 |      100 |     100 |     100 |                                                                                                                                                                                                                                                       
-  mfa-codigo.dto.ts                            |   88.88 |        0 |       0 |   88.88 | 5                                                                                                                                                                                                                                                     
-  mfa-responses.dto.ts                         |     100 |      100 |     100 |     100 |                                                                                                                                                                                                                                                       
-  mfa-step-up.dto.ts                           |    87.5 |        0 |       0 |    87.5 | 23                                                                                                                                                                                                                                                    
- src/auth/mfa/guards                           |    97.5 |    78.12 |     100 |   97.22 |                                                                                                                                                                                                                                                       
-  mfa-token.guard.ts                           |     100 |    78.57 |     100 |     100 | 25-31                                                                                                                                                                                                                                                 
-  mfa.guard.ts                                 |   95.45 |    77.77 |     100 |      95 | 36                                                                                                                                                                                                                                                    
- src/auth/strategies                           |     100 |     90.9 |     100 |     100 |                                                                                                                                                                                                                                                       
-  jwt.strategy.ts                              |     100 |     90.9 |     100 |     100 | 19                                                                                                                                                                                                                                                    
- src/auth/utils                                |     100 |      100 |     100 |     100 |                                                                                                                                                                                                                                                       
-  assert-propietario.util.ts                   |     100 |      100 |     100 |     100 |                                                                                                                                                                                                                                                       
- src/config                                    |   95.91 |    97.05 |     100 |   95.91 |                                                                                                                                                                                                                                                       
-  env.validation.ts                            |   96.29 |      100 |     100 |   96.29 | 148                                                                                                                                                                                                                                                   
-  http-security.config.ts                      |   95.45 |    85.71 |     100 |   95.45 | 79                                                                                                                                                                                                                                                    
- src/database                                  |   12.55 |     4.91 |      10 |      11 |                                                                                                                                                                                                                                                       
-  database.module.ts                           |       0 |      100 |       0 |       0 | 1-18                                                                                                                                                                                                                                                  
-  database.provider.ts                         |   64.28 |       75 |       0 |   58.33 | 16-29                                                                                                                                                                                                                                                 
-  logs.repository.ts                           |      75 |      100 |       0 |   66.66 | 7-10                                                                                                                                                                                                                                                  
-  mfa-reset.ts                                 |       0 |        0 |       0 |       0 | 1-75                                                                                                                                                                                                                                                  
-  migrate-external-covers.ts                   |       0 |        0 |       0 |       0 | 1-112                                                                                                                                                                                                                                                 
-  schema.ts                                    |     100 |      100 |   33.33 |     100 |                                                                                                                                                                                                                                                       
-  seed.ts                                      |       0 |        0 |       0 |       0 | 1-699                                                                                                                                                                                                                                                 
- src/database/schema                           |   64.39 |      100 |   12.69 |   69.67 |                                                                                                                                                                                                                                                       
-  autoprestamo.schema.ts                       |   63.15 |      100 |   22.22 |   63.15 | 32-34,70-75,98,115                                                                                                                                                                                                                                    
-  books.schema.ts                              |   66.66 |      100 |   31.25 |   78.57 | 97-102,137-140,158-174                                                                                                                                                                                                                                
-  circulacion.schema.ts                        |      68 |      100 |    7.14 |   70.83 | 47-56,138-158,168                                                                                                                                                                                                                                     
-  mfa.schema.ts                                |   55.55 |      100 |       0 |   55.55 | 22,41,55-58                                                                                                                                                                                                                                           
-  multas-auditoria.schema.ts                   |   64.28 |      100 |       0 |   69.23 | 71-92,100,129-136,170                                                                                                                                                                                                                                 
-  usuarios.schema.ts                           |   61.11 |      100 |       0 |   68.75 | 59-76,87,105,138                                                                                                                                                                                                                                      
- src/database/utils                            |     100 |      100 |     100 |     100 |                                                                                                                                                                                                                                                       
-  sql-search.util.ts                           |     100 |      100 |     100 |     100 |                                                                                                                                                                                                                                                       
- src/dto                                       |     100 |      100 |     100 |     100 |                                                                                                                                                                                                                                                       
-  health-response.dto.ts                       |     100 |      100 |     100 |     100 |                                                                                                                                                                                                                                                       
- src/modules/auditoria                         |   52.94 |       45 |   58.33 |   54.83 |                                                                                                                                                                                                                                                       
-  auditoria.controller.ts                      |       0 |        0 |       0 |       0 | 1-96                                                                                                                                                                                                                                                  
-  auditoria.module.ts                          |       0 |      100 |     100 |       0 | 1-11                                                                                                                                                                                                                                                  
-  auditoria.service.ts                         |      75 |       60 |   77.77 |   73.91 | 93-101,135,155,157-163                                                                                                                                                                                                                                
- src/modules/auditoria/dto                     |       0 |        0 |       0 |       0 |                                                                                                                                                                                                                                                       
-  filtro-logs-auditoria.dto.ts                 |       0 |        0 |       0 |       0 | 1-296                                                                                                                                                                                                                                                 
- src/modules/auditoria/repositories            |   17.94 |        0 |       0 |   13.88 |                                                                                                                                                                                                                                                       
-  auditoria.repository.ts                      |   17.94 |        0 |       0 |   13.88 | 32-146                                                                                                                                                                                                                                                
- src/modules/auditoria/utils                   |   93.33 |    79.16 |     100 |   93.33 |                                                                                                                                                                                                                                                       
-  contexto-auditoria.util.ts                   |   93.33 |    79.16 |     100 |   93.33 | 22                                                                                                                                                                                                                                                    
- src/modules/autoprestamo                      |   77.16 |    71.62 |   71.42 |   78.94 |                                                                                                                                                                                                                                                       
-  autoprestamo.controller.ts                   |      96 |       75 |   83.33 |   95.65 | 146                                                                                                                                                                                                                                                   
-  autoprestamo.module.ts                       |       0 |      100 |     100 |       0 | 1-13                                                                                                                                                                                                                                                  
-  autoprestamo.service.ts                      |   78.29 |       70 |   66.66 |   79.67 | 50,62,68,75,83,99,174,186-201,214,226,241,262,266,272,283,289,303,340,378,390                                                                                                                                                                         
- src/modules/autoprestamo/dto                  |   61.01 |    21.87 |      50 |   61.01 |                                                                                                                                                                                                                                                       
-  autoprestamo-response.dto.ts                 |      75 |      100 |     100 |      75 | 55,118                                                                                                                                                                                                                                                
-  autorizar-solicitud-autoprestamo.dto.ts      |   91.66 |       50 |     100 |   91.66 | 55                                                                                                                                                                                                                                                    
-  crear-solicitud-autoprestamo.dto.ts          |   63.63 |       25 |   66.66 |   63.63 | 53-57                                                                                                                                                                                                                                                 
-  filtro-solicitudes-autoprestamo.dto.ts       |   42.85 |       15 |      25 |   42.85 | 11-15,27-31,43-47,60,67-71                                                                                                                                                                                                                            
- src/modules/autoprestamo/repositories         |   36.63 |    30.15 |   29.41 |   36.08 |                                                                                                                                                                                                                                                       
-  autoprestamo.repository.ts                   |   36.63 |    30.15 |   29.41 |   36.08 | 100-265,295,301,381,417,428-524,536                                                                                                                                                                                                                   
- src/modules/books                             |   77.27 |     70.9 |   95.83 |   77.46 |                                                                                                                                                                                                                                                       
-  books.controller.ts                          |     100 |       75 |     100 |     100 | 62-341                                                                                                                                                                                                                                                
-  books.module.ts                              |       0 |      100 |     100 |       0 | 1-16                                                                                                                                                                                                                                                  
-  books.service.ts                             |   77.58 |    69.45 |   93.33 |   77.19 | 131,142,155,200-231,260,263,266,269,272,293,326,329,332,335,338,341,344,347,351,361,364,367,370,414,430,501,508-512                                                                                                                                   
- src/modules/books/dto                         |   56.04 |    27.65 |   40.67 |   55.71 |                                                                                                                                                                                                                                                       
-  books-response.dto.ts                        |   83.33 |       50 |     100 |   83.33 | 206,302-326                                                                                                                                                                                                                                           
-  costo-estimado.validator.ts                  |      75 |    66.66 |     100 |      75 | 18,21,26,29-35,42,54                                                                                                                                                                                                                                  
-  create-book-inventory.dto.ts                 |    53.5 |    29.88 |   56.25 |    53.5 | 97,109-113,128,134,161-165,189-193,204,216-220,232-236,247,258-262,273-277,299-303,314-318,397-401,431-435,447-451                                                                                                                                    
-  inventory-query.dto.ts                       |   76.47 |        0 |       0 |   73.33 | 26,36,48,60                                                                                                                                                                                                                                           
-  isbn-param.dto.ts                            |     100 |       50 |     100 |     100 | 10                                                                                                                                                                                                                                                    
-  update-book.dto.ts                           |   35.93 |     2.27 |    7.69 |   35.93 | 41-48,76-80,92,105-109,120,132-136,148-152,163,174-178,189-193,215-219,230-234                                                                                                                                                                        
-  update-copy-status.dto.ts                    |   52.17 |        0 |       0 |   52.17 | 44,59,72,85-89,101-105                                                                                                                                                                                                                                
- src/modules/books/providers                   |   92.43 |    74.01 |      98 |   92.38 |                                                                                                                                                                                                                                                       
-  isbn-metadata.provider.ts                    |   92.43 |    74.01 |      98 |   92.38 | 84,182,214,226,338,343,376,388,465,470,483,559,637,720,802,900,905,916,927,946,972,986                                                                                                                                                                
- src/modules/books/repositories                |   46.75 |     41.7 |   54.83 |   46.46 |                                                                                                                                                                                                                                                       
-  books.repository.ts                          |   46.75 |     41.7 |   54.83 |   46.46 | 237,245-341,365-370,451-455,564-687,706,717,720,723,726,739,791-1118                                                                                                                                                                                  
- src/modules/books/utils                       |   87.75 |    79.16 |      90 |   87.23 |                                                                                                                                                                                                                                                       
-  cover-url.util.ts                            |    64.7 |       50 |      75 |    64.7 | 15,23,54,67-80                                                                                                                                                                                                                                        
-  isbn.util.ts                                 |     100 |    93.75 |     100 |     100 | 105-108                                                                                                                                                                                                                                               
- src/modules/catalogo                          |   87.93 |    78.18 |    82.6 |   88.88 |                                                                                                                                                                                                                                                       
-  catalogo.controller.ts                       |   89.28 |       75 |   57.14 |   88.46 | 104,133,205                                                                                                                                                                                                                                           
-  catalogo.module.ts                           |       0 |      100 |     100 |       0 | 1-11                                                                                                                                                                                                                                                  
-  catalogo.service.ts                          |   95.06 |    81.48 |   93.75 |    94.8 | 126,185,300,311                                                                                                                                                                                                                                       
- src/modules/catalogo/dto                      |   71.42 |     5.55 |    12.5 |   75.51 |                                                                                                                                                                                                                                                       
-  catalogo-publico-response.dto.ts             |     100 |      100 |     100 |     100 |                                                                                                                                                                                                                                                       
-  filtro-catalogo-publico.dto.ts               |   54.83 |     5.55 |   14.28 |      56 | 29,39,53,62,81-87,111                                                                                                                                                                                                                                 
-  libro-id-param.dto.ts                        |     100 |      100 |     100 |     100 |                                                                                                                                                                                                                                                       
-  limite-recomendaciones.dto.ts                |   66.66 |      100 |       0 |      80 | 10                                                                                                                                                                                                                                                    
-  usuario-id-param.dto.ts                      |     100 |      100 |     100 |     100 |                                                                                                                                                                                                                                                       
- src/modules/catalogo/interfaces               |     100 |      100 |     100 |     100 |                                                                                                                                                                                                                                                       
-  catalogo-publico.interface.ts                |     100 |      100 |     100 |     100 |                                                                                                                                                                                                                                                       
- src/modules/catalogo/repositories             |   16.42 |     7.03 |   16.21 |   16.08 |                                                                                                                                                                                                                                                       
-  catalogo.repository.ts                       |   16.42 |     7.03 |   16.21 |   16.08 | 193,225-989                                                                                                                                                                                                                                           
- src/modules/circulacion                       |   36.11 |    44.44 |      50 |   37.93 |                                                                                                                                                                                                                                                       
-  circulacion.controller.ts                    |       0 |        0 |       0 |       0 | 1-45                                                                                                                                                                                                                                                  
-  circulacion.module.ts                        |       0 |      100 |     100 |       0 | 1-13                                                                                                                                                                                                                                                  
-  circulacion.service.ts                       |   81.25 |       80 |   66.66 |   84.61 | 21-22                                                                                                                                                                                                                                                 
- src/modules/circulacion/dto                   |     100 |      100 |     100 |     100 |                                                                                                                                                                                                                                                       
-  expediente-lector-credencial-response.dto.ts |     100 |      100 |     100 |     100 |                                                                                                                                                                                                                                                       
- src/modules/circulacion/repositories          |   73.33 |    16.66 |      60 |   69.23 |                                                                                                                                                                                                                                                       
-  circulacion.repository.ts                    |   73.33 |    16.66 |      60 |   69.23 | 33-39,87-96                                                                                                                                                                                                                                           
- src/modules/mail                              |   67.39 |    61.11 |      80 |   69.04 |                                                                                                                                                                                                                                                       
-  mail.constants.ts                            |     100 |      100 |     100 |     100 |                                                                                                                                                                                                                                                       
-  mail.module.ts                               |       0 |        0 |       0 |       0 | 1-36                                                                                                                                                                                                                                                  
-  mail.service.ts                              |     100 |    78.57 |     100 |     100 | 23,44,55                                                                                                                                                                                                                                              
- src/modules/mail/templates                    |     100 |       50 |     100 |     100 |                                                                                                                                                                                                                                                       
-  password-reset.template.ts                   |     100 |       50 |     100 |     100 | 30-95                                                                                                                                                                                                                                                 
- src/modules/multas                            |   73.93 |    65.85 |   78.94 |      75 |                                                                                                                                                                                                                                                       
-  multas.controller.ts                         |   88.88 |       75 |      60 |   88.23 | 91,254,280,359                                                                                                                                                                                                                                        
-  multas.module.ts                             |       0 |      100 |     100 |       0 | 1-13                                                                                                                                                                                                                                                  
-  multas.service.ts                            |   74.25 |    62.06 |   85.71 |      75 | 154,179,221,268,274,305-313,344,370-374,399,438,450,463-480,537-565,581                                                                                                                                                                               
- src/modules/multas/dto                        |   87.93 |       35 |   44.44 |   91.07 |                                                                                                                                                                                                                                                       
-  actualizar-configuracion.dto.ts              |     100 |       50 |     100 |     100 | 68-86                                                                                                                                                                                                                                                 
-  condonar-multa.dto.ts                        |     100 |       50 |     100 |     100 | 14                                                                                                                                                                                                                                                    
-  crear-multa-material.dto.ts                  |      90 |    33.33 |      50 |      90 | 54                                                                                                                                                                                                                                                    
-  filtro-multas.dto.ts                         |      80 |        0 |       0 |   86.95 | 35,45,83                                                                                                                                                                                                                                              
-  pagar-multa-efectivo.dto.ts                  |   85.71 |        0 |       0 |   85.71 | 22                                                                                                                                                                                                                                                    
- src/modules/multas/repositories               |    7.29 |        0 |       0 |    5.31 |                                                                                                                                                                                                                                                       
-  multas.repository.ts                         |    7.29 |        0 |       0 |    5.31 | 119-714                                                                                                                                                                                                                                               
- src/modules/prestamos                         |      84 |    78.11 |   66.66 |   84.71 |                                                                                                                                                                                                                                                       
-  prestamos.controller.ts                      |   97.14 |       75 |      90 |   96.96 | 239                                                                                                                                                                                                                                                   
-  prestamos.module.ts                          |       0 |      100 |     100 |       0 | 1-11                                                                                                                                                                                                                                                  
-  prestamos.service.ts                         |   84.61 |    79.27 |   58.62 |    84.8 | 57,69,83,96,104,127,144,207,247,301,385,405,462-474,499,503,508,511,535,575-576,614,628,764,791-794,817                                                                                                                                               
- src/modules/prestamos/dto                     |   77.77 |       20 |      20 |   83.05 |                                                                                                                                                                                                                                                       
-  crear-prestamo.dto.ts                        |     100 |       50 |     100 |     100 | 21-33                                                                                                                                                                                                                                                 
-  filtro-prestamos.dto.ts                      |      50 |        0 |       0 |    62.5 | 24,34,62-64,77                                                                                                                                                                                                                                        
-  prestamos-response.dto.ts                    |     100 |      100 |     100 |     100 |                                                                                                                                                                                                                                                       
-  preview-ejemplar.dto.ts                      |      80 |        0 |       0 |      80 | 10                                                                                                                                                                                                                                                    
-  registrar-devolucion.dto.ts                  |   83.33 |       25 |       0 |   83.33 | 51,68,104                                                                                                                                                                                                                                             
- src/modules/prestamos/repositories            |   34.96 |    25.67 |   26.92 |   33.54 |                                                                                                                                                                                                                                                       
-  prestamos.repository.ts                      |   34.96 |    25.67 |   26.92 |   33.54 | 140-329,359-404,463,562-855,871                                                                                                                                                                                                                       
- src/modules/storage                           |   76.47 |    59.37 |   78.94 |   77.22 |                                                                                                                                                                                                                                                       
-  storage.constants.ts                         |     100 |      100 |     100 |     100 |                                                                                                                                                                                                                                                       
-  storage.controller.ts                        |     100 |    69.23 |     100 |     100 | 50-158                                                                                                                                                                                                                                                
-  storage.module.ts                            |       0 |      100 |       0 |       0 | 1-36                                                                                                                                                                                                                                                  
-  storage.service.ts                           |   77.08 |    56.86 |      80 |    77.3 | 61,86,113-116,196,205,215,281,292,303,311,328,341,348-351,363,372-375,382-390,419-428,433,454-468                                                                                                                                                     
- src/modules/storage/dto                       |     100 |      100 |     100 |     100 |                                                                                                                                                                                                                                                       
-  upload-archivo.dto.ts                        |     100 |      100 |     100 |     100 |                                                                                                                                                                                                                                                       
- src/modules/storage/utils                     |   69.72 |    59.77 |   94.73 |      73 |                                                                                                                                                                                                                                                       
-  external-image.util.ts                       |   68.04 |    57.63 |   93.75 |   71.42 | 7,13,18,42,55,61,71,75,80,85,108,113,119,132-140,182,192,198,217,238,243,267-292,297                                                                                                                                                                  
-  file-validation.util.ts                      |    87.5 |    68.57 |     100 |    87.5 | 45-54                                                                                                                                                                                                                                                 
- src/modules/sync-offline                      |   79.31 |    66.37 |     100 |   79.85 |                                                                                                                                                                                                                                                       
-  sync-offline.controller.ts                   |     100 |       75 |     100 |     100 | 40-107                                                                                                                                                                                                                                                
-  sync-offline.module.ts                       |       0 |      100 |     100 |       0 | 1-15                                                                                                                                                                                                                                                  
-  sync-offline.service.ts                      |    82.9 |    64.51 |     100 |    82.6 | 219-238,332,338,385-391,407,424-440,458,475,484,490-497                                                                                                                                                                                               
- src/modules/sync-offline/dto                  |   85.24 |       25 |   58.33 |   87.71 |                                                                                                                                                                                                                                                       
-  sync-batch.dto.ts                            |      90 |       30 |    62.5 |      90 | 85,102,139                                                                                                                                                                                                                                            
-  sync-historial-query.dto.ts                  |   72.72 |        0 |      50 |   77.77 | 55-57,70                                                                                                                                                                                                                                              
-  sync-response.dto.ts                         |     100 |       50 |     100 |     100 | 147                                                                                                                                                                                                                                                   
- src/modules/sync-offline/repositories         |   14.28 |        0 |       0 |   10.86 |                                                                                                                                                                                                                                                       
-  sync-offline.repository.ts                   |   14.28 |        0 |       0 |   10.86 | 37-196                                                                                                                                                                                                                                                
- src/modules/usuarios                          |   71.07 |    64.62 |   78.43 |   71.16 |                                                                                                                                                                                                                                                       
-  recaptcha.service.ts                         |   96.66 |       78 |     100 |   96.55 | 161,174                                                                                                                                                                                                                                               
-  usuarios.controller.ts                       |   93.44 |       75 |   77.77 |   93.22 | 204,625,662,699                                                                                                                                                                                                                                       
-  usuarios.module.ts                           |       0 |      100 |     100 |       0 | 1-16                                                                                                                                                                                                                                                  
-  usuarios.service.ts                          |   64.33 |    58.57 |   74.07 |    64.3 | 96,103,199-256,286,294,326,336-342,356,362,372-386,390-402,410,422,426,430,434,438,448,466-550,567,638-640,677,691,697,706,740,746,821,827,853-859,872,879,903-914,919-928,933,936,951,955,959,962,965,969,992-998,1010,1023,1029,1035,1097,1134-1139 
- src/modules/usuarios/dto                      |   67.28 |    28.46 |   50.98 |    67.6 |                                                                                                                                                                                                                                                       
-  actualizar-alumno.dto.ts                     |     100 |      100 |     100 |     100 |                                                                                                                                                                                                                                                       
-  crear-alumno-admin.dto.ts                    |   63.63 |       20 |   66.66 |   63.63 | 107-111,125-129,145-149                                                                                                                                                                                                                               
-  crear-solicitud-usuario.dto.ts               |   61.29 |    22.72 |    62.5 |   61.29 | 103-107,121-125,141-145                                                                                                                                                                                                                               
-  dictaminar-usuario.dto.ts                    |   77.77 |    41.66 |   66.66 |   77.77 | 68-72                                                                                                                                                                                                                                                 
-  filtro-usuarios.dto.ts                       |      72 |        0 |       0 |   78.26 | 26,36,69,172-178                                                                                                                                                                                                                                      
-  personal.dto.ts                              |   56.41 |    22.72 |   27.77 |   55.26 | 41,51,83,171-175,187-191,203-207,221,245,257,304-308,320-324,336-340,352-356                                                                                                                                                                          
-  usuario-validators.decorator.ts              |    93.1 |      100 |      80 |    93.1 | 63,90                                                                                                                                                                                                                                                 
- src/modules/usuarios/repositories             |   21.91 |     9.55 |   18.75 |   20.42 |                                                                                                                                                                                                                                                       
-  usuarios.repository.ts                       |   21.91 |     9.55 |   18.75 |   20.42 | 167-197,230-671,687,691,695-704,746-992                                                                                                                                                                                                               
- src/users                                     |   29.16 |      100 |       0 |      25 |                                                                                                                                                                                                                                                       
-  users.module.ts                              |       0 |      100 |     100 |       0 | 1-8                                                                                                                                                                                                                                                   
-  users.repository.ts                          |   36.84 |      100 |       0 |   29.41 | 11-55                                                                                                                                                                                                                                                 
------------------------------------------------|---------|----------|---------|---------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+[Nest] 8148  - 08/12/2026, 2:31:42 p.m.   ERROR [MultasService] No se pudo completar el barrido inicial de retrasos: Cannot read properties of undefined (reading 'prestamosMarcadosVencidos')
+[Nest] 28160  - 08/12/2026, 2:31:44 p.m.   ERROR [MultasService] No se pudo completar el barrido inicial de retrasos: DB temporalmente no disponible
+[Nest] 18272  - 08/12/2026, 2:31:47 p.m.    WARN [RecaptchaService] Verificación reCAPTCHA rechazada por Google: invalid-input-response
+[Nest] 18272  - 08/12/2026, 2:31:47 p.m.    WARN [RecaptchaService] Verificación reCAPTCHA rechazada por Google: timeout-or-duplicate
+[Nest] 18272  - 08/12/2026, 2:31:47 p.m.    WARN [RecaptchaService] Fallo o timeout (4000ms) al verificar reCAPTCHA: ECONNREFUSED network down
+[Nest] 18272  - 08/12/2026, 2:31:50 p.m.    WARN [RecaptchaService] Fallo o timeout (2500ms) al verificar reCAPTCHA: The operation was aborted
+[Nest] 18272  - 08/12/2026, 2:31:47 p.m.    WARN [RecaptchaService] Google reCAPTCHA respondió con estado HTTP 503.
+[Nest] 18272  - 08/12/2026, 2:31:48 p.m.    WARN [RecaptchaService] Google reCAPTCHA devolvió una respuesta con formato inesperado.
+[Nest] 18272  - 08/12/2026, 2:31:48 p.m.   ERROR [RecaptchaService] RECAPTCHA_SECRET_KEY no está configurada; se rechaza la solicitud para proteger el registro.
+[Nest] 18272  - 08/12/2026, 2:31:48 p.m.   ERROR [RecaptchaService] RECAPTCHA_SECRET_KEY no está configurada; se rechaza la solicitud para proteger el registro.
+[Nest] 27072  - 08/12/2026, 2:31:48 p.m.   ERROR [MailService] No se pudo verificar el servidor SMTP (localhost): ECONNREFUSED
+-----------------------------------------------|---------|----------|---------|---------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+File                                           | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+-----------------------------------------------|---------|----------|---------|---------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+All files                                      |   65.17 |     56.7 |   56.35 |   65.37 |
+ src                                           |    31.7 |       50 |   66.66 |   28.94 |
+  app.controller.ts                            |     100 |       75 |     100 |     100 | 15-51
+  app.module.ts                                |       0 |      100 |     100 |       0 | 1-74
+  app.service.ts                               |     100 |      100 |     100 |     100 |
+  generate-openapi.ts                          |       0 |      100 |       0 |       0 | 1-32
+  main.ts                                      |       0 |        0 |       0 |       0 | 1-30
+ src/auth                                      |    80.1 |    79.05 |   67.16 |   79.72 |
+  auth.controller.ts                           |     100 |    75.55 |     100 |     100 | 62-438
+  auth.module.ts                               |       0 |      100 |       0 |       0 | 1-71
+  auth.service.ts                              |   87.15 |     73.5 |   76.92 |   86.91 | 150-170,227-233,331-337,353-359,451
+  password-reset.repository.ts                 |   33.33 |        0 |       0 |   26.31 | 36-123
+  pregunta-seguridad.constants.ts              |     100 |      100 |     100 |     100 |
+  pregunta-seguridad.repository.ts             |   46.66 |        0 |       0 |   38.46 | 14-77
+  pregunta-seguridad.service.ts                |     100 |     87.2 |     100 |     100 | 52-57,153,232,301-302
+  sesiones.repository.ts                       |   33.33 |        0 |       0 |   26.31 | 24-118
+  sesiones.service.ts                          |     100 |    91.52 |     100 |     100 | 44,138-140,206
+ src/auth/decorators                           |   94.11 |       50 |     100 |    92.3 |
+  current-user.decorator.ts                    |   85.71 |       50 |     100 |   85.71 | 21
+  public.decorator.ts                          |     100 |      100 |     100 |     100 |
+  roles.decorator.ts                           |     100 |      100 |     100 |     100 |
+ src/auth/dto                                  |   93.18 |     12.5 |      25 |   93.18 |
+  login-response.dto.ts                        |     100 |      100 |     100 |     100 |
+  login.dto.ts                                 |     100 |       50 |     100 |     100 | 13
+  pregunta-seguridad.dto.ts                    |      90 |        0 |       0 |      90 | 18,21
+  restablecer-password.dto.ts                  |     100 |      100 |     100 |     100 |
+  sesion.dto.ts                                |     100 |      100 |     100 |     100 |
+  solicitar-recuperacion-password.dto.ts       |   83.33 |        0 |       0 |   83.33 | 10
+  user-profile.dto.ts                          |     100 |      100 |     100 |     100 |
+ src/auth/guards                               |     100 |    88.88 |     100 |     100 |
+  jwt-auth.guard.ts                            |     100 |    83.33 |     100 |     100 | 8
+  roles.guard.ts                               |     100 |    91.66 |     100 |     100 | 19
+ src/auth/mfa                                  |   84.61 |    77.66 |   69.64 |   84.21 |
+  mfa-crypto.util.ts                           |   94.44 |       80 |     100 |   94.11 | 24
+  mfa.constants.ts                             |     100 |      100 |     100 |     100 |
+  mfa.controller.ts                            |     100 |       74 |     100 |     100 | 54-246
+  mfa.repository.ts                            |   22.58 |        0 |       0 |   17.24 | 17-170
+  mfa.service.ts                               |   90.44 |    82.06 |   92.85 |   90.34 | 161,192,196,201,227,370-383,399,408,430,493,545
+ src/auth/mfa/decorators                       |     100 |      100 |     100 |     100 |
+  mfa-scopes.decorator.ts                      |     100 |      100 |     100 |     100 |
+  require-mfa.decorator.ts                     |     100 |      100 |     100 |     100 |
+ src/auth/mfa/dto                              |   91.66 |        0 |       0 |   91.66 |
+  mfa-activar-response.dto.ts                  |     100 |      100 |     100 |     100 |
+  mfa-codigo.dto.ts                            |   88.88 |        0 |       0 |   88.88 | 5
+  mfa-responses.dto.ts                         |     100 |      100 |     100 |     100 |
+  mfa-step-up.dto.ts                           |    87.5 |        0 |       0 |    87.5 | 23
+ src/auth/mfa/guards                           |    97.5 |    78.12 |     100 |   97.22 |
+  mfa-token.guard.ts                           |     100 |    78.57 |     100 |     100 | 25-31
+  mfa.guard.ts                                 |   95.45 |    77.77 |     100 |      95 | 36
+ src/auth/strategies                           |     100 |    88.46 |     100 |     100 |
+  jwt.strategy.ts                              |     100 |    88.46 |     100 |     100 | 20-21
+ src/auth/utils                                |     100 |      100 |     100 |     100 |
+  assert-propietario.util.ts                   |     100 |      100 |     100 |     100 |
+  describir-dispositivo.util.ts                |     100 |      100 |     100 |     100 |
+ src/common/observability                      |   79.86 |    69.23 |   81.81 |   80.91 |
+  http-exception.filter.ts                     |   93.75 |    71.87 |     100 |   93.33 | 75,87
+  http-logging.middleware.ts                   |     100 |       85 |     100 |     100 | 23,77
+  json-log.writer.ts                           |   44.44 |        0 |       0 |   28.57 | 14-32
+  metrics.service.ts                           |     100 |      100 |     100 |     100 |
+  observability.controller.ts                  |       0 |        0 |       0 |       0 | 1-39
+  observability.module.ts                      |       0 |      100 |       0 |       0 | 1-31
+  request-id.util.ts                           |     100 |       75 |     100 |     100 | 14,30
+ src/common/observability/dto                  |       0 |        0 |     100 |       0 |
+  metricas-servidor.dto.ts                     |       0 |        0 |     100 |       0 | 1-69
+ src/config                                    |   95.91 |    97.05 |     100 |   95.91 |
+  env.validation.ts                            |   96.29 |      100 |     100 |   96.29 | 154
+  http-security.config.ts                      |   95.45 |    85.71 |     100 |   95.45 | 79
+ src/database                                  |   13.06 |     4.76 |      10 |   11.57 |
+  database.module.ts                           |       0 |      100 |       0 |       0 | 1-18
+  database.provider.ts                         |   64.28 |       75 |       0 |   58.33 | 16-29
+  logs.repository.ts                           |      75 |      100 |       0 |   66.66 | 7-10
+  mfa-reset.ts                                 |       0 |        0 |       0 |       0 | 1-75
+  migrate-external-covers.ts                   |       0 |        0 |       0 |       0 | 1-112
+  schema.ts                                    |     100 |      100 |   33.33 |     100 |
+  seed.ts                                      |       0 |        0 |       0 |       0 | 1-717
+ src/database/schema                           |   64.13 |      100 |   11.76 |   68.88 |
+  autoprestamo.schema.ts                       |   63.15 |      100 |   22.22 |   63.15 | 32-34,70-75,98,115
+  books.schema.ts                              |   66.66 |      100 |   31.25 |   78.57 | 97-102,137-140,158-174
+  circulacion.schema.ts                        |      68 |      100 |    7.14 |   70.83 | 47-56,138-158,168
+  mfa.schema.ts                                |   55.55 |      100 |       0 |   55.55 | 22,41,55-58
+  multas-auditoria.schema.ts                   |   64.28 |      100 |       0 |   69.23 | 71-92,100,129-136,170
+  preguntas-seguridad.schema.ts                |      75 |      100 |       0 |      75 | 21
+  sesiones.schema.ts                           |   55.55 |      100 |       0 |   55.55 | 23-40,45
+  usuarios.schema.ts                           |   61.11 |      100 |       0 |   68.75 | 59-76,87,105,138
+ src/database/utils                            |     100 |      100 |     100 |     100 |
+  sql-search.util.ts                           |     100 |      100 |     100 |     100 |
+ src/dto                                       |     100 |      100 |     100 |     100 |
+  health-response.dto.ts                       |     100 |      100 |     100 |     100 |
+ src/modules/auditoria                         |   52.94 |       45 |   58.33 |   54.83 |
+  auditoria.controller.ts                      |       0 |        0 |       0 |       0 | 1-96
+  auditoria.module.ts                          |       0 |      100 |     100 |       0 | 1-11
+  auditoria.service.ts                         |      75 |       60 |   77.77 |   73.91 | 93-101,135,155,157-163
+ src/modules/auditoria/dto                     |       0 |        0 |       0 |       0 |
+  filtro-logs-auditoria.dto.ts                 |       0 |        0 |       0 |       0 | 1-296
+ src/modules/auditoria/repositories            |   17.94 |        0 |       0 |   13.88 |
+  auditoria.repository.ts                      |   17.94 |        0 |       0 |   13.88 | 32-146
+ src/modules/auditoria/utils                   |   93.33 |    79.16 |     100 |   93.33 |
+  contexto-auditoria.util.ts                   |   93.33 |    79.16 |     100 |   93.33 | 22
+ src/modules/autoprestamo                      |   77.16 |    71.62 |   71.42 |   78.94 |
+  autoprestamo.controller.ts                   |      96 |       75 |   83.33 |   95.65 | 146
+  autoprestamo.module.ts                       |       0 |      100 |     100 |       0 | 1-13
+  autoprestamo.service.ts                      |   78.29 |       70 |   66.66 |   79.67 | 50,62,68,75,83,99,174,186-201,214,226,241,262,266,272,283,289,303,340,378,390
+ src/modules/autoprestamo/dto                  |   61.01 |    21.87 |      50 |   61.01 |
+  autoprestamo-response.dto.ts                 |      75 |      100 |     100 |      75 | 55,118
+  autorizar-solicitud-autoprestamo.dto.ts      |   91.66 |       50 |     100 |   91.66 | 55
+  crear-solicitud-autoprestamo.dto.ts          |   63.63 |       25 |   66.66 |   63.63 | 53-57
+  filtro-solicitudes-autoprestamo.dto.ts       |   42.85 |       15 |      25 |   42.85 | 11-15,27-31,43-47,60,67-71
+ src/modules/autoprestamo/repositories         |   36.63 |    30.15 |   29.41 |   36.08 |
+  autoprestamo.repository.ts                   |   36.63 |    30.15 |   29.41 |   36.08 | 100-265,295,301,381,417,428-524,536
+ src/modules/books                             |   77.27 |     70.9 |   95.83 |   77.46 |
+  books.controller.ts                          |     100 |       75 |     100 |     100 | 62-341
+  books.module.ts                              |       0 |      100 |     100 |       0 | 1-16
+  books.service.ts                             |   77.58 |    69.45 |   93.33 |   77.19 | 131,142,155,200-231,260,263,266,269,272,293,326,329,332,335,338,341,344,347,351,361,364,367,370,414,430,501,508-512
+ src/modules/books/dto                         |   56.04 |    27.65 |   40.67 |   55.71 |
+  books-response.dto.ts                        |   83.33 |       50 |     100 |   83.33 | 206,302-326
+  costo-estimado.validator.ts                  |      75 |    66.66 |     100 |      75 | 18,21,26,29-35,42,54
+  create-book-inventory.dto.ts                 |    53.5 |    29.88 |   56.25 |    53.5 | 97,109-113,128,134,161-165,189-193,204,216-220,232-236,247,258-262,273-277,299-303,314-318,397-401,431-435,447-451
+  inventory-query.dto.ts                       |   76.47 |        0 |       0 |   73.33 | 26,36,48,60
+  isbn-param.dto.ts                            |     100 |       50 |     100 |     100 | 10
+  update-book.dto.ts                           |   35.93 |     2.27 |    7.69 |   35.93 | 41-48,76-80,92,105-109,120,132-136,148-152,163,174-178,189-193,215-219,230-234
+  update-copy-status.dto.ts                    |   52.17 |        0 |       0 |   52.17 | 44,59,72,85-89,101-105
+ src/modules/books/providers                   |   92.43 |    74.01 |      98 |   92.38 |
+  isbn-metadata.provider.ts                    |   92.43 |    74.01 |      98 |   92.38 | 84,182,214,226,338,343,376,388,465,470,483,559,637,720,802,900,905,916,927,946,972,986
+ src/modules/books/repositories                |   46.75 |     41.7 |   54.83 |   46.46 |
+  books.repository.ts                          |   46.75 |     41.7 |   54.83 |   46.46 | 237,245-341,365-370,451-455,564-687,706,717,720,723,726,739,791-1118
+ src/modules/books/utils                       |   87.75 |    79.16 |      90 |   87.23 |
+  cover-url.util.ts                            |    64.7 |       50 |      75 |    64.7 | 15,23,54,67-80
+  isbn.util.ts                                 |     100 |    93.75 |     100 |     100 | 105-108
+ src/modules/catalogo                          |   87.93 |    78.18 |    82.6 |   88.88 |
+  catalogo.controller.ts                       |   89.28 |       75 |   57.14 |   88.46 | 104,133,205
+  catalogo.module.ts                           |       0 |      100 |     100 |       0 | 1-11
+  catalogo.service.ts                          |   95.06 |    81.48 |   93.75 |    94.8 | 126,185,300,311
+ src/modules/catalogo/dto                      |   71.42 |     5.55 |    12.5 |   75.51 |
+  catalogo-publico-response.dto.ts             |     100 |      100 |     100 |     100 |
+  filtro-catalogo-publico.dto.ts               |   54.83 |     5.55 |   14.28 |      56 | 29,39,53,62,81-87,111
+  libro-id-param.dto.ts                        |     100 |      100 |     100 |     100 |
+  limite-recomendaciones.dto.ts                |   66.66 |      100 |       0 |      80 | 10
+  usuario-id-param.dto.ts                      |     100 |      100 |     100 |     100 |
+ src/modules/catalogo/interfaces               |     100 |      100 |     100 |     100 |
+  catalogo-publico.interface.ts                |     100 |      100 |     100 |     100 |
+ src/modules/catalogo/repositories             |   16.42 |     7.03 |   16.21 |   16.08 |
+  catalogo.repository.ts                       |   16.42 |     7.03 |   16.21 |   16.08 | 193,225-989
+ src/modules/circulacion                       |   36.11 |    44.44 |      50 |   37.93 |
+  circulacion.controller.ts                    |       0 |        0 |       0 |       0 | 1-45
+  circulacion.module.ts                        |       0 |      100 |     100 |       0 | 1-13
+  circulacion.service.ts                       |   81.25 |       80 |   66.66 |   84.61 | 21-22
+ src/modules/circulacion/dto                   |     100 |      100 |     100 |     100 |
+  expediente-lector-credencial-response.dto.ts |     100 |      100 |     100 |     100 |
+ src/modules/circulacion/repositories          |   73.33 |    16.66 |      60 |   69.23 |
+  circulacion.repository.ts                    |   73.33 |    16.66 |      60 |   69.23 | 33-39,87-96
+ src/modules/mail                              |   67.39 |    61.11 |      80 |   69.04 |
+  mail.constants.ts                            |     100 |      100 |     100 |     100 |
+  mail.module.ts                               |       0 |        0 |       0 |       0 | 1-36
+  mail.service.ts                              |     100 |    78.57 |     100 |     100 | 23,44,55
+ src/modules/mail/templates                    |     100 |       50 |     100 |     100 |
+  password-reset.template.ts                   |     100 |       50 |     100 |     100 | 30-95
+ src/modules/multas                            |   73.93 |    65.85 |   78.94 |      75 |
+  multas.controller.ts                         |   88.88 |       75 |      60 |   88.23 | 91,254,280,359
+  multas.module.ts                             |       0 |      100 |     100 |       0 | 1-13
+  multas.service.ts                            |   74.25 |    62.06 |   85.71 |      75 | 154,179,221,268,274,305-313,344,370-374,399,438,450,463-480,537-565,581
+ src/modules/multas/dto                        |   87.93 |       35 |   44.44 |   91.07 |
+  actualizar-configuracion.dto.ts              |     100 |       50 |     100 |     100 | 68-86
+  condonar-multa.dto.ts                        |     100 |       50 |     100 |     100 | 14
+  crear-multa-material.dto.ts                  |      90 |    33.33 |      50 |      90 | 54
+  filtro-multas.dto.ts                         |      80 |        0 |       0 |   86.95 | 35,45,83
+  pagar-multa-efectivo.dto.ts                  |   85.71 |        0 |       0 |   85.71 | 22
+ src/modules/multas/repositories               |    7.29 |        0 |       0 |    5.31 |
+  multas.repository.ts                         |    7.29 |        0 |       0 |    5.31 | 119-714
+ src/modules/prestamos                         |      84 |    78.11 |   66.66 |   84.71 |
+  prestamos.controller.ts                      |   97.14 |       75 |      90 |   96.96 | 239
+  prestamos.module.ts                          |       0 |      100 |     100 |       0 | 1-11
+  prestamos.service.ts                         |   84.61 |    79.27 |   58.62 |    84.8 | 57,69,83,96,104,127,144,207,247,301,385,405,462-474,499,503,508,511,535,575-576,614,628,764,791-794,817
+ src/modules/prestamos/dto                     |   77.77 |       20 |      20 |   83.05 |
+  crear-prestamo.dto.ts                        |     100 |       50 |     100 |     100 | 21-33
+  filtro-prestamos.dto.ts                      |      50 |        0 |       0 |    62.5 | 24,34,62-64,77
+  prestamos-response.dto.ts                    |     100 |      100 |     100 |     100 |
+  preview-ejemplar.dto.ts                      |      80 |        0 |       0 |      80 | 10
+  registrar-devolucion.dto.ts                  |   83.33 |       25 |       0 |   83.33 | 51,68,104
+ src/modules/prestamos/repositories            |   34.96 |    25.67 |   26.92 |   33.54 |
+  prestamos.repository.ts                      |   34.96 |    25.67 |   26.92 |   33.54 | 140-329,359-404,463,562-855,871
+ src/modules/storage                           |   76.47 |    59.37 |   78.94 |   77.22 |
+  storage.constants.ts                         |     100 |      100 |     100 |     100 |
+  storage.controller.ts                        |     100 |    69.23 |     100 |     100 | 50-158
+  storage.module.ts                            |       0 |      100 |       0 |       0 | 1-36
+  storage.service.ts                           |   77.08 |    56.86 |      80 |    77.3 | 61,86,113-116,196,205,215,281,292,303,311,328,341,348-351,363,372-375,382-390,419-428,433,454-468
+ src/modules/storage/dto                       |     100 |      100 |     100 |     100 |
+  upload-archivo.dto.ts                        |     100 |      100 |     100 |     100 |
+ src/modules/storage/utils                     |   69.72 |    59.77 |   94.73 |      73 |
+  external-image.util.ts                       |   68.04 |    57.63 |   93.75 |   71.42 | 7,13,18,42,55,61,71,75,80,85,108,113,119,132-140,182,192,198,217,238,243,267-292,297
+  file-validation.util.ts                      |    87.5 |    68.57 |     100 |    87.5 | 45-54
+ src/modules/sync-offline                      |   79.31 |    66.37 |     100 |   79.85 |
+  sync-offline.controller.ts                   |     100 |       75 |     100 |     100 | 40-107
+  sync-offline.module.ts                       |       0 |      100 |     100 |       0 | 1-15
+  sync-offline.service.ts                      |    82.9 |    64.51 |     100 |    82.6 | 219-238,332,338,385-391,407,424-440,458,475,484,490-497
+ src/modules/sync-offline/dto                  |   85.24 |       25 |   58.33 |   87.71 |
+  sync-batch.dto.ts                            |      90 |       30 |    62.5 |      90 | 85,102,139
+  sync-historial-query.dto.ts                  |   72.72 |        0 |      50 |   77.77 | 55-57,70
+  sync-response.dto.ts                         |     100 |       50 |     100 |     100 | 147
+ src/modules/sync-offline/repositories         |   14.28 |        0 |       0 |   10.86 |
+  sync-offline.repository.ts                   |   14.28 |        0 |       0 |   10.86 | 37-196
+ src/modules/usuarios                          |   71.98 |     66.9 |   78.18 |   72.08 |
+  recaptcha.service.ts                         |   96.66 |       78 |     100 |   96.55 | 161,174
+  usuarios.controller.ts                       |   92.18 |       75 |   73.68 |   91.93 | 205,626,663,704,741
+  usuarios.module.ts                           |       0 |      100 |     100 |       0 | 1-16
+  usuarios.service.ts                          |   65.95 |    62.12 |   76.66 |   65.95 | 99,106,202-259,289,297,329,339-345,359,365,375-389,393-405,413,425,429,433,437,441,451,469-555,572,652-654,691,705,711,720,754,760,835,841,867-873,886,893,917-928,933-942,947,950,965,973,976,979,983,1005-1011,1033,1046,1052,1058,1173,1210-1215
+ src/modules/usuarios/dto                      |   67.28 |    28.46 |   50.98 |    67.6 |
+  actualizar-alumno.dto.ts                     |     100 |      100 |     100 |     100 |
+  crear-alumno-admin.dto.ts                    |   63.63 |       20 |   66.66 |   63.63 | 107-111,125-129,145-149
+  crear-solicitud-usuario.dto.ts               |   61.29 |    22.72 |    62.5 |   61.29 | 103-107,121-125,141-145
+  dictaminar-usuario.dto.ts                    |   77.77 |    41.66 |   66.66 |   77.77 | 68-72
+  filtro-usuarios.dto.ts                       |      72 |        0 |       0 |   78.26 | 26,36,69,172-178
+  personal.dto.ts                              |   56.41 |    22.72 |   27.77 |   55.26 | 41,51,83,171-175,187-191,203-207,221,245,257,304-308,320-324,336-340,352-356
+  usuario-validators.decorator.ts              |    93.1 |      100 |      80 |    93.1 | 63,90
+ src/modules/usuarios/repositories             |   21.91 |     9.55 |   18.75 |   20.42 |
+  usuarios.repository.ts                       |   21.91 |     9.55 |   18.75 |   20.42 | 167-197,230-671,687,691,695-704,746-992
+ src/users                                     |   29.16 |      100 |       0 |      25 |
+  users.module.ts                              |       0 |      100 |     100 |       0 | 1-8
+  users.repository.ts                          |   36.84 |      100 |       0 |   29.41 | 11-55
+-----------------------------------------------|---------|----------|---------|---------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-Test Suites: 46 passed, 46 total
-Tests:       345 passed, 345 total
+Test Suites: 52 passed, 52 total
+Tests:       430 passed, 430 total
 Snapshots:   0 total
-Time:        21.943 s
+Time:        35.182 s
 Ran all test suites.

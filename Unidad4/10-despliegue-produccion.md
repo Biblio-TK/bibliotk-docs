@@ -19,7 +19,7 @@ flowchart TB
   subgraph INTERNAL["internal-net (internal: true — Sin salida ni exposicion externa)"]
     BE -->|":5432"| DB[("bibliotk-db-prod (PostgreSQL 16)")]
     BE -->|":9000 S3"| MN
-    FW["bibliotk-flyway-prod (V1..V9)"] -->|migrate| DB
+    FW["bibliotk-flyway-prod (V1..V11)"] -->|migrate| DB
     BK["bibliotk-db-backup-prod (Cron 02:00 AES-256)"] -->|pg_dump| DB
   end
 ```
@@ -32,7 +32,7 @@ flowchart TB
 | **`bibliotk-frontend-prod`** | `ghcr.io/biblio-tk/bibliotk-frontend:develop` | `public-net` | `0.25 CPU / 128 MB` | SPA/PWA Angular compilada con inyección en runtime de `RECAPTCHA_SITE_KEY` (`env-config.js`) sin caché de `ngsw.json`. |
 | **`bibliotk-backend-prod`** | `ghcr.io/biblio-tk/bibliotk-backend:develop` | `public-net`, `internal-net` | `1.0 CPU / 512 MB` | API REST NestJS ejecutada bajo usuario no-root (`node`), `NODE_ENV=production`. |
 | **`bibliotk-db-prod`** | `postgres:16-alpine` | `internal-net` | `1.0 CPU / 1 GB` | Motor relacional PostgreSQL 16 sin puerto público expuesto. |
-| **`bibliotk-flyway-prod`** | `flyway/flyway:10.22.0` | `internal-net` | `0.5 CPU / 512 MB` | Ejecución controlada de `database/migrations/` (`V1..V9`, sin seeds). |
+| **`bibliotk-flyway-prod`** | `flyway/flyway:10.22.0` | `internal-net` | `0.5 CPU / 512 MB` | Ejecución controlada de `database/migrations/` (`V1..V11`, sin seeds). |
 | **`bibliotk-minio-prod`** | `pgsty/minio:latest` | `public-net`, `internal-net` | `0.5 CPU / 512 MB` | Almacenamiento S3-compatible persistente para portadas y fotografías (`bibliotk-uploads`). |
 | **`bibliotk-db-backup-prod`** | `bibliotk-db-backup:prod` | `internal-net` | `0.25 CPU / 256 MB` | Respaldos automáticos diarios (`02:00 AM`), retención 7 diarios / 4 semanales y cifrado opcional AES-256-CBC. |
 
@@ -66,14 +66,17 @@ Referencia de variables obligatorias y configurables en `.env.prod` (plantilla `
 | **reCAPTCHA y APIs Externas** | `RECAPTCHA_SECRET_KEY`, `RECAPTCHA_SITE_KEY`, `RECAPTCHA_VERIFY_URL`, `GOOGLE_BOOKS_API_URL`, `OPEN_LIBRARY_API_URL`, `EXTERNAL_API_TIMEOUT_MS` | `RECAPTCHA_SECRET_KEY` y `RECAPTCHA_SITE_KEY` obligatorias en producción. |
 | **MinIO S3 y Respaldos** | `MINIO_ROOT_USER`, `MINIO_ROOT_PASSWORD`, `MINIO_BUCKET`, `S3_REGION`, `TZ`, `BACKUP_CRON`, `BACKUP_RETENTION_DAILY`, `BACKUP_RETENTION_WEEKLY`, `BACKUP_ENCRYPTION_KEY` | Respaldos persistidos en `./backups/` con retención automática. |
 
-> [!IMPORTANT]
-> **Incidencia Operativa Detectada (`BUG-015` / Run `#47992505642`):** Actualmente la aplicación responde en `https://biblio-tk.duckdns.org` con el despliegue previo exitoso, pero la actualización de `bibliotk-infra` con `V9__password_reset.sql` requiere agregar `FRONTEND_URL=https://biblio-tk.duckdns.org` y las variables `SMTP_*` en el archivo `.env.prod` de la VPS y ejecutar `./scripts/deploy-vps.sh infra`.
+> [!NOTE]
+> **Incidencia operativa resuelta (`BUG-015` / Run `#47992505642`):** el despliegue de `V9__password_reset.sql` falló porque `.env.prod` de la VPS no tenía `FRONTEND_URL` ni `SMTP_*`. Se agregaron y el run [`48106275829`](https://github.com/Biblio-TK/bibliotk-infra/actions/runs/48106275829) volvió a verde; después, el run [`48112496692`](https://github.com/Biblio-TK/bibliotk-infra/actions/runs/48112496692) llevó producción a `V11`. Regla derivada: toda variable nueva obligatoria se agrega a `.env.prod` en la VPS **antes** de mergear su PR de infra.
 
 ---
 
-## 4. Despliegue en Servidor Local / On-Premise (Rocky Linux — `bibliotk-infra#6`)
+## 4. Despliegue en Servidor Local / On-Premise (Rocky Linux) — **fuera de alcance de v1.0.0**
 
-Como parte del cumplimiento del **Riesgo #8 y #9** (operación en infraestructura local institucional):
+> [!WARNING]
+> Esta sección es una **guía propuesta**, no algo implementado en `v1.0.0`: `scripts/deploy.sh`, `bibliotk.service` y la integración con NUT no existen todavía en `bibliotk-infra`. Quedan como trabajo posterior en `bibliotk-infra#6` (abierta). Lo que sí está implementado para el despliegue es `scripts/deploy-vps.sh` (VPS con CD desde GitHub Actions), `backup-db.sh`, `restore-db.sh` y los healthchecks de `docker-compose.prod.yml`.
+
+Diseño propuesto para el **Riesgo #8 y #9** (operación en infraestructura local institucional):
 - **Script automatizado `scripts/deploy.sh`:** Valida existencia de `.env`/`.env.prod`, verifica sintaxis `docker compose config -q`, aplica migraciones Flyway, levanta contenedores y comprueba estado `healthy` de `db`, `minio`, `backend`, `frontend` y `nginx`.
 - **Firewall (`firewalld`):** Permitir únicamente `80/tcp` y `443/tcp` (`firewall-cmd --permanent --add-service={http,https} && firewall-cmd --reload`), manteniendo `5432`, `3000` y `9000` cerrados al exterior.
 - **Arranque automático (`systemd`):** Servicio `bibliotk.service` ejecutando `docker compose --env-file .env.prod -f docker-compose.prod.yml up -d` al iniciar el host.
@@ -93,7 +96,11 @@ Salida verificada en vivo desde [`evidencias/produccion-https-check.txt`](./evid
 | **Salud API y PostgreSQL** | `curl https://biblio-tk.duckdns.org/api/health` | `HTTP 200`: `{"status":"ok","database":"up","timestamp":"2026-12-08T13:45:20.854Z"}` | ✅ **Verificado** |
 | **Bloqueo de `/docs`** | `curl https://biblio-tk.duckdns.org/docs` | `HTTP 404`: `{"statusCode":404,"error":"Not Found","message":"La documentacion interactiva no esta disponible en produccion."}` | ✅ **Verificado** |
 
-- `[PENDIENTE EVIDENCIA]`: Captura visual del navegador mostrando `https://biblio-tk.duckdns.org` con el candado TLS válido y la aplicación operativa (`evidencias/captura-produccion-https.png`), además de captura de `docker compose ps` tras aplicar `V9` en la VPS.
+- **Aplicación operativa con TLS válido:** detalle del certificado obtenido con `tls.connect` (cadena verificada, Let's Encrypt `YE2`, TLS 1.3) junto a la portada servida por `https://biblio-tk.duckdns.org`:
+
+  ![Producción con certificado TLS válido](./evidencias/capturas/produccion-https-candado.png)
+
+- **Migraciones en la VPS:** el job `deploy-infra` del run [`48112496692`](https://github.com/Biblio-TK/bibliotk-infra/actions/runs/48112496692) ejecutó Flyway sobre la BD de producción (`Current version of schema "public": 9` → `Successfully applied 2 migrations … now at version v11`), y los runs `48130483341` (backend) y `48150322563` (frontend) desplegaron las imágenes de `develop` ([`github-ci-runs.txt`](./evidencias/github-ci-runs.txt)). El estado de los contenedores con `docker compose ps` requiere acceso SSH a la VPS y no se incluye; el encabezado `X-Request-Id` en las respuestas de producción confirma que corre la versión con `backend#87` ([`produccion-monitoreo-metrics.txt`](./evidencias/produccion-monitoreo-metrics.txt)).
 
 ---
 
