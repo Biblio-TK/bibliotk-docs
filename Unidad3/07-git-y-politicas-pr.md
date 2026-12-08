@@ -58,15 +58,26 @@ gitGraph
 
 | Política | Estado | Detalle |
 | :--- | :---: | :--- |
-| Plantilla de PR | ✅ | `.github/pull_request_template.md` en los tres repos: descripción, tipo de cambio y checklist técnico (contrato OpenAPI, build AOT, lint, arquitectura Angular, responsive, pruebas) |
+| Plantilla de PR | ✅ | `.github/pull_request_template.md` en los tres repos: descripción, tipo de cambio, checklist técnico del repositorio y sección *Vinculación y revisión* (issue con `Closes #N`, rama actualizada con `develop`, CI en verde, revisión solicitada y conversaciones resueltas; capturas en frontend) |
 | Checklist de revisión | ✅ | Incluido en la plantilla |
-| Protección de ramas principales | ✅ | Ruleset activo sobre la rama por defecto y `main`: PR obligatorio, *status checks* de CI requeridos, sin *force push* y sin borrado |
+| Protección de ramas principales | ✅ | Ruleset activo sobre `develop` (rama por defecto) y `main`, sin excepciones (*bypass*) para nadie: PR obligatorio, *status checks* de CI requeridos, sin *force push* y sin borrado |
 | CI obligatorio antes de fusionar | ✅ | `required_status_checks` en el ruleset |
-| Aprobación obligatoria | 🚧 | El ruleset tiene `required_approving_review_count = 0`; se sube a 1 en `bibliotk-docs#2` |
-| *Code owners* | 🚧 | `CODEOWNERS` existe pero apunta a `@enrique`, que no es un usuario de GitHub; se corrige a `@EGuereca` en `bibliotk-docs#2` |
+| Aprobación obligatoria | ✅ | `required_approving_review_count = 1` y `require_code_owner_review = true`: cada PR necesita la aprobación de un *code owner* |
+| Aprobaciones vigentes | ✅ | `dismiss_stale_reviews_on_push = true`: si se suben cambios después de aprobar, hay que volver a aprobar |
+| Conversaciones resueltas | ✅ | `required_review_thread_resolution = true`: no se fusiona con comentarios de revisión abiertos |
+| *Code owners* | ✅ | `.github/CODEOWNERS` = `* @EGuereca @LGSUSDLR` en los tres repos: revisan el *Product Owner* y el *Scrum Master*; basta uno de los dos y, si uno es el autor, aprueba el otro |
 | Resolución de conflictos documentada | ✅ | Ver sección 4 |
 
-> **Hallazgo:** de 127 PRs fusionados solo 1 tiene una revisión registrada en GitHub. A partir de `bibliotk-docs#2`, cada PR debe tener al menos una *review* aprobada de otro integrante antes de fusionarse.
+> **Hallazgo y corrección:** de los primeros 127 PRs fusionados solo 1 tenía una revisión registrada en GitHub, porque el ruleset pedía 0 aprobaciones y `CODEOWNERS` apuntaba a `@enrique`, un usuario inexistente. Desde el 8 de diciembre de 2026 (`bibliotk-docs#2`) el ruleset bloquea la fusión hasta que un *code owner* aprueba; por ejemplo, `bibliotk-infra#20` quedó en estado `REVIEW_REQUIRED`.
+
+### 3.1 Quién revisa
+
+| Rol Scrum | Usuario | Revisa |
+| :--- | :--- | :--- |
+| *Product Owner* | `@EGuereca` | Que el cambio cumpla los criterios de aceptación del issue y el alcance del MVP |
+| *Scrum Master* | `@LGSUSDLR` | Que se respete la DoD: plantilla completa, CI en verde, pruebas, convención de ramas y commits |
+
+El *Development Team* puede comentar y sugerir cambios en cualquier PR; la aprobación que desbloquea la fusión es la de un *code owner*.
 
 ---
 
